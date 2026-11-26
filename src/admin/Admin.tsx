@@ -325,6 +325,12 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
         data.pageBgs = { photo: null, video: null, creations: null, contact: null, ...data.pageBgs };
         data.galleries = data.galleries.map((g: any) => ({ description: '', ...g }));
         data.home.cards = { photo: null, video: null, creations: null, ...data.home.cards };
+        data.settings = { zone: '', ...data.settings };
+        data.services = { intro: '', items: [], steps: [], note: '', ...data.services };
+        data.services.items = data.services.items.map((s: any) => ({ photo: null, youtube: '', link: '', ...s }));
+        data.clients = data.clients ?? [];
+        data.about = { title: '', text: '', photo: null, ...data.about };
+        data.legal = { name: '', status: '', siret: '', address: '', host: '', ...data.legal };
         setContent(data);
         originalRef.current = structuredClone(data);
         setOriginalJson(JSON.stringify(data));

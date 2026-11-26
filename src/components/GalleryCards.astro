@@ -1,0 +1,28 @@
+---
+// Grille de cartes de galeries (page Photo et page Projets personnels).
+import Tile from './Tile.astro';
+import { ASPECT } from '../lib/layout';
+import { url, galleryCover } from '../lib/media';
+import type { Gallery } from '../lib/types';
+
+interface Props { galleries: Gallery[] }
+const { galleries } = Astro.props;
+---
+<div class="cards">
+  {galleries.map((g, i) => (
+    <Tile
+      href={url(`/photo/${g.slug}`)}
+      img={galleryCover(g)}
+      title={g.title}
+      meta={[g.place, g.year, `${g.photos.length} photos`].filter(Boolean).join(' · ')}
+      aspect={String(ASPECT.card)}
+      i={i}
+    />
+  ))}
+</div>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } }
+</style>

@@ -27,4 +27,9 @@ export const ASPECT = {
   worksBg: 2.4,         // fond flouté de « Travaux »
   pageBg: 16 / 9,       // fond flouté en haut des pages
   projectCover: 2.3,    // bannière en haut d'une page projet (et « À la une » de l'accueil)
+  service: 3 / 2,       // aperçu de l'exemple d'une offre (page Services)
+  about: 4 / 5,         // portrait de la page « À propos »
 } as const;
+
+/** Format des cartes « Réalisations » de l'accueil : portrait à 3 cartes, plus large à 2 (sinon elles sont immenses). */
+export const homeCardAspect = (count: number) => (count >= 3 ? ASPECT.card : 4 / 3);

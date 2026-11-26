@@ -351,26 +351,23 @@ img { display: block; max-width: 100%; }
 .seg button.active { background: #fff; color: var(--a-text); box-shadow: var(--a-shadow); }
 input[type=range] { width: 100%; accent-color: var(--a-accent); }
 
-.hero-preview { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; container-type: inline-size; background: #ddd; box-shadow: 0 10px 30px -14px rgb(0 0 0 / .35); }
+/* Aperçu de l'accueil : même rendu que le site (photo nette, dégradé sombre, texte blanc) */
+.hero-preview { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; container-type: inline-size; background: #222; box-shadow: 0 10px 30px -14px rgb(0 0 0 / .35); }
 .hero-preview > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hp-veil {
-  position: absolute; inset: 0; width: 62%;
-  background: linear-gradient(to right, color-mix(in srgb, var(--bg) var(--veil), transparent), color-mix(in srgb, var(--bg) calc(var(--veil) * .85), transparent) 55%, transparent);
-  backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to right, #000 50%, transparent);
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)), rgb(0 0 0 / 0) 55%), linear-gradient(to right, rgb(0 0 0 / calc(var(--shade) * .55)), rgb(0 0 0 / 0) 60%);
 }
-.side-right .hp-veil {
-  left: auto; right: 0;
-  background: linear-gradient(to left, color-mix(in srgb, var(--bg) var(--veil), transparent), color-mix(in srgb, var(--bg) calc(var(--veil) * .85), transparent) 55%, transparent);
-  mask-image: linear-gradient(to left, #000 50%, transparent);
-}
-.hp-text { position: absolute; left: 5cqw; bottom: 9cqw; width: 38cqw; display: grid; gap: 1.6cqw; color: var(--text); }
+.side-right .hp-veil { background: linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)), rgb(0 0 0 / 0) 55%), linear-gradient(to left, rgb(0 0 0 / calc(var(--shade) * .55)), rgb(0 0 0 / 0) 60%); }
+.hp-text { position: absolute; left: 5cqw; bottom: 8cqw; width: 52cqw; display: grid; gap: 1.6cqw; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .35); }
 .side-right .hp-text { left: auto; right: 5cqw; text-align: right; }
-.hp-kicker { font: 1.4cqw/1 'DM Sans Variable', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-.hp-name { font: 9cqw/.86 'Bebas Neue', sans-serif; }
-.hp-name i { font-style: normal; opacity: .55; }
-.hp-tag { font-size: 1.6cqw; line-height: 1.5; }
-.hp-cap { position: absolute; right: 4cqw; bottom: 3cqw; font: 1.3cqw 'DM Sans Variable', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
+.hp-kicker { font: 1.4cqw/1 'DM Sans Variable', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.hp-name { font: 640 7.4cqw/1 'Inter Variable', system-ui, sans-serif; letter-spacing: -.035em; }
+.hp-name.bebas { font: 400 9cqw/.9 'Bebas Neue', sans-serif; letter-spacing: .015em; }
+.hp-tag { font-size: 1.6cqw; line-height: 1.5; max-width: 34ch; }
+.hp-btn { justify-self: start; margin-top: .6cqw; padding: 1cqw 2cqw; border-radius: 99px; background: #fff; color: #111; font: 600 1.2cqw/1 'DM Sans Variable', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; text-shadow: none; }
+.side-right .hp-btn { justify-self: end; }
+.hp-cap { position: absolute; right: 4cqw; bottom: 8cqw; font: 1.3cqw 'DM Sans Variable', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
 .side-right .hp-cap { right: auto; left: 4cqw; }
 
 /* ---------- Choix parmi les photos du site ---------- */

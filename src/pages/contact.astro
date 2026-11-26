@@ -1,67 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
 import Backdrop from '../components/Backdrop.astro';
-import { content, single } from '../lib/media';
+import { content, single, url } from '../lib/media';
 import { encodeEmail } from '../lib/email';
-const { settings } = content;
+const { settings, services } = content;
 const action = settings.formspreeId ? `https://formspree.io/f/${settings.formspreeId}` : '';
+const offers = (services?.items ?? []).map((s) => s.title);
 ---
-<Base title="Contact" description={`Contacter ${settings.name}, ${settings.role.toLowerCase()}.`}>
+<Base title="Demander un devis" description={`Demander un devis à ${settings.name}, ${settings.role.toLowerCase()} : événements, entreprises, mariages, interviews.`}>
   <Backdrop photo={single(content.pageBgs?.contact ?? null)} />
   <div class="wrap">
     <header class="page-head">
-      <h1 class="display">Parlons-en</h1>
-      <span class="mono">Contact</span>
+      <h1 class="display">Parlons de <em>votre projet</em></h1>
+      <span class="mono">Devis gratuit</span>
     </header>
 
     <div class="layout">
-      <aside>
-        <p class="lede">Un tournage, un événement à couvrir, une identité visuelle ? Écris-moi, je réponds rapidement.</p>
-        <button type="button" class="email" data-copy-email data-e={encodeEmail(settings.email)}><span class="ce-label">Copier mon e-mail</span></button>
+      <!-- Sur téléphone : texte, puis formulaire, puis e-mail et réseaux (le formulaire arrive vite) -->
+      <div class="intro">
+        <p class="lede">Décrivez-moi votre projet en quelques lignes : je vous réponds rapidement avec un devis adapté.</p>
+        <p class="mono facts">{[services?.note, settings.zone].filter(Boolean).join(' · ')}</p>
+      </div>
+      <aside class="more">
+        <span class="mono">Ou directement</span>
+        <button type="button" class="email" data-copy-email data-e={encodeEmail(settings.email)}><span class="ce-label">Copier mon adresse e-mail</span></button>
         <ul>
           {settings.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener" class="link-arrow">{s.label} <span>↗</span></a></li>)}
         </ul>
       </aside>
 
       <form id="contact" action={action} method="POST" data-e={encodeEmail(settings.email)}>
-        <label><span class="mono">Nom</span><input name="name" autocomplete="name" required /></label>
-        <label><span class="mono">E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
-        <label><span class="mono">Message</span><textarea name="message" rows="6" required></textarea></label>
-        <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio" />
+        <div class="row">
+          <label><span class="mono">Nom</span><input name="name" autocomplete="name" required /></label>
+          <label><span class="mono">Entreprise <i>(facultatif)</i></span><input name="company" autocomplete="organization" /></label>
+        </div>
+        <div class="row stack">
+          <label><span class="mono">E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span class="mono">Téléphone <i>(facultatif)</i></span><input name="phone" type="tel" autocomplete="tel" /></label>
+        </div>
+        {offers.length > 0 && (
+          <label><span class="mono">Prestation</span>
+            <select name="service" required>
+              <option value="" disabled selected>Choisir…</option>
+              {offers.map((o) => <option value={o}>{o}</option>)}
+              <option value="Autre">Autre</option>
+            </select>
+          </label>
+        )}
+        <div class="row">
+          <label><span class="mono">Date <i>(facultatif)</i></span><input name="date" placeholder="ex. 14 mars 2027" /></label>
+          <label><span class="mono">Lieu <i>(facultatif)</i></span><input name="place" placeholder="ex. Paris 11e" /></label>
+        </div>
+        <label><span class="mono">Votre projet</span><textarea name="message" rows="5" required placeholder="Type d'événement, nombre de personnes, durée, ce que vous attendez…"></textarea></label>
+        <input type="hidden" name="_subject" value="Demande de devis depuis le portfolio" />
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-        <button type="submit" class="send">Envoyer <span aria-hidden="true">→</span></button>
+        <button type="submit" class="btn send">Envoyer la demande <span aria-hidden="true">→</span></button>
         <p class="status" role="status" aria-live="polite"></p>
+        <p class="privacy">Vos informations servent uniquement à répondre à votre demande. <a href={url('/mentions-legales')}>En savoir plus</a></p>
       </form>
     </div>
   </div>
 </Base>
 
 <style>
-  .layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(40px, 7vw, 112px); }
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: 'intro form' 'more form'; grid-template-rows: auto 1fr;
+    gap: 0 clamp(40px, 7vw, 112px);
+  }
+  .intro { grid-area: intro; }
+  .more { grid-area: more; }
+  form { grid-area: form; }
   .lede { margin-top: 0; }
+  .facts { margin: 0 0 20px; }
+  .more > .mono { display: block; margin-bottom: 4px; }
   .email {
     display: inline-block; font: inherit; font-size: clamp(16px, 1.4vw, 18px); color: inherit; background: none; cursor: pointer;
-    border: 0; border-bottom: 1px solid var(--line); padding: 0 0 4px; margin: 12px 0 28px; transition: color .3s, border-color .3s;
+    border: 0; border-bottom: 1px solid var(--line); padding: 0 0 4px; margin: 4px 0 28px; transition: color .3s, border-color .3s;
   }
   .email:hover { color: var(--accent); border-color: var(--accent); }
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 20px; }
   form { display: grid; gap: 24px; }
-  label { display: grid; gap: 8px; }
-  input, textarea {
-    font: inherit; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  label { display: grid; gap: 8px; min-width: 0; }
+  input, textarea, select { width: 100%; min-width: 0; }
+  label i { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--dim); }
+  input, textarea, select {
+    font: inherit; font-size: 16px; /* 16 px : l'iPhone ne zoome pas en touchant un champ */ color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line);
     padding: 6px 0 10px; border-radius: 0; resize: vertical; transition: border-color .3s;
   }
-  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  select { appearance: none; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center; }
+  select:invalid { color: var(--dim); }
+  option { color: initial; }
+  input::placeholder, textarea::placeholder { color: var(--dim); }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
   .hp { position: absolute; left: -9999px; }
-  .send {
-    justify-self: start; background: var(--text); color: var(--bg); border: 0; cursor: pointer;
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
-    padding: 14px 24px; transition: background .3s;
-  }
-  .send:hover { background: var(--accent); }
+  .send { justify-self: start; }
   .send:disabled { opacity: .5; cursor: wait; }
   .status { margin: 0; min-height: 1.5em; font-size: 14px; color: var(--muted); }
-  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .privacy { margin: -12px 0 0; font-size: 12px; color: var(--dim); }
+  .privacy a { text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'form' 'more'; grid-template-rows: auto; }
+    .more { margin-top: 48px; }
+  }
+  @media (max-width: 560px) {
+    .page-head h1 { font-size: 44px; }
+    .lede { font-size: 15px; margin-bottom: 8px; }
+    form { gap: 18px; }
+    .row { gap: 14px; }
+    .row.stack { grid-template-columns: 1fr; gap: 18px; }
+    .email { margin-bottom: 20px; }
+  }
 </style>
 
 <script>
@@ -69,15 +118,23 @@ const action = settings.formspreeId ? `https://formspree.io/f/${settings.formspr
   initCopyEmail();
   const form = document.getElementById('contact') as HTMLFormElement;
   const status = form.querySelector('.status')!;
-  const btn = form.querySelector('button')!;
+  const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
   const email = decodeEmail(form.dataset.e!);
+
+  // Lien « Demander un devis » d'une offre (page Services) : prestation déjà choisie
+  const wanted = new URLSearchParams(location.search).get('service');
+  const select = form.querySelector<HTMLSelectElement>('select[name=service]');
+  if (wanted && select && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+  const LABELS: Record<string, string> = { company: 'Entreprise', phone: 'Téléphone', service: 'Prestation', date: 'Date', place: 'Lieu' };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    // Pas de Formspree configuré : on ouvre la messagerie avec le message prérempli.
+    // Pas de Formspree configuré : on ouvre la messagerie avec la demande préremplie.
     if (!form.getAttribute('action')) {
-      const subject = encodeURIComponent(`Contact portfolio : ${data.get('name')}`);
-      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`);
+      const details = Object.entries(LABELS).map(([k, l]) => (data.get(k) ? `${l} : ${data.get(k)}` : '')).filter(Boolean).join('\n');
+      const subject = encodeURIComponent(`Demande de devis : ${data.get('name')}`);
+      const body = encodeURIComponent(`${details}\n\n${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`);
       location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       return;
     }
@@ -87,9 +144,9 @@ const action = settings.formspreeId ? `https://formspree.io/f/${settings.formspr
       const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error();
       form.reset();
-      status.textContent = 'Merci, ton message est bien parti. Je te réponds vite.';
+      status.textContent = 'Merci, votre demande est bien envoyée. Je vous réponds rapidement.';
     } catch {
-      status.textContent = `L'envoi a échoué. Écris-moi directement à ${email}.`;
+      status.textContent = `L'envoi a échoué. Vous pouvez m'écrire directement à ${email}.`;
     } finally {
       btn.disabled = false;
     }

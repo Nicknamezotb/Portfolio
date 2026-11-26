@@ -1,6 +1,6 @@
 ---
-// Carte cliquable au même style que les cartes « Travaux » de l'accueil :
-// coins arrondis, ombre douce, texte posé sur la photo, survol qui soulève la carte (sans zoom).
+// Carte cliquable au même style que les cartes « Réalisations » de l'accueil :
+// photo nette, coins à peine adoucis, texte blanc sur un dégradé sombre ; au survol le dégradé fonce un peu (sans zoom).
 import { cropStyle } from '../lib/media';
 
 interface Props {
@@ -30,33 +30,27 @@ const src = img ? (large ? img.src ?? img.thumb : img.thumb ?? img.src) : undefi
 
 <style>
   .tile { display: block; position: relative; }
-  .media {
-    position: relative; overflow: hidden; border-radius: 6px; background: #1c1d22; /* sombre : les logos blancs ou transparents restent visibles */
-    box-shadow: 0 24px 48px -28px rgb(0 0 0 / .4), 0 1px 3px rgb(0 0 0 / .05);
-    transition: box-shadow .9s var(--ease-out), transform .9s var(--ease-out);
-  }
+  .media { position: relative; overflow: hidden; border-radius: var(--radius); background: #1c1d22; }
   .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .media::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgb(10 11 14 / .6) 0%, rgb(10 11 14 / .14) 42%, transparent 66%);
-    opacity: .9; transition: opacity .9s var(--ease-out);
+    background: linear-gradient(to top, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .12) 45%, transparent 65%);
+    transition: background .5s var(--ease-out);
   }
-  .cap { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; color: #fff; display: grid; justify-items: start; gap: 12px; transition: transform .8s var(--ease-out); }
-  /* Légende : trois lignes alignées à gauche, séparées par le même écart.
-     text-box rogne l'espace vide intégré aux polices (sinon les écarts paraissent inégaux). */
-  .cap > * { margin: 0; text-box: trim-both cap alphabetic; }
-  .cap h2 { line-height: 1; margin-left: -0.04em; } /* compense la marge intégrée à gauche de la police des titres */
-
-  .cap .mono { color: rgb(255 255 255 / .8); font-size: 10px; }
-  .cap h2 { font-size: clamp(26px, 2.4vw, 36px); text-shadow: 0 2px 18px rgb(0 0 0 / .25); }
-  .sub { margin: 0; font-size: 13px; line-height: 1.45; color: rgb(255 255 255 / .82); max-width: 40ch; }
-  .more { display: block; /* bloc (pas flex) : l'espace vide de la police est rogné comme pour les autres lignes */ opacity: 0; transform: translateY(6px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
-  .more span { margin-left: 6px; }
-
-  /* Survol : seule la carte visée réagit */
-  .tile:hover .media { transform: translateY(-8px); box-shadow: 0 40px 70px -30px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .06); }
-  .tile:hover .media::after { opacity: 1; }
-  .tile:hover .cap { transform: translateY(-4px); }
-  .tile:hover .more { opacity: 1; transform: none; }
-  @media (hover: none) { .more { opacity: 1; transform: none; } }
+  .tile:hover .media::after { background: linear-gradient(to top, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .22) 55%, rgb(0 0 0 / .05) 75%); }
+  .cap { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; color: #fff; display: grid; justify-items: start; gap: 10px; }
+  .cap > * { margin: 0; }
+  .cap .mono { color: rgb(255 255 255 / .82); font-size: 10.5px; }
+  .cap h2 { font-size: clamp(30px, 2.6vw, 40px); line-height: 1; }
+  .sub { font-size: 13px; line-height: 1.45; color: rgb(255 255 255 / .85); max-width: 40ch; }
+  .more { color: #fff; }
+  .more span { display: inline-block; margin-left: 6px; transition: transform .4s var(--ease-out); }
+  .tile:hover .more span { transform: translateX(5px); }
+  /* Téléphone : cartes sur 2 colonnes, légende plus compacte */
+  @media (max-width: 560px) {
+    .cap { left: 12px; right: 12px; bottom: 12px; gap: 6px; }
+    .cap h2 { font-size: 25px; }
+    .cap .mono { font-size: 9px; }
+    .sub, .more { display: none; }
+  }
 </style>

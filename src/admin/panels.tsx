@@ -1,11 +1,37 @@
 import type { Content } from '../lib/types';
 import { useStore, slugify } from './store';
 import { cropCss } from './ui';
-import { GRID, ASPECT } from '../lib/layout';
+import { GRID, ASPECT, homeCardAspect } from '../lib/layout';
 import { Panel, Card, Field, Area, Toggle, ColorField, SlugField, YouTubeField, ItemList, PhotoManager, SectionsEditor, Cropper } from './ui';
 import { Icon } from './icons';
 import { useState } from 'preact/hooks';
 import type { Gallery } from '../lib/types';
+
+/* ---------- Pro / perso ---------- */
+
+const isPro = (x: { pro?: boolean }) => x.pro !== false;
+/** Mention ajoutée au résumé d'un élément perso dans les listes. */
+const persoTag = (x: { pro?: boolean }) => (isPro(x) ? '' : 'Perso');
+const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' · ');
+
+/** Interrupteur Pro / Perso d'un élément (galerie, vidéo, création, projet). */
+function ProSwitch({ item, up }: { item: { pro?: boolean }; up: (fn: (x: any) => void) => void }) {
+  const pro = isPro(item);
+  return (
+    <div class="field wide">
+      <span class="label">Rangement</span>
+      <div class="seg">
+        <button type="button" class={pro ? 'active' : ''} onClick={() => up((x) => (x.pro = true))}>Prestation pro</button>
+        <button type="button" class={!pro ? 'active' : ''} onClick={() => up((x) => (x.pro = false))}>Projet perso</button>
+      </div>
+      <span class="hint">
+        {pro
+          ? 'Affiché dans les pages Photo / Vidéo / Créations et sur l’accueil.'
+          : 'Affiché seulement dans la page « Projets personnels » (lien en bas des pages et dans le pied de page).'}
+      </span>
+    </div>
+  );
+}
 
 const THEMES = {
   Clair: { bg: '#f5f3ee', text: '#17181c', accent: '#3f6a91' },
@@ -35,9 +61,16 @@ export function General() {
           placeholder="ex. xyzabcd"
           hint={<>Optionnel. Crée un formulaire gratuit sur <a href="https://formspree.io" target="_blank">formspree.io</a> et colle son ID. Sans ID, le formulaire ouvre la messagerie du visiteur.</>}
         />
+        <Field label="Zone d'intervention" value={s.zone ?? ''} onChange={(v) => set((d) => (d.settings.zone = v))} placeholder="Basé à Paris · déplacements partout en France" wide hint="Affichée sur les pages Services, Contact et À propos." />
       </Card>
 
-      <PageBg k="contact" label="Contact" />
+      <Card title="Mentions légales">
+        <Field label="Nom (éditeur du site)" value={c.legal?.name ?? ''} onChange={(v) => set((d) => (d.legal.name = v))} />
+        <Field label="Statut" value={c.legal?.status ?? ''} onChange={(v) => set((d) => (d.legal.status = v))} placeholder="Entrepreneur individuel (micro-entreprise)" />
+        <Field label="SIRET" value={c.legal?.siret ?? ''} onChange={(v) => set((d) => (d.legal.siret = v))} />
+        <Field label="Adresse" value={c.legal?.address ?? ''} onChange={(v) => set((d) => (d.legal.address = v))} placeholder="5 rue …, 75014 Paris" />
+        <Field label="Hébergeur" value={c.legal?.host ?? ''} onChange={(v) => set((d) => (d.legal.host = v))} wide hint="Obligatoires pour un site professionnel. Affichées sur la page « Mentions légales » (lien dans le pied de page)." />
+      </Card>
 
       <Card title="Réseaux sociaux">
         <div class="field wide">
@@ -75,6 +108,18 @@ export function General() {
             ))}
           </div>
         </div>
+        <div class="field wide">
+          <span class="label">Police des titres</span>
+          <div class="seg">
+            <button type="button" class={(s.titleFont ?? 'serif') === 'serif' ? 'active' : ''} onClick={() => set((d) => (d.settings.titleFont = 'serif'))}>
+              <span style={{ fontFamily: "'Instrument Serif', serif", fontSize: '18px' }}>Élégante</span>
+            </button>
+            <button type="button" class={s.titleFont === 'bebas' ? 'active' : ''} onClick={() => set((d) => (d.settings.titleFont = 'bebas'))}>
+              <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '.03em' }}>MAJUSCULES</span>
+            </button>
+          </div>
+          <span class="hint">« Élégante » : titres à empattements (Services, Réalisations…), ton nom reste en police droite et nette. « Majuscules » : l'ancien style.</span>
+        </div>
         <ColorField label="Fond" value={s.theme.bg} onChange={(v) => set((d) => (d.settings.theme.bg = v))} />
         <ColorField label="Texte" value={s.theme.text} onChange={(v) => set((d) => (d.settings.theme.text = v))} />
         <ColorField label="Accent" value={s.theme.accent} onChange={(v) => set((d) => (d.settings.theme.accent = v))} />
@@ -96,9 +141,9 @@ export function General() {
 /* ---------- Accueil ---------- */
 
 const CARD_LABELS = {
-  photo: ['Carte « Photo »', 'Par défaut : la couverture de ta première galerie.'],
-  video: ['Carte « Vidéo »', 'Par défaut : la miniature de ta première vidéo.'],
-  creations: ['Carte « Créations »', 'Par défaut : la première image de ta première création.'],
+  photo: ['Carte « Photo »', 'Par défaut : la couverture de ta première galerie pro.'],
+  video: ['Carte « Vidéo »', 'Par défaut : la miniature de ta première vidéo pro.'],
+  creations: ['Carte « Créations »', 'Par défaut : la première image de ta première création pro.'],
 } as const;
 
 function HeroPreview() {
@@ -108,13 +153,14 @@ function HeroPreview() {
   const t = c.settings.theme;
   const bg = h.heroPhoto ? imgUrl(h.heroPhoto, false) : 'https://picsum.photos/seed/hero-cover/1200/800';
   return (
-    <div class={`hero-preview side-${h.heroSide}`} style={{ '--bg': t.bg, '--text': t.text, '--accent': t.accent, '--veil': `${h.heroOpacity}%` } as any}>
+    <div class={`hero-preview side-${h.heroSide}`} style={{ '--bg': t.bg, '--text': t.text, '--accent': t.accent, '--shade': String((h.heroOpacity ?? 55) / 100) } as any}>
       <img src={bg} alt="" style={cropCss(h.heroPhoto?.crop)} />
       <div class="hp-veil" />
       <div class="hp-text">
         <span class="hp-kicker">{c.settings.role}</span>
-        <span class="hp-name">{first}<br /><i>{rest.join(' ')}</i></span>
+        <span class={`hp-name${c.settings.titleFont === 'bebas' ? ' bebas' : ''}`}>{first} {rest.join(' ')}</span>
         <span class="hp-tag">{h.tagline}</span>
+        <span class="hp-btn">Demander un devis</span>
       </div>
       {h.heroCaption && <span class="hp-cap">{h.heroCaption}</span>}
     </div>
@@ -124,6 +170,8 @@ function HeroPreview() {
 export function Home() {
   const { content: c, set } = useStore();
   const h = c.home;
+  // Même règle que le site : la carte « Créations » n'existe que s'il y a des créations pro
+  const homeCards = (Object.keys(CARD_LABELS) as (keyof typeof CARD_LABELS)[]).filter((k) => k !== 'creations' || c.creations.some(isPro));
   return (
     <Panel title="Accueil" intro="La première chose que voient tes visiteurs.">
       <Card title="Écran d'arrivée">
@@ -153,30 +201,20 @@ export function Home() {
           </div>
         </label>
         <label class="field">
-          <span class="label">Opacité du voile : {h.heroOpacity} %</span>
-          <input type="range" min="0" max="95" step="5" value={h.heroOpacity} onInput={(e) => set((d) => (d.home.heroOpacity = Number(e.currentTarget.value)))} />
-          <span class="hint">Plus c'est élevé, plus le texte est lisible et la photo estompée derrière.</span>
+          <span class="label">Assombrissement derrière le texte : {h.heroOpacity} %</span>
+          <input type="range" min="0" max="100" step="5" value={h.heroOpacity} onInput={(e) => set((d) => (d.home.heroOpacity = Number(e.currentTarget.value)))} />
+          <span class="hint">Dégradé sombre sous le texte blanc. Monte-le si la photo est claire et le texte peu lisible.</span>
         </label>
       </Card>
 
-      <Card title="Images des rubriques">
-        <div class="field wide">
-          <PhotoManager
-            label="Photo de fond de la section « Travaux »"
-            single
-            aspect={ASPECT.worksBg}
-            photos={h.worksBg ? [h.worksBg] : []}
-            onChange={(p) => set((d) => (d.home.worksBg = p[0] ?? null))}
-            hint="Affichée floutée et estompée derrière les trois cartes, pour casser le fond uni. Sans photo, le fond reste uni. "
-          />
-        </div>
+      <Card title="Cartes « Réalisations »">
         <div class="field wide cards3">
-          {(Object.keys(CARD_LABELS) as (keyof typeof CARD_LABELS)[]).map((k) => (
+          {homeCards.map((k) => (
             <PhotoManager
               label={CARD_LABELS[k][0]}
               single
               compact
-              aspect={ASPECT.card}
+              aspect={homeCardAspect(homeCards.length)}
               photos={h.cards[k] ? [h.cards[k]!] : []}
               onChange={(p) => set((d) => (d.home.cards[k] = p[0] ?? null))}
               hint={CARD_LABELS[k][1]}
@@ -190,31 +228,15 @@ export function Home() {
           <select value={c.home.featured} onChange={(e) => set((d) => (d.home.featured = e.currentTarget.value))}>
             {c.projects.map((p) => <option value={p.slug}>{p.title}</option>)}
           </select>
-          <span class="hint">Les projets se gèrent dans l'onglet « Projets ».</span>
+          <span class="hint">Grand panneau en bas de l'accueil. Titré « À la une » pour un projet pro, « Projet personnel » sinon. Les projets se gèrent dans l'onglet « Projets ».</span>
         </label>
       </Card>
     </Panel>
   );
 }
 
-/* ---------- Photo de fond floutée des pages Photo / Vidéo / Créations ---------- */
-
-function PageBg({ k, label }: { k: 'photo' | 'video' | 'creations' | 'contact'; label: string }) {
-  const { content: c, set } = useStore();
-  const p = c.pageBgs?.[k] ?? null;
-  return (
-    <Card title={`Fond de la page « ${label} »`}>
-      <PhotoManager
-        label="Photo floutée en haut de la page"
-        single
-        aspect={ASPECT.pageBg}
-        photos={p ? [p] : []}
-        onChange={(ph) => set((d) => { d.pageBgs = { photo: null, video: null, creations: null, contact: null, ...d.pageBgs, [k]: ph[0] ?? null }; })}
-        hint="Affichée très floutée et estompée derrière le titre de la page, pour casser le fond uni. Sans photo, le fond reste uni. "
-      />
-    </Card>
-  );
-}
+/* (Les photos floutées en fond de page et derrière « Réalisations » ont été retirées le 2026-11-26 :
+   rendu plus net. Les anciennes valeurs pageBgs / home.worksBg restent dans content.json mais ne s'affichent plus.) */
 
 /* ---------- Vidéos ---------- */
 
@@ -222,12 +244,11 @@ export function Videos() {
   const { content: c, set } = useStore();
   return (
     <Panel title="Vidéos" intro="Tes vidéos YouTube, rangées par catégorie. L'ordre ici est l'ordre sur le site.">
-      <PageBg k="video" label="Vidéo" />
       <ItemList
         items={c.videos}
         onChange={(v) => set((d) => (d.videos = v))}
         title={(cat) => cat.category || 'Catégorie sans nom'}
-        meta={(cat) => `${cat.items.length} vidéo${cat.items.length > 1 ? 's' : ''}`}
+        meta={(cat) => join(`${cat.items.length} vidéo${cat.items.length > 1 ? 's' : ''}`, cat.items.length && cat.items.every((v) => !isPro(v)) ? 'Perso' : '')}
         create={() => ({ category: 'Nouvelle catégorie', items: [] })}
         addLabel="Ajouter une catégorie"
         confirmDelete={(cat) => `Supprimer la catégorie « ${cat.category} » et ses ${cat.items.length} vidéos ?`}
@@ -241,12 +262,13 @@ export function Videos() {
                 items={cat.items}
                 onChange={(items) => up((x) => (x.items = items))}
                 title={(v) => v.title || 'Vidéo sans titre'}
-                meta={(v) => v.year}
+                meta={(v) => join(v.year, persoTag(v))}
                 thumb={(v) => (v.youtube ? `https://i.ytimg.com/vi/${v.youtube}/default.jpg` : undefined)}
-                create={() => ({ title: 'Nouvelle vidéo', subtitle: '', credit: '', year: String(new Date().getFullYear()), youtube: '', link: '' })}
+                create={() => ({ title: 'Nouvelle vidéo', subtitle: '', credit: '', year: String(new Date().getFullYear()), youtube: '', link: '', pro: true })}
                 addLabel="Ajouter une vidéo"
                 render={(v, upv) => (
                   <div class="grid">
+                    <ProSwitch item={v} up={upv} />
                     <YouTubeField value={v.youtube} onChange={(val) => upv((x) => (x.youtube = val))} />
                     <Field label="Titre" value={v.title} onChange={(val) => upv((x) => (x.title = val))} wide />
                     <Field label="Sous-titre" value={v.subtitle} onChange={(val) => upv((x) => (x.subtitle = val))} placeholder="Client, lieu, contexte…" wide />
@@ -310,18 +332,18 @@ export function Galleries() {
   const { content: c, set, imgUrl } = useStore();
   return (
     <Panel title="Galeries photo" intro="Chaque galerie a sa propre page. La première photo sert de couverture.">
-      <PageBg k="photo" label="Photo" />
       <ItemList
         items={c.galleries}
         onChange={(v) => set((d) => (d.galleries = v))}
         title={(g) => g.title || 'Galerie sans titre'}
-        meta={(g) => `${g.photos.length} photo${g.photos.length > 1 ? 's' : ''}${g.year ? ' · ' + g.year : ''}`}
+        meta={(g) => join(`${g.photos.length} photo${g.photos.length > 1 ? 's' : ''}`, g.year, persoTag(g))}
         thumb={(g) => { const c = g.photos.find((p) => p.src === g.cover) ?? g.photos[0]; return c ? imgUrl(c) : undefined; }}
-        create={() => ({ slug: `galerie-${Date.now().toString(36).slice(-4)}`, title: 'Nouvelle galerie', context: '', place: '', year: String(new Date().getFullYear()), description: '', related: '', photos: [] })}
+        create={() => ({ slug: `galerie-${Date.now().toString(36).slice(-4)}`, title: 'Nouvelle galerie', context: '', place: '', year: String(new Date().getFullYear()), description: '', related: '', photos: [], pro: true })}
         addLabel="Ajouter une galerie"
         confirmDelete={(g) => `Supprimer la galerie « ${g.title} » et ses ${g.photos.length} photos ? (définitif après publication)`}
         render={(g, up) => (
           <div class="grid">
+            <ProSwitch item={g} up={up} />
             <Field label="Titre" value={g.title} onChange={(v) => up((x) => { if (x.slug.startsWith('galerie-')) x.slug = slugify(v); x.title = v; })} />
             <SlugField value={g.slug} prefix="/photo/" onChange={(v) => up((x) => (x.slug = v))} />
             <Field label="Contexte" value={g.context} onChange={(v) => up((x) => (x.context = v))} placeholder="ex. 26 jours de voyage" />
@@ -344,21 +366,21 @@ export function Creations() {
   const { content: c, set, imgUrl } = useStore();
   return (
     <Panel title="Créations visuelles" intro="Logos, chartes graphiques, visuels… Une page par projet.">
-      <PageBg k="creations" label="Créations" />
       <ItemList
         items={c.creations}
         onChange={(v) => set((d) => (d.creations = v))}
         title={(x) => x.title || 'Sans titre'}
-        meta={(x) => [x.org, x.year].filter(Boolean).join(' · ')}
+        meta={(x) => join(x.org, x.year, persoTag(x))}
         thumb={(x) => { const p = x.sections.flatMap((s) => s.photos)[0]; return p ? imgUrl(p) : undefined; }}
         create={() => ({
           slug: `creation-${Date.now().toString(36).slice(-4)}`, title: 'Nouvelle création', org: '', year: String(new Date().getFullYear()),
-          work: '', text: '', sections: [{ title: 'Visuels', caption: '', photos: [] }], video: { title: '', credit: '', youtube: '' },
+          work: '', text: '', sections: [{ title: 'Visuels', caption: '', photos: [] }], video: { title: '', credit: '', youtube: '' }, pro: true,
         })}
         addLabel="Ajouter une création"
         confirmDelete={(x) => `Supprimer « ${x.title} » et toutes ses photos ?`}
         render={(x, up) => (
           <div class="grid">
+            <ProSwitch item={x} up={up} />
             <Field label="Titre" value={x.title} onChange={(v) => up((y) => { if (y.slug.startsWith('creation-')) y.slug = slugify(v); y.title = v; })} />
             <SlugField value={x.slug} prefix="/creations/" onChange={(v) => up((y) => (y.slug = v))} />
             <Field label="Structure / client" value={x.org} onChange={(v) => up((y) => (y.org = v))} />
@@ -391,16 +413,17 @@ export function Projects() {
         items={c.projects}
         onChange={(v) => set((d) => (d.projects = v))}
         title={(p) => p.title || 'Sans titre'}
-        meta={(p) => [p.place, p.date].filter(Boolean).join(' · ')}
+        meta={(p) => join(p.place, p.date, persoTag(p))}
         thumb={(p) => (p.cover ? imgUrl(p.cover) : p.youtube ? `https://i.ytimg.com/vi/${p.youtube}/default.jpg` : undefined)}
         create={() => ({
           slug: `projet-${Date.now().toString(36).slice(-4)}`, title: 'Nouveau projet', kicker: '', date: '', place: '', intro: '',
-          youtube: '', cover: null, sections: [], moreLabel: '', moreLink: '',
+          youtube: '', cover: null, sections: [], moreLabel: '', moreLink: '', pro: true,
         })}
         addLabel="Ajouter un projet"
         confirmDelete={(p) => `Supprimer le projet « ${p.title} » et toutes ses photos ?`}
         render={(p, up) => (
           <div class="grid">
+            <ProSwitch item={p} up={up} />
             <Field label="Titre" value={p.title} onChange={(v) => up((y) => { if (y.slug.startsWith('projet-')) y.slug = slugify(v); y.title = v; })} />
             <SlugField value={p.slug} prefix="/projets/" onChange={(v) => up((y) => (y.slug = v))} />
             <Field label="Type" value={p.kicker} onChange={(v) => up((y) => (y.kicker = v))} placeholder="Documentaire, Reportage…" />
@@ -426,9 +449,117 @@ export function Projects() {
   );
 }
 
+/* ---------- Services ---------- */
+
+export function Services() {
+  const { content: c, set, imgUrl } = useStore();
+  const sv = c.services;
+  return (
+    <Panel title="Services" intro="Tes offres, présentées sur la page « Services » et résumées sur l'accueil. Vouvoie le visiteur.">
+      <Card title="Présentation">
+        <Area label="Phrase d'introduction" rows={2} value={sv.intro} onChange={(v) => set((d) => (d.services.intro = v))} />
+        <Field label="Mention tarifs" value={sv.note} onChange={(v) => set((d) => (d.services.note = v))} placeholder="Tarifs sur devis, déplacements compris." wide />
+      </Card>
+      <Card title="Offres">
+        <div class="field wide">
+          <ItemList
+            items={sv.items}
+            onChange={(v) => set((d) => (d.services.items = v))}
+            title={(s) => s.title || 'Offre sans titre'}
+            meta={(s) => (s.photo || s.youtube || s.link ? 'Avec exemple' : 'Sans exemple')}
+            thumb={(s) => (s.photo ? imgUrl(s.photo) : s.youtube ? `https://i.ytimg.com/vi/${s.youtube}/default.jpg` : undefined)}
+            create={() => ({ title: 'Nouvelle offre', text: '', photo: null, youtube: '', link: '' })}
+            addLabel="Ajouter une offre"
+            render={(s, up) => (
+              <div class="grid">
+                <Field label="Titre" value={s.title} onChange={(v) => up((x) => (x.title = v))} wide />
+                <Area label="Description" rows={3} value={s.text} onChange={(v) => up((x) => (x.text = v))} placeholder="Une ou deux phrases : ce que vous livrez, pour qui." />
+                <div class="field wide sub-card">
+                  <span class="label">Exemple (optionnel)</span>
+                  <span class="hint">Seulement si tu as déjà réalisé ce type de prestation. Sans exemple, la carte affiche juste le texte et « Demander un devis ».</span>
+                  <div class="grid">
+                    <Field label="Lien vers l'exemple" value={s.link} onChange={(v) => up((x) => (x.link = v))} placeholder="/photo/afterworks ou /video#interviews" wide />
+                    <PhotoManager label="Aperçu : une photo…" single compact aspect={ASPECT.service} photos={s.photo ? [s.photo] : []} onChange={(p) => up((x) => (x.photo = p[0] ?? null))} />
+                    <YouTubeField label="… ou une vidéo YouTube" value={s.youtube ?? ''} onChange={(v) => up((x) => (x.youtube = v))} />
+                  </div>
+                </div>
+              </div>
+            )}
+          />
+        </div>
+      </Card>
+      <Card title="Comment ça se passe">
+        <div class="field wide">
+          <ItemList
+            items={sv.steps}
+            onChange={(v) => set((d) => (d.services.steps = v))}
+            title={(s) => s.title || 'Étape sans titre'}
+            create={() => ({ title: 'Nouvelle étape', text: '' })}
+            addLabel="Ajouter une étape"
+            render={(s, up) => (
+              <div class="grid">
+                <Field label="Titre" value={s.title} onChange={(v) => up((x) => (x.title = v))} wide />
+                <Area label="Texte" rows={2} value={s.text} onChange={(v) => up((x) => (x.text = v))} />
+              </div>
+            )}
+          />
+        </div>
+      </Card>
+    </Panel>
+  );
+}
+
+/* ---------- Clients ---------- */
+
+export function Clients() {
+  const { content: c, set, imgUrl } = useStore();
+  return (
+    <Panel title="Clients" intro="Logos affichés dans « Ils m'ont fait confiance » (accueil, Services, À propos). L'ordre ici est l'ordre sur le site.">
+      <ItemList
+        items={c.clients}
+        onChange={(v) => set((d) => (d.clients = v))}
+        title={(x) => x.name || 'Client sans nom'}
+        meta={(x) => join(x.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), x.mono ? 'Teinte unie' : '')}
+        thumb={(x) => (x.logo ? imgUrl(x.logo) : undefined)}
+        create={() => ({ name: 'Nouveau client', url: '', logo: null, mono: false })}
+        addLabel="Ajouter un client"
+        render={(x, up) => (
+          <div class="grid">
+            <Field label="Nom" value={x.name} onChange={(v) => up((y) => (y.name = v))} />
+            <Field label="Site web (optionnel)" type="url" value={x.url} onChange={(v) => up((y) => (y.url = v))} placeholder="https://" />
+            <div class={`field wide logo-pick${x.mono ? ' mono' : ''}`}>
+              <PhotoManager label="Logo" single compact photos={x.logo ? [x.logo] : []} onChange={(p) => up((y) => (y.logo = p[0] ?? null))} hint="PNG à fond transparent de préférence (pas de JPG : le fond blanc resterait visible). Sans logo, le nom s'affiche à la place. " />
+            </div>
+            <Toggle label="Teinte unie" checked={!!x.mono} onChange={(v) => up((y) => (y.mono = v))} hint="Pour un logo blanc (invisible sur fond clair) : il est affiché de la couleur du texte." />
+          </div>
+        )}
+      />
+    </Panel>
+  );
+}
+
+/* ---------- À propos ---------- */
+
+export function About() {
+  const { content: c, set } = useStore();
+  const a = c.about;
+  return (
+    <Panel title="À propos" intro="Ta page de présentation : une photo de toi, quelques paragraphes. Vouvoie le visiteur.">
+      <Card title="Présentation">
+        <Field label="Titre" value={a.title} onChange={(v) => set((d) => (d.about.title = v))} placeholder="Bonjour, je suis Quentin" wide />
+        <Area label="Texte" rows={10} value={a.text} onChange={(v) => set((d) => (d.about.text = v))} hint="Laisse une ligne vide entre deux paragraphes. Entoure un mot de **deux étoiles** pour le mettre en gras." />
+        <PhotoManager label="Ta photo" single aspect={ASPECT.about} photos={a.photo ? [a.photo] : []} onChange={(p) => set((d) => (d.about.photo = p[0] ?? null))} hint="Portrait vertical, idéalement où l'on voit ton visage. Recadre-la avec l'outil de recadrage. " />
+      </Card>
+    </Panel>
+  );
+}
+
 export const PANELS: { id: string; label: string; icon: string; C: () => any }[] = [
   { id: 'general', label: 'Général', icon: '◎', C: General },
   { id: 'home', label: 'Accueil', icon: '⌂', C: Home },
+  { id: 'services', label: 'Services', icon: '◇', C: Services },
+  { id: 'clients', label: 'Clients', icon: '◉', C: Clients },
+  { id: 'about', label: 'À propos', icon: '☺', C: About },
   { id: 'videos', label: 'Vidéos', icon: '▶', C: Videos },
   { id: 'galleries', label: 'Galeries photo', icon: '▦', C: Galleries },
   { id: 'creations', label: 'Créations', icon: '◆', C: Creations },

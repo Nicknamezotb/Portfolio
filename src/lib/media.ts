@@ -60,6 +60,25 @@ export function cropStyle(p?: { crop?: { x: number; y: number; zoom: number } } 
   return `object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;scale:${c.zoom}`;
 }
 
+/** Prestation pro (par défaut) ou projet personnel (pro: false). */
+export const isPro = (x: { pro?: boolean }) => x.pro !== false;
+
+/** Ancre d'URL lisible (« Événements d'entreprise » → evenements-d-entreprise). */
+export const anchor = (s: string) =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Vidéos d'un côté (pro ou perso), en gardant les catégories non vides. */
+export const videosBy = (pro: boolean) =>
+  content.videos.map((c) => ({ ...c, items: c.items.filter((v) => isPro(v) === pro) })).filter((c) => c.items.length);
+
+/** Y a-t-il des projets personnels à montrer ? */
+export const hasPerso = () =>
+  content.galleries.some((g) => !isPro(g) && g.photos.length) || content.videos.some((c) => c.items.some((v) => !isPro(v))) ||
+  content.creations.some((x) => !isPro(x)) || content.projects.some((p) => !isPro(p));
+
+/** Paragraphes d'un texte (séparés par une ligne vide). */
+export const paragraphs = (text: string) => (text ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+
 /** Texte enrichi minimal : **mot** → gras. Le reste est échappé (aucun HTML injecté). */
 export function rich(text: string) {
   const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

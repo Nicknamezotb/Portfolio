@@ -3,14 +3,18 @@ import Base from '../../layouts/Base.astro';
 import Tile from '../../components/Tile.astro';
 import { ASPECT } from '../../lib/layout';
 import Backdrop from '../../components/Backdrop.astro';
-import { content, url, cover, single } from '../../lib/media';
-const { creations } = content;
+import PersoLink from '../../components/PersoLink.astro';
+import { content, url, cover, single, isPro } from '../../lib/media';
+// Créations pro en premier ; s'il n'y en a aucune, la page montre les créations perso (elle n'est alors plus dans le menu)
+const pro = content.creations.filter(isPro);
+const creations = pro.length ? pro : content.creations;
 const bg = single(content.pageBgs?.creations ?? null);
 ---
-<Base title="Créations visuelles" description="Identités visuelles réalisées pour la vie associative de l'ISEP.">
+<Base title="Créations visuelles" description="Identités visuelles : logos, chartes graphiques, visuels." back={pro.length ? undefined : '/perso'}>
   <Backdrop photo={bg} />
   <div class="wrap">
     <header class="page-head">
+      {!pro.length && <a href={url('/perso')} class="mono back">← Projets personnels</a>}
       <h1 class="display">Créations</h1>
       <span class="mono">{creations.length} identité{creations.length > 1 ? 's' : ''} visuelle{creations.length > 1 ? 's' : ''}</span>
     </header>
@@ -28,11 +32,12 @@ const bg = single(content.pageBgs?.creations ?? null);
         />
       ))}
     </div>
+    {pro.length > 0 && <PersoLink />}
   </div>
 </Base>
 
 <style>
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } }
 </style>

@@ -1,0 +1,26 @@
+---
+// Renvoi discret vers les projets personnels, en bas des pages Photo / Vidéo / Créations.
+import { url, hasPerso } from '../lib/media';
+interface Props { text?: string }
+const { text = 'Voyages, documentaires, créations : mes projets en dehors des prestations.' } = Astro.props;
+---
+{hasPerso() && (
+  <a href={url('/perso')} class="perso reveal">
+    <span class="mono">Projets personnels</span>
+    <span class="txt">{text}</span>
+    <span class="link-arrow">Voir <span>→</span></span>
+  </a>
+)}
+
+<style>
+  .perso {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: clamp(24px, 5vh, 56px);
+    padding: 22px clamp(20px, 3vw, 32px); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--text) 4%, var(--bg));
+    transition: background .5s var(--ease-out);
+  }
+  .perso:hover { background: color-mix(in srgb, var(--text) 7%, var(--bg)); }
+  .perso .mono { margin: 0; color: var(--text); }
+  .txt { flex: 1 1 280px; color: var(--muted); font-size: 14px; }
+  .perso:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
+</style>

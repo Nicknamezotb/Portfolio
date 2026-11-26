@@ -17,7 +17,7 @@ Quentin parle français, familier ; pas développeur : expliquer simplement, san
 | Photos de démo | picsum.photos, générées à la volée tant que liste photos vide |
 | Formulaire de contact | Formspree (`settings.formspreeId` = xaeqgewr, compte Quentin), repli mailto si vide. Adresse jamais en clair dans HTML : boutons « Copier mon e-mail » (`data-copy-email`, encodage dans `src/lib/email.ts`) |
 | Logo | diaphragme 6 lames, tracé dans `src/lib/logo.ts` (LOGO_PATH) ; fichiers `public/logo.svg` (noir), `logo-blanc.svg`, `favicon.svg` (s'éclaircit en mode sombre). Généré par calcul, pas décalqué |
-| Polices | auto-hébergées via @fontsource (Bebas Neue titres, Inter texte, DM Sans petits textes via `--font-mono` — Quentin trouvait JetBrains Mono « trop IA ») |
+| Polices | auto-hébergées via @fontsource : titres **Instrument Serif** (`--font-display`, un mot en `<em>` = italique), **nom de Quentin** en Inter grasse resserrée (`--name-font` : il n'aime pas son nom en serif), Inter texte, DM Sans petits textes (`--font-mono` — JetBrains Mono jugée « trop IA »). `settings.titleFont = 'bebas'` remet l'ancien style Bebas Neue (variables remplacées dans Base.astro) |
 
 Domaine perso **quentingirard.fr** (OVH, payé jusqu'en oct. 2029) : DNS OVH = 4 A vers 185.199.108-111.153 + CNAME www → nicknamezotb.github.io. ; `public/CNAME` ; `site`/`base: '/'` dans astro.config.mjs. Ancienne adresse github.io redirige.
 
@@ -51,36 +51,43 @@ src/
   styles/photo-grid.css  grille justifiée (.pgrid/.ptile) partagée site + admin ; .pgrid-scale = aperçu admin à l'échelle
   lib/lightbox.ts        visionneuse plein écran (vanilla)
   layouts/Base.astro     <head>, thème injecté en variables CSS, prop bodyClass
-  components/            Nav, Footer, PhotoGrid (rangées justifiées en flex : --r = ratio, --rh = hauteur de rangée ; prop columns = taille), Footer (encart « Travaillons ensemble » arrondi, sans traits), VideoEmbed (façade YouTube),
-                         Tile (carte au style de l'accueil : arrondi, ombre, texte sur photo, survol), Backdrop (photo floutée en haut de page)
+  components/            Nav (bouton « Demander un devis » ; sur tel. pastille « Devis » à côté du burger), PhotoGrid (rangées justifiées en flex : --r = ratio, --rh = hauteur de rangée ; prop columns = taille), Footer (encart « Travaillons ensemble » + liens Projets perso / Mentions légales), VideoEmbed (façade YouTube),
+                         Tile (carte au style de l'accueil : arrondi, ombre, texte sur photo, survol), Backdrop (photo floutée en haut de page),
+                         Clients (logos « Ils m'ont fait confiance »), GalleryCards, VideoList (ancre par catégorie : /video#interviews), PersoLink (renvoi vers /perso)
   pages/
-    index.astro          accueil : hero plein écran + voile, cartes rubriques, projet à la une
-    photo/index, photo/[slug]          galeries
-    video.astro                         vidéos par catégorie
-    creations/index, creations/[slug]   créations visuelles
+    index.astro          accueil : hero + logos clients + Réalisations (Photo/Vidéo, Créations si pro) + Services + projet à la une
+    photo/index, photo/[slug]          galeries pro (les perso sont sur /perso)
+    video.astro                         vidéos pro par catégorie
+    creations/index, creations/[slug]   créations visuelles (pro ; si aucune pro, page atteinte depuis /perso, hors menu)
     projets/[slug]                      projets longs (ex. machu-picchu)
-    contact, 404, admin
+    services, a-propos, perso, mentions-legales
+    contact (formulaire de devis : prestation, date, lieu… ; ?service=X préselectionne), 404, admin
   admin/                 back-office (voir ci-dessous)
   styles/global.css
 ```
 
 - **Thème** : seules `--bg`, `--text`, `--accent` viennent de `settings.theme` (injectées en `html:root` dans Base.astro, spécificité > global.css). Autres teintes (`--muted`, `--line`, `--raised`…) dérivées par `color-mix()`. Thème clair par défaut (#f5f3ee / #17181c / #3f6a91).
-- **Accueil** : `home.heroPhoto`, `heroSide` (left/right), `heroOpacity` (0–100, opacité voile), `heroCaption`, `worksBg` (photo floutée derrière « Travaux », masque sur `.works-bgwrap`), `cards.{photo,video,creations}` (null = image par défaut tirée du contenu), `featured` (slug projet). Sur accueil, menu desktop = pastille en verre (`body.home:not(.scrolled)`).
-- **Fonds de page** : `pageBgs.{photo,video,creations,contact}` (réglables en haut onglets Vidéos / Galeries / Créations, et dans Général pour Contact) ; pages de détail (galerie, création, projet) utilisent leur couverture.
+- **Style « net et sobre » (2026-11-26, inspiré de benevolence.fr)** : AUCUN flou, voile givré, fondu blanc vers le fond ni verre dépoli ; fonds unis, bandeaux sombres (`--ink`/`--on-ink` : Services de l'accueil, pied de page), coins `--radius` 4 px, ombres `--shadow` discrètes, pas de soulèvement ni zoom au survol (le dégradé de la carte fonce un peu). Apparitions `.reveal` = fondu + montée 20 px en .7 s ; transition de page = fondu enchaîné rapide, menu immobile ; plus de parallaxe. Boutons : classe `.btn` (+ `.light`, `.ghost`) dans global.css.
+- **Accueil** : menu = barre pleine (68 px, 60 sur tél.) ; photo nette sous le menu, texte blanc sur dégradé sombre (`heroOpacity` 0–100 = assombrissement), bouton « Demander un devis » ; puis logos clients, Réalisations, bandeau Services sombre, projet à la une. `heroSide`, `heroCaption`, `cards.{photo,video,creations}`, `featured`. `home.worksBg` et `pageBgs` ne s'affichent plus (Backdrop.astro ne rend rien), retirés de l'admin.
+- **Pro / perso (2026-11-26)** : galeries, vidéos (par vidéo), créations et projets ont `pro` (absent = pro ; `false` = perso). `isPro()`, `videosBy()`, `hasPerso()` dans media.ts. Pages Photo/Vidéo/Créations + accueil = pro seulement ; tout le perso sur `/perso` (lien en bas des pages et dans le pied de page). Interrupteur « Prestation pro / Projet perso » dans chaque élément de l'admin.
+- **Services** : `services.{intro, note, items[], steps[]}` ; offre = `{title, text, photo, youtube, link}` : exemple OPTIONNEL (offre pas encore réalisée = pas d'exemple, jamais de photo sans rapport). Cartes toutes identiques, l'exemple est une petite vignette en plus.
+- **Clients** : `clients[] = {name, url, logo, mono}` ; logos en couleurs (fichiers `public/media/client-*.svg|webp`, SVG avec width/height sinon invisibles en flex) ; `mono` = teinte unie pour logo blanc (Badaboum). L'admin affiche les SVG depuis le site en ligne (raw GitHub les sert en texte).
+- **À propos** `about.{title,text,photo}`, **mentions légales** `legal.{name,status,siret,address,host}`, `settings.zone` (zone d'intervention). JSON-LD ProfessionalService sur l'accueil (Base.astro).
+- **Ton** : le site vouvoie le visiteur ; l'admin tutoie Quentin.
+- **Téléphone** : tester à 375 px (preset mobile) ; cartes de galeries en 2 colonnes, services en étiquettes sur l'accueil, champs de formulaire à 16 px (sinon zoom iPhone), grilles en `minmax(0,1fr)` (sinon débordement).
 - 2e `astro dev` refusé si autre session en fait tourner un : utiliser config `portfolio-build` (astro preview du build, port 4330).
 - **Redirections** anciennes URL Adobe (`/projet-mp`, `/work`, `/copie-de-nevera`…) dans `astro.config.mjs` → `redirects`.
 - **Miniatures YouTube** : `maxresdefault` (16/9) ; `hqdefault` a bandes noires. VideoEmbed retombe sur hqdefault si maxres absent.
 
 - **Texte enrichi** : `rich()` (media.ts) transforme `**mot**` en gras (HTML échappé). Utilisé pour intro projets (page projet + « À la une »).
 - **Page projet** : bannière couverture arrondie avec titre incrusté, puis texte | vidéo côte à côte, puis sections photo compactes (PhotoGrid columns=5).
-- **Accueil** : cartes Photo/Vidéo/Créations alignées (pas de décalage ni parallaxe sur cartes), survol = seule carte visée se soulève ; pas d'indicateur de défilement ni liens sous accroche ; barre menu progressive via variable CSS `--nav` (0→1) pilotée par défilement.
 
 ### Gestes « appli native » (2026-11, d'après `IsepLife V2/PORTFOLIO_GESTES.md`)
 - `lib/gestures.ts` : seuils communs (8 px avant de choisir l'axe, vitesse sur 100 ms, 25 % de largeur).
 - `lib/lightbox.ts` + `styles/lightbox.css` : visionneuse (ruban de 3 photos, ouverture/fermeture depuis la vignette, glisser vers le bas, zoom pincement/double-tap/molette ×5, appui long = immersion). Ouverte = entrée d'historique `{lb:true}` : le retour du téléphone la ferme.
 - `lib/justified.ts` : sur le site, grille placée en JS (`.pgrid.is-js`, positions absolues), rangées au plus près d'une largeur cible en « formats » ; niveau « paires » sur téléphone ; zoom de grille au pincement / Ctrl+molette (cases animées par transform, la vraie grille n'est reposée qu'à la fin). L'admin garde la grille CSS.
 - `lib/pageGestures.ts` : bords élastiques (tout le site) + balayage vers la droite = retour sur pages de détail (`<Base back="/photo">` → `data-back`). Contenu enveloppé dans `#page` (le menu fixe reste dehors).
-- Transitions entre pages : `@view-transition` dans global.css + script `pagereveal` dans Base.astro (types `push`/`pop`).
+- Transitions entre pages : `@view-transition` dans global.css (fondu enchaîné sobre) ; script `pagereveal` dans Base.astro saute la transition après un retour par balayage.
 
 ## Back-office (`src/admin/`)
 
@@ -122,9 +129,10 @@ Pas de serveur : admin lit/écrit repo via API GitHub, depuis navigateur.
 
 ## Contenu et décisions
 
-- 6 galeries, 10 vidéos (4 catégories), 3 créations (BAIANA, NEVERA, EXALTE), 1 projet (Machu Picchu).
+- 9 galeries (Paris, Pérou, Italie, Thaïlande = perso), 10 vidéos (Aftermovies + Interviews = pro ; Documentaires de voyage + Clips = perso), 3 créations (perso), 1 projet (Machu Picchu, perso, à la une sous « Projet personnel »).
+- 2026-11-26, virage « pro » (Quentin auto-entrepreneur, voulait moins « vlogueur ») : vouvoiement, devis, services, clients, mentions légales. Offres : mariage, séminaires et événements d'entreprise, reportage photo, interviews, captation, aftermovies, plans commerciaux ; **pas de graphisme**. Tarifs « sur devis », déplacements compris, partout en France. Clients : ISEP, Lenovo, Cercle InterL, Maria Schools, SeeHaptic, CityMood (ancien logo bleu, bulle + immeubles, récupéré sur web.archive.org), Badaboum. Interviews IsepLive = pro. Pas encore d'avis clients (il en demandera).
 - Photos importées de l'ancien site Adobe le 2026-10-20 (≈520, IDs `a-<uuid>` dans public/media, ~189 Mo). Photo d'accueil = photo du Pérou par défaut.
 - BAIANA : année « 2025-2026 » (confirmé par Quentin).
 - Quentin ne veut **pas** de collaborateur (Martin) : projet perso, repo réservé à lui.
-- Préférences Quentin : pas de grands vides, pas de traits/séparateurs « archaïques », pas d'éléments décoratifs inutiles ; **pas de zoom sur images** (ni survol ni défilement : seulement fondus et parallaxe légère) ; pas de jaune ; rendu moderne, épuré, typo pas trop grosse ; thème clair ; tout modifiable depuis admin ; seul administrateur.
+- Préférences Quentin : pas de grands vides, pas de traits/séparateurs « archaïques », pas d'éléments décoratifs inutiles ; **pas de zoom sur images** (ni survol ni défilement) ; depuis 2026-11-26 : **pas de flou ni de fondu blanc**, rendu « carré », sobre et pro comme benevolence.fr (il aime : apparitions, fluidité, transitions, sobriété) ; pas de jaune ; rendu moderne, épuré, typo pas trop grosse ; thème clair ; tout modifiable depuis admin ; seul administrateur.
 - Bouton Publier de l'admin testé et fonctionnel par Quentin (2026-10).

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Clients from '../components/Clients.astro';
+import { content, url, single, cropStyle, rich, paragraphs } from '../lib/media';
+import { ASPECT } from '../lib/layout';
+
+const { about, settings, services } = content;
+const photo = single(about?.photo ?? null);
+const paras = paragraphs(about?.text ?? '');
+---
+<Base title="À propos" description={`${settings.name}, ${settings.role.toLowerCase()} à Paris. ${paras[0]?.replace(/\*\*/g, '').slice(0, 120) ?? ''}`}>
+  <div class="wrap">
+    <div class:list={['about', { 'no-photo': !photo }]}>
+      {photo && (
+        <div class="portrait reveal" style={`aspect-ratio:${ASPECT.about}`}>
+          <img src={photo.src} style={cropStyle(photo)} alt={settings.name} fetchpriority="high" />
+        </div>
+      )}
+      <div class="text">
+        <p class="mono kicker">À propos</p>
+        <h1 class="display">{about?.title || settings.name}</h1>
+        {paras.map((p) => <p class="lede" set:html={rich(p)} />)}
+        <p class="mono facts">{[settings.role, settings.zone, services?.note].filter(Boolean).join(' · ')}</p>
+        <div class="actions">
+          <a href={url('/contact')} class="btn">Demander un devis</a>
+          <a href={url('/services')} class="link-arrow">Voir les services <span>→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust"><Clients /></div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+    padding-top: clamp(112px, 16vh, 160px);
+  }
+  .about.no-photo { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .portrait {
+    position: relative; overflow: hidden; border-radius: var(--radius); background: var(--raised);
+    box-shadow: var(--shadow);
+  }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .kicker { margin: 0 0 16px; }
+  h1 { font-size: clamp(46px, 5.6vw, 84px); margin: 0 0 26px var(--display-shift); }
+  .text .lede { margin: 0 0 16px; }
+  .facts { margin: 24px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+  .trust { margin-top: clamp(72px, 12vh, 140px); }
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; }
+    .portrait { max-width: 420px; }
+  }
+</style>

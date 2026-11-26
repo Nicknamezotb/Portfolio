@@ -1,3 +1,5 @@
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource/bebas-neue/400.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/dm-sans';
@@ -11,19 +13,34 @@
   --muted: color-mix(in srgb, var(--text) 62%, var(--bg));
   --dim: color-mix(in srgb, var(--text) 45%, var(--bg));
   --line: color-mix(in srgb, var(--text) 13%, var(--bg));
-  --raised: color-mix(in srgb, var(--text) 6%, var(--bg));
+  --raised: color-mix(in srgb, var(--text) 5%, var(--bg));
+  /* bandeaux sombres (Services, pied de page) */
+  --ink: color-mix(in srgb, var(--text) 94%, #000);
+  --on-ink: color-mix(in srgb, var(--bg) 92%, #fff);
 
-  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  /* Titres : serif élégante par défaut ; « Bebas » possible depuis l'admin (Base.astro remplace ces variables) */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --display-ls: -.005em;   /* espacement des lettres des titres */
+  --display-lh: 1;         /* hauteur de ligne des titres */
+  --display-shift: -0.02em; /* compense la marge intégrée à gauche des lettres */
+  --display-case: none;
+  /* Ton nom (grand titre de l'accueil, nom dans le menu) : sans empattements, gras et resserré */
+  --name-font: 'Inter Variable', system-ui, sans-serif;
+  --name-weight: 640;
+  --name-ls: -.035em;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   /* petits textes (infos, menu, légendes) : police arrondie et simple */
   --font-mono: 'DM Sans Variable', system-ui, sans-serif;
 
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1320px;
+  --radius: 4px;            /* coins : nets, à peine adoucis */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
-  /* Ombre douce des textes posés sur une photo : halo couleur du fond + légère ombre portée */
-  --soft-shadow: 0 0 24px color-mix(in srgb, var(--bg) 70%, transparent), 0 2px 12px rgb(0 0 0 / .14);
+  /* Ombre des textes blancs posés sur une photo */
+  --photo-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 2px 18px rgb(0 0 0 / .25);
+  /* Ombre des cadres photo : discrète */
+  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 10px 30px -18px rgb(0 0 0 / .35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,81 +64,93 @@ button { font: inherit; color: inherit; }
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: .015em;
-  line-height: .95;
+  letter-spacing: var(--display-ls);
+  line-height: var(--display-lh);
+  text-transform: var(--display-case);
   margin: 0;
 }
+.display em, .display i { font-style: var(--display-em, italic); }
 .mono {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   font-weight: 500;
   text-transform: uppercase;
   color: var(--muted);
 }
 .lede { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7; color: color-mix(in srgb, var(--text) 82%, var(--bg)); max-width: 60ch; }
 
-.page-head { padding-block: clamp(112px, 16vh, 160px) clamp(36px, 6vh, 64px); }
-.page-head h1 { font-size: clamp(48px, 7vw, 96px); margin-left: -0.045em; /* compense la marge intégrée aux lettres de Bebas Neue : bord gauche aligné au reste */ }
+.page-head { padding-block: clamp(120px, 17vh, 168px) clamp(36px, 6vh, 64px); }
+.page-head h1 { font-size: clamp(52px, 7.4vw, 104px); margin-left: var(--display-shift); }
 .page-head .mono { display: block; }
-.page-head h1 + .mono { margin-top: 16px; }
+.page-head h1 + .mono { margin-top: 18px; }
+/* Téléphone : moins d'espace au-dessus des titres de page, texte d'intro un peu plus petit */
+@media (max-width: 560px) {
+  .page-head { padding-block: 104px 28px; }
+  .lede { font-size: 15.5px; line-height: 1.65; }
+}
 
 .section { padding-block: clamp(48px, 8vh, 96px); }
 .section-title {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
   margin-bottom: clamp(24px, 3vw, 36px);
 }
-.section-title h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.section-title h2 { font-size: clamp(30px, 3vw, 42px); }
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: .6em;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 4px;
   transition: color .3s, border-color .3s;
 }
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
-.link-arrow span { transition: transform .3s var(--ease); }
-.link-arrow:hover span { transform: translateX(4px); }
+.link-arrow > span:last-child { transition: transform .3s var(--ease); }
+.link-arrow:hover > span:last-child { transform: translateX(4px); }
+
+/* Boutons pleins (pastilles) : un seul style partout */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em; height: 46px; padding: 0 24px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  background: var(--text); color: var(--bg); border: 0; cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+.btn:hover { background: var(--accent); }
+.btn.light { background: #fff; color: #111; }
+.btn.light:hover { background: var(--accent); color: #fff; }
+.btn.ghost { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.btn.ghost:hover { background: currentColor; }
+.btn.ghost:hover > * { color: var(--bg); }
 
 .back { display: inline-block; margin-bottom: 20px; transition: color .3s; }
 .back:hover { color: var(--text); }
 
 .img-frame { overflow: hidden; background: var(--raised); }
-.img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.img-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Apparition douce au scroll : fondu + montée + léger flou, en cascade via --i */
+/* Apparition au défilement : simple fondu avec une petite montée (pas de flou), en cascade via --i */
 .reveal {
-  opacity: 0; transform: translateY(18px); filter: blur(3px);
-  transition: opacity 1.1s var(--ease-out), transform 1.3s var(--ease-out), filter 1.1s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 110ms);
-  will-change: opacity, transform;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
-.reveal.in { opacity: 1; transform: none; filter: none; }
+.reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* Gestes de page (lib/pageGestures.ts) : pas de rebond natif en plus de notre élastique */
 html, body { overscroll-behavior-y: none; }
 img { -webkit-user-drag: none; }
 
-/* Transitions entre pages (navigateurs récents ; ailleurs, changement de page normal).
-   Une page de détail arrive par la droite, légèrement étirée en hauteur, et se resserre en se posant ;
-   en revenant, elle repart vers la droite. Le menu ne bouge pas. */
+/* Transitions entre pages (navigateurs récents ; ailleurs, changement de page normal) :
+   fondu enchaîné rapide, la nouvelle page monte à peine. Le menu reste immobile. */
 @view-transition { navigation: auto; }
 header.nav { view-transition-name: site-nav; }
-::view-transition-group(root) { animation-duration: .3s; }
-html:active-view-transition-type(push)::view-transition-new(root) {
-  animation: vtIn .42s cubic-bezier(.22, .61, .36, 1) both; transform-origin: top;
-}
-html:active-view-transition-type(push)::view-transition-old(root) { animation: vtBehind .42s cubic-bezier(.22, .61, .36, 1) both; }
-html:active-view-transition-type(pop)::view-transition-old(root) {
-  z-index: 1; animation: vtOut .32s cubic-bezier(.22, .61, .36, 1) both;
-}
-html:active-view-transition-type(pop)::view-transition-new(root) { animation: vtFromBehind .32s cubic-bezier(.22, .61, .36, 1) both; }
-@keyframes vtIn { from { transform: translateX(100%) scaleY(1.035); } }
-@keyframes vtBehind { to { transform: translateX(-18%); opacity: .7; } }
-@keyframes vtOut { to { transform: translateX(100%); } }
-@keyframes vtFromBehind { from { transform: translateX(-18%); opacity: .7; } }
+::view-transition-group(site-nav) { animation: none; }
+::view-transition-old(site-nav), ::view-transition-new(site-nav) { animation: none; }
+::view-transition-old(root) { animation: vtOut .22s ease-in both; }
+::view-transition-new(root) { animation: vtIn .45s cubic-bezier(.16, 1, .3, 1) .06s both; }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

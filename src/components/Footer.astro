@@ -1,67 +1,106 @@
 ---
-import { content, url } from '../lib/media';
+// Pied de page : bandeau sombre uni, appel à l'action puis colonnes de liens (structure nette, sans traits ni fondus).
+import { content, url, hasPerso, isPro } from '../lib/media';
 const { settings } = content;
-// Pas d'encart « Travaillons ensemble » sur la page Contact elle-même
+const nav = [
+  { href: '/photo', label: 'Photo' },
+  { href: '/video', label: 'Vidéo' },
+  ...(content.creations.some(isPro) ? [{ href: '/creations', label: 'Créations' }] : []),
+  { href: '/services', label: 'Services' },
+  { href: '/a-propos', label: 'À propos' },
+  { href: '/contact', label: 'Contact' },
+];
+const infos = [
+  ...(hasPerso() ? [{ href: '/perso', label: 'Projets personnels' }] : []),
+  { href: '/mentions-legales', label: 'Mentions légales' },
+];
+// Pas d'appel « Travaillons ensemble » sur la page Contact elle-même
 const onContact = Astro.url.pathname.replace(/\/+$/, '').endsWith('/contact');
 ---
 <footer class="footer">
   <div class="wrap">
-    <!-- Encart de contact : panneau arrondi et doux, sans trait de séparation -->
     {!onContact && (
-    <div class="contact-card reveal">
-      <div class="cc-text">
-        <p class="mono">Un projet, une collaboration ?</p>
-        <h2 class="display">Travaillons ensemble</h2>
+      <div class="cta reveal">
+        <div>
+          <p class="mono">Un événement, un tournage, un projet ?</p>
+          <h2 class="display">Travaillons <em>ensemble</em></h2>
+        </div>
+        <div class="cta-actions">
+          <a href={url('/contact')} class="btn light">Demander un devis</a>
+          <a href={url('/services')} class="link-arrow">Voir les services <span>→</span></a>
+        </div>
       </div>
-      <div class="cc-actions">
-        <a href={url('/contact')} class="pill solid">Me contacter</a>
-      </div>
-    </div>
     )}
 
-    <div class="bottom">
-      <span class="mono">© {new Date().getFullYear()} {settings.name}</span>
-      <ul>
-        {settings.socials.map((s) => <li><a class="mono" href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
-      </ul>
+    <div class="cols">
+      <div class="col id">
+        <a href={url('/')} class="name">{settings.name}</a>
+        <p>{settings.role}</p>
+        {settings.zone && <p>{settings.zone}</p>}
+      </div>
+      <div class="col nav">
+        <p class="mono">Navigation</p>
+        <ul>{nav.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
+      <div class="col">
+        <p class="mono">Réseaux</p>
+        <ul>{settings.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+      </div>
+      <div class="col">
+        <p class="mono">Infos</p>
+        <ul>{infos.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
     </div>
+
+    <p class="mono copy">© {new Date().getFullYear()} {settings.name}</p>
   </div>
 </footer>
 
 <style>
-  .footer { margin-top: clamp(64px, 12vh, 140px); padding-bottom: 8px; }
-
-  .contact-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
-    padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--text) 4%, var(--bg));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent);
+  .footer {
+    margin-top: clamp(80px, 14vh, 160px);
+    background: var(--ink); color: var(--on-ink);
+    --soft: color-mix(in srgb, var(--on-ink) 62%, var(--ink));
   }
-  .cc-text .mono { margin: 0 0 10px; }
-  .cc-text h2 { font-size: clamp(32px, 3.6vw, 52px); }
+  .footer .mono { color: var(--soft); }
 
-  .cc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pill {
-    font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer;
-    display: inline-flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px;
-    font-size: 14px; font-weight: 500; white-space: nowrap;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);
-    transition: background .4s var(--ease-out), color .4s var(--ease-out), box-shadow .4s var(--ease-out), transform .4s var(--ease-out);
+  .cta {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+    padding-block: clamp(56px, 10vh, 104px) clamp(44px, 7vh, 72px);
   }
-  .pill:hover { box-shadow: inset 0 0 0 1px var(--text); transform: translateY(-2px); }
-  .pill.solid { background: var(--text); color: var(--bg); box-shadow: none; }
-  .pill.solid:hover { background: var(--accent); }
+  .cta .mono { margin: 0 0 14px; }
+  .cta h2 { font-size: clamp(44px, 6vw, 88px); }
+  .cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .footer .link-arrow { color: var(--on-ink); border-color: color-mix(in srgb, var(--on-ink) 30%, var(--ink)); }
+  .footer .link-arrow:hover { border-color: var(--on-ink); }
 
-  .bottom { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; padding: 28px 4px 24px; }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 22px; margin: 0; padding: 0; }
-  ul a { transition: color .3s; }
-  ul a:hover { color: var(--text); }
+  .cols {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px;
+    padding-block: clamp(36px, 6vh, 56px);
+  }
+  .col p { margin: 0 0 6px; font-size: 14px; color: var(--soft); }
+  .col .mono { margin-bottom: 14px; font-size: 11px; }
+  .name { display: inline-block; margin-bottom: 12px; font-family: var(--name-font); font-weight: var(--name-weight); letter-spacing: -.02em; font-size: 20px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul a { font-size: 14px; transition: color .3s; }
+  ul a:hover { color: var(--soft); }
+  .copy { margin: 0; padding-bottom: 28px; font-size: 11px; }
 
-  @media (max-width: 640px) {
-    .cc-actions { width: 100%; }
-    .pill { flex: 1 1 auto; justify-content: center; }
-    .bottom { flex-direction: column-reverse; align-items: flex-start; }
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .col.id { grid-column: span 2; }
+  }
+  /* Téléphone : pied de page court (la navigation est déjà dans le menu) */
+  @media (max-width: 560px) {
+    .footer { margin-top: 64px; }
+    .cta { padding-block: 48px 32px; gap: 22px; }
+    .cta h2 { font-size: 44px; }
+    .cols { gap: 22px 16px; padding-block: 8px 28px; }
+    .col.nav { display: none; }
+    .col.id p { display: none; }
+    .name { margin-bottom: 0; font-size: 18px; }
+    .col .mono { margin-bottom: 10px; }
+    ul { gap: 6px; }
+    .copy { padding-bottom: 22px; }
   }
 </style>
-

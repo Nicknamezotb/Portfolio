@@ -4,23 +4,25 @@ import Backdrop from '../../components/Backdrop.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import { GRID } from '../../lib/layout';
 import VideoEmbed from '../../components/VideoEmbed.astro';
-import { content, url, photos, cover } from '../../lib/media';
+import { content, url, photos, cover, isPro } from '../../lib/media';
 
 export function getStaticPaths() {
-  const { creations } = content;
-  return creations.map((c, i) => ({
-    params: { slug: c.slug },
-    props: { c, next: creations[(i + 1) % creations.length] },
-  }));
+  return content.creations.map((c) => {
+    const same = content.creations.filter((x) => isPro(x) === isPro(c));
+    const i = same.indexOf(c);
+    return { params: { slug: c.slug }, props: { c, next: same[(i + 1) % same.length] } };
+  });
 }
 const { c, next } = Astro.props;
 const backdrop = cover(c.sections.flatMap((s) => s.photos), c.slug);
+// Retour : la page Créations si elle liste des créations pro, sinon les projets personnels
+const back = isPro(c) || !content.creations.some(isPro) ? { href: '/creations', label: 'Créations' } : { href: '/perso', label: 'Projets personnels' };
 ---
-<Base back="/creations" title={c.title} description={`${c.title}, ${c.org} ${c.year} : ${c.work}.`}>
+<Base back={back.href} title={c.title} description={`${c.title}, ${c.org} ${c.year} : ${c.work}.`}>
   <Backdrop photo={backdrop} />
   <div class="wrap">
     <header class="page-head">
-      <a href={url('/creations')} class="mono back">← Créations</a>
+      <a href={url(back.href)} class="mono back">← {back.label}</a>
       <h1 class="display">{c.title}</h1>
     </header>
 

@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Clients from '../components/Clients.astro';
+import { content, url, single, cropStyle, anchor, ytThumb } from '../lib/media';
+
+const { services, settings } = content;
+const items = services?.items ?? [];
+const steps = services?.steps ?? [];
+// Exemple d'une offre : photo choisie, sinon miniature de la vidéo. Une offre pas encore réalisée n'en a pas :
+// toutes les cartes ont le même style, l'exemple n'est qu'un plus.
+const example = (s: (typeof items)[number]) => {
+  const p = single(s.photo ?? null);
+  if (p) return { src: p.thumb ?? p.src, style: cropStyle(p) };
+  if (s.youtube) return { src: ytThumb(s.youtube), style: undefined };
+  return null;
+};
+---
+<Base title="Services" description={`${settings.name}, photographe et vidéaste : ${items.map((s) => s.title.toLowerCase()).join(', ')}. ${services?.note ?? ''}`}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Services</h1>
+      {services?.intro && <p class="lede">{services.intro}</p>}
+      {(services?.note || settings.zone) && <p class="mono meta">{[services?.note, settings.zone].filter(Boolean).join(' · ')}</p>}
+    </header>
+
+    <div class="offers">
+      {items.map((s, i) => {
+        const ex = example(s);
+        const href = s.link ? url(s.link) : undefined;
+        return (
+          <article class="offer reveal" id={anchor(s.title)} style={`--i:${i % 2}`}>
+            <h2 class="display">{s.title}</h2>
+            <p>{s.text}</p>
+            <div class="foot">
+              {(ex || href) && (
+                <a href={href} class="example" aria-disabled={href ? undefined : 'true'}>
+                  {ex && <span class="thumb"><img src={ex.src} style={ex.style} alt="" loading="lazy" /></span>}
+                  {href && <span class="mono"><span class="long">Voir un exemple</span><span class="short">Exemple</span> →</span>}
+                </a>
+              )}
+              <a href={url(`/contact?service=${encodeURIComponent(s.title)}`)} class="link-arrow quote"><span class="long">Demander un devis</span><span class="short">Devis</span> <span>→</span></a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    {steps.length > 0 && (
+      <section class="steps">
+        <div class="section-title reveal"><h2 class="display">Comment ça se passe</h2></div>
+        <ol>
+          {steps.map((s, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              <span class="num display">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <div class="trust"><Clients /></div>
+  </div>
+</Base>
+
+<style>
+  .page-head .lede { margin: 18px 0 0; }
+  .meta { margin-top: 16px; }
+
+  /* Cartes d'offre : même style pour toutes, avec ou sans exemple */
+  .offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 2vw, 24px); }
+  .offer {
+    display: flex; flex-direction: column; scroll-margin-top: 96px;
+    padding: clamp(24px, 3vw, 40px); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--text) 4%, var(--bg));
+    transition: background .5s var(--ease-out);
+  }
+  .offer:target { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+  .offer h2 { font-size: clamp(30px, 3vw, 42px); }
+  .offer > p { margin: 12px 0 24px; color: color-mix(in srgb, var(--text) 82%, var(--bg)); max-width: 52ch; }
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+  .example { display: inline-flex; align-items: center; gap: 14px; }
+  .example[aria-disabled] { pointer-events: none; }
+  .thumb {
+    position: relative; display: block; width: 112px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--raised);
+    box-shadow: var(--shadow);
+  }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .example .mono { color: var(--text); transition: color .3s; }
+
+  .example:hover .mono { color: var(--accent); }
+  .quote { margin-left: auto; }
+
+  .steps { margin-top: clamp(72px, 12vh, 140px); }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 24px); }
+  li { padding: clamp(22px, 3vw, 32px); border-radius: var(--radius); background: color-mix(in srgb, var(--text) 4%, var(--bg)); }
+  .num { font-size: 40px; color: var(--accent); }
+  h3 { font-size: 16px; font-weight: 600; margin: 12px 0 6px; }
+  li p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .trust { margin-top: clamp(72px, 12vh, 140px); }
+
+  .short { display: none; }
+  @media (max-width: 860px) { .offers { grid-template-columns: 1fr; } ol { grid-template-columns: 1fr; } }
+  /* Téléphone : cartes plus serrées, exemple et devis sur une seule ligne */
+  @media (max-width: 560px) {
+    .offers { gap: 10px; }
+    .offer { padding: 20px; border-radius: var(--radius); }
+    .offer h2 { font-size: 27px; }
+    .offer > p { margin: 8px 0 16px; font-size: 14.5px; line-height: 1.55; }
+    .foot { flex-wrap: nowrap; gap: 12px; }
+    .thumb { width: 64px; border-radius: 5px; }
+    .example { gap: 10px; }
+    .long { display: none; } .short { display: inline; }
+    .link-arrow.quote .short { display: inline; }
+    ol { gap: 10px; }
+    li { padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; }
+    .num { font-size: 30px; grid-row: span 2; }
+    h3 { margin: 0 0 4px; }
+    .steps, .trust { margin-top: 56px; }
+  }
+</style>

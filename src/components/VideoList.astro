@@ -1,0 +1,51 @@
+---
+// Vidéos rangées par catégorie (page Vidéo et page Projets personnels).
+// Chaque catégorie a une ancre (ex. /video#interviews) pour y renvoyer depuis la page Services.
+import VideoEmbed from './VideoEmbed.astro';
+import { url, anchor } from '../lib/media';
+import type { VideoCategory } from '../lib/types';
+
+interface Props { categories: VideoCategory[] }
+const { categories } = Astro.props;
+---
+{categories.map((cat) => (
+  <section class="cat" id={anchor(cat.category)}>
+    <div class="section-title reveal">
+      <h2 class="display">{cat.category}</h2>
+      <span class="mono">{cat.items.length}</span>
+    </div>
+    <div class="list">
+      {cat.items.map((v, i) => (
+        <article class="item reveal" style={"--i:" + (i % 2)}>
+          <div class="frame"><VideoEmbed id={v.youtube} title={v.title} /></div>
+          <div class="caption">
+            <h3>{v.title}</h3>
+            {v.subtitle && <p class="sub">{v.subtitle}</p>}
+            {(v.credit || v.year) && <p class="mono">{[v.credit, v.year].filter(Boolean).join(' · ')}</p>}
+            {v.link && <a href={url(v.link)} class="link-arrow">Voir le projet <span>→</span></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+))}
+
+<style>
+  .cat { margin-bottom: clamp(56px, 10vh, 112px); scroll-margin-top: 96px; }
+  .list { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(36px, 5vw, 64px) clamp(14px, 2.4vw, 32px); }
+  /* Même style que les cartes : coins arrondis, ombre douce, la carte visée se soulève */
+  .frame {
+    border-radius: var(--radius); overflow: hidden; background: #1c1d22;
+    box-shadow: var(--shadow);
+    transition: box-shadow .9s var(--ease-out), transform .9s var(--ease-out);
+  }
+  .item:hover .frame { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 16px 40px -18px rgb(0 0 0 / .45); }
+  .item h3 { transition: color .4s; }
+  .item:hover h3 { color: var(--accent); }
+  .caption { padding-top: 16px; }
+  h3 { font-size: 16px; font-weight: 550; line-height: 1.4; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 8px; font-size: 14px; }
+  .caption .mono { margin: 0; }
+  .link-arrow { margin-top: 14px; }
+  @media (max-width: 760px) { .list { grid-template-columns: 1fr; gap: 28px; } .cat { margin-bottom: 56px; } }
+</style>

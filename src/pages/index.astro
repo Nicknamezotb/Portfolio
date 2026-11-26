@@ -1,12 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { content, url, cover, galleryCover, single, ytThumb, cropStyle, rich } from '../lib/media';
-import { ASPECT } from '../lib/layout';
+import Clients from '../components/Clients.astro';
+import { content, url, cover, galleryCover, single, ytThumb, cropStyle, rich, isPro, videosBy, anchor } from '../lib/media';
+import { homeCardAspect } from '../lib/layout';
 
-const { settings, home, galleries, videos, creations, projects } = content;
+const { settings, home, projects, services } = content;
+// Accueil = prestations pro seulement (les projets perso ont leur page)
+const galleries = content.galleries.filter(isPro);
+const videos = videosBy(true);
+const creations = content.creations.filter(isPro);
 const hero = single(home.heroPhoto) ?? cover([], 'hero');
 const side = home.heroSide === 'right' ? 'right' : 'left';
-const opacity = Math.min(100, Math.max(0, home.heroOpacity ?? 55));
+// « Assombrissement » de la photo derrière le texte (réglage de l'admin, 0–100) : dégradé sombre, net, sans flou
+const shade = Math.min(100, Math.max(0, home.heroOpacity ?? 55)) / 100;
 const [first, ...rest] = settings.name.trim().split(/\s+/);
 
 const firstVideo = videos.flatMap((c) => c.items)[0];
@@ -16,55 +22,58 @@ const featuredImg: { src?: string; thumb: string } | null | undefined =
   featured && (single(featured.cover) ?? (featured.youtube ? { thumb: ytThumb(featured.youtube) } : cover([], featured.slug)));
 
 // Images des cartes : celle choisie dans l'admin, sinon une image par défaut tirée du contenu
-const worksBg = single(home.worksBg ?? null);
 const cards = home.cards ?? { photo: null, video: null, creations: null };
 const entries = [
   {
-    href: '/photo', title: 'Photo', meta: `${galleries.length} galeries`,
+    href: '/photo', title: 'Photo', meta: `${galleries.length} galerie${galleries.length > 1 ? 's' : ''}`,
     pic: single(cards.photo) ?? (galleries[0] ? galleryCover(galleries[0]) : cover([], 'photo')),
   },
   {
-    href: '/video', title: 'Vidéo', meta: `${videoCount} projets`,
+    href: '/video', title: 'Vidéo', meta: `${videoCount} vidéo${videoCount > 1 ? 's' : ''}`,
     pic: single(cards.video) ?? (firstVideo ? { src: ytThumb(firstVideo.youtube) } : null),
   },
-  {
-    href: '/creations', title: 'Créations', meta: `${creations.length} identités visuelles`,
+  ...(creations.length ? [{
+    href: '/creations', title: 'Créations', meta: `${creations.length} identité${creations.length > 1 ? 's' : ''} visuelle${creations.length > 1 ? 's' : ''}`,
     pic: single(cards.creations) ?? cover(creations[0]?.sections.flatMap((s) => s.photos), creations[0]?.slug ?? 'creations'),
-  },
+  }] : []),
 ];
+const cardAr = homeCardAspect(entries.length);
+const featuredPro = featured ? isPro(featured) : true;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base bodyClass="home">
-  <section class:list={['hero', `side-${side}`, { bare: !hero }]} style={`--veil:${opacity}%`}>
-    {hero && <img data-hero-bg class="hero-bg" src={hero.src} style={cropStyle(hero)} alt="" fetchpriority="high" width={hero.w} height={hero.h} />}
-    <div class="veil" aria-hidden="true"></div>
+  <!-- Photo d'accueil nette, texte blanc sur un dégradé sombre (pas de voile flou ni de fondu blanc) -->
+  <section class:list={['hero', `side-${side}`, { bare: !hero }]} style={`--shade:${shade}`}>
+    {hero && <img class="hero-bg" src={hero.src} style={cropStyle(hero)} alt="" fetchpriority="high" width={hero.w} height={hero.h} />}
+    <div class="shade" aria-hidden="true"></div>
 
-    <div class="hero-inner wrap" data-hero-fade>
+    <div class="hero-inner wrap">
       <div class="hero-text">
-        <p class="mono kicker">{settings.role}</p>
-        <h1 class="display">
-          <span class="w">{first}</span>
-          {rest.length > 0 && <span class="w">{rest.join(' ')}</span>}
-        </h1>
-        <p class="tagline">{home.tagline}</p>
+        <p class="mono kicker a1">{settings.role}</p>
+        <h1 class="display a2">{first}{rest.length > 0 && <> {rest.join(' ')}</>}</h1>
+        {home.tagline && <p class="tagline a3">{home.tagline}</p>}
+        <div class="hero-actions a4">
+          <a href={url('/contact')} class="btn light">Demander un devis</a>
+          <a href="#travaux" class="hero-link">Voir les réalisations <span>↓</span></a>
+        </div>
       </div>
     </div>
 
     {home.heroCaption && <p class="mono caption">{home.heroCaption}</p>}
   </section>
 
-  <section id="travaux" class:list={["works", { "has-bg": worksBg }]}>
-    {worksBg && <div class="works-bgwrap" aria-hidden="true"><img class="works-bg" data-par="0.05" src={worksBg.src} style={cropStyle(worksBg)} alt="" loading="lazy" /></div>}
-    <div class="wrap works-inner">
-    <header class="works-head">
-      <h2 class="display reveal" style="--i:1">Travaux</h2>
-    </header>
+  <div class="wrap clients-wrap"><Clients /></div>
 
-    <!-- Trois cartes alignées -->
-    <div class="works-grid" style={`--card-ar:${ASPECT.card}`}>
+  <section id="travaux" class="wrap works">
+    <div class="section-title reveal">
+      <h2 class="display">Réalisations</h2>
+      <span class="mono">Photo · Vidéo</span>
+    </div>
+    <div class="works-grid" style={`--card-ar:${cardAr};--cols:${entries.length}`}>
       {entries.map((e, i) => (
-        <a href={url(e.href)} class={`work work-${i + 1}`} data-fade>
+        <a href={url(e.href)} class={`work work-${i + 1} reveal`} style={`--i:${i}`}>
           <div class="work-media">
-            <div class="zw">{e.pic && <img data-zoom src={e.pic.src} style={cropStyle(e.pic as any)} alt="" loading="lazy" />}</div>
+            {e.pic && <img src={e.pic.src} style={cropStyle(e.pic as any)} alt="" loading="lazy" />}
             <div class="work-cap">
               <span class="mono">{e.meta}</span>
               <h3 class="display">{e.title}</h3>
@@ -74,19 +83,45 @@ const entries = [
         </a>
       ))}
     </div>
-    </div>
   </section>
 
+  {services?.items?.length > 0 && (
+    <section class="svc-band">
+      <div class="wrap svc">
+        <div class="svc-head reveal">
+          <p class="mono">Services</p>
+          <h2 class="display">Ce que je peux faire <em>pour vous</em></h2>
+          {services.intro && <p class="lede">{services.intro}</p>}
+          {(services.note || settings.zone) && <p class="mono note">{[services.note, settings.zone].filter(Boolean).join(' · ')}</p>}
+          <div class="svc-actions">
+            <a href={url('/contact')} class="btn light">Demander un devis</a>
+            <a href={url('/services')} class="link-arrow">Voir les services <span>→</span></a>
+          </div>
+        </div>
+        <ol class="svc-list">
+          {services.items.map((s, i) => (
+            <li class="reveal" style={`--i:${i % 2}`}>
+              <a href={url(`/services#${anchor(s.title)}`)}>
+                <span class="mono num">{pad(i + 1)}</span>
+                <span class="display">{s.title}</span>
+                <span class="svc-text">{s.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
   {featured && (
-    <section class="featured">
-      <a href={url(`/projets/${featured.slug}`)} class="feat" data-fade>
-        {featuredImg && <img data-zoom data-par="0.04" class="feat-img" src={featuredImg.src ?? featuredImg.thumb} style={cropStyle(featuredImg as any)} alt="" loading="lazy" />}
-        <div class="feat-veil" aria-hidden="true"></div>
+    <section class="wrap featured">
+      <a href={url(`/projets/${featured.slug}`)} class="feat reveal">
+        {featuredImg && <img class="feat-img" src={featuredImg.src ?? featuredImg.thumb} style={cropStyle(featuredImg as any)} alt="" loading="lazy" />}
         <div class="feat-text">
-          <p class="mono">À la une{featured.kicker && ` · ${featured.kicker}`}</p>
+          <p class="mono">{featuredPro ? 'À la une' : 'Projet personnel'}{featured.kicker && ` · ${featured.kicker}`}</p>
           <h3 class="display">{featured.title}</h3>
           <p class="feat-intro" set:html={rich(featured.intro.split(/\n\s*\n/)[0])} />
-          <span class="link-arrow">Voir le projet <span>→</span></span>
+          <span class="mono more">Voir le projet <span>→</span></span>
         </div>
         {(featured.place || featured.date) && <p class="mono feat-meta">{[featured.place, featured.date].filter(Boolean).join(' · ')}</p>}
       </a>
@@ -94,287 +129,147 @@ const entries = [
   )}
 </Base>
 
-<script>
-  // Animations liées au défilement, lissées (chaque valeur « glisse » vers sa cible au lieu de sauter) :
-  //  - hero : le texte s'estompe, monte et se floute ; la photo descend plus lentement (profondeur)
-  //  - [data-par]  : l'élément défile à sa propre vitesse (composition qui « respire »)
-  //  - [data-zoom] : l'image dézoome doucement en arrivant au centre de l'écran
-  //  - [data-fade] : fondu d'entrée par le bas, léger estompage en sortant par le haut
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroText = document.querySelector<HTMLElement>('[data-hero-fade]');
-  const heroBg = document.querySelector<HTMLElement>('[data-hero-bg]');
-  const pars = [...document.querySelectorAll<HTMLElement>('[data-par]')];
-  const zooms = [...document.querySelectorAll<HTMLElement>('[data-zoom]')];
-  const fades = [...document.querySelectorAll<HTMLElement>('[data-fade]')];
-
-  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const smooth = (t: number) => t * t * (3 - 2 * t);
-  const state = new Map<HTMLElement, Record<string, number>>();
-  const lerp = (el: HTMLElement, key: string, target: number, k = 0.12) => {
-    const s = state.get(el) ?? (state.set(el, {}), state.get(el)!);
-    const cur = s[key] ?? target;
-    const next = cur + (target - cur) * k;
-    s[key] = Math.abs(next - target) < 0.0005 ? target : next;
-    return { v: s[key], moving: s[key] !== target };
-  };
-
-  if (still) {
-    fades.forEach((el) => (el.style.opacity = '1'));
-  } else {
-    let running = false;
-    const frame = () => {
-      let moving = false;
-      const vh = innerHeight;
-      const mobile = innerWidth < 720;
-
-      if (heroText) {
-        // Sans lissage : le hero suit exactement le défilement, donc plus aucun mouvement
-        // résiduel une fois revenu tout en haut (et rien ne bouge pendant le rebond du navigateur).
-        const p = clamp(Math.max(0, scrollY) / (vh * 0.7));
-        heroText.style.opacity = String(1 - p);
-        heroText.style.transform = p ? `translate3d(0, ${p * -40}px, 0)` : '';
-        heroText.style.filter = ''; // fondu sans flou
-        if (heroBg) {
-          heroBg.style.transform = p ? `translate3d(0, ${p * vh * 0.1}px, 0)` : '';
-          // la photo s'estompe doucement en descendant, pour enchaîner sans rupture sur la suite
-          heroBg.style.opacity = ''; // la photo garde son éclat : pas de voile blanc en descendant
-        }
-      }
-
-      for (const el of fades) {
-        const r = el.getBoundingClientRect();
-        // 0 quand le haut de l'élément touche le bas de l'écran, 1 quand il est monté de 35 % de l'écran
-        const enter = smooth(clamp((vh - r.top) / (vh * 0.35)));
-        // estompage léger quand l'élément quitte l'écran par le haut
-        const leave = 1 - 0.55 * smooth(clamp(-r.bottom / (vh * 0.4) + 1.6));
-        const o = lerp(el, 'o', enter * leave, 0.1);
-        moving ||= o.moving;
-        el.style.opacity = o.v.toFixed(3);
-        el.style.setProperty('--enter', o.v.toFixed(3));
-      }
-
-      for (const el of pars) {
-        const r = el.getBoundingClientRect();
-        const center = r.top + r.height / 2 - vh / 2;
-        const speed = parseFloat(el.dataset.par || '0') * (mobile ? 0.4 : 1);
-        const y = lerp(el, 'y', -center * speed, 0.1);
-        moving ||= y.moving;
-        el.style.transform = `translate3d(0, ${y.v.toFixed(2)}px, 0)`;
-      }
-
-      for (const img of zooms) {
-        const r = (img.closest('.work-media, .feat') ?? img).getBoundingClientRect();
-        const t = clamp(1 - Math.abs(r.top + r.height / 2 - vh / 2) / vh);
-        const s = lerp(img, 's', 1, 0.1);
-        moving ||= s.moving;
-        // l'image de « À la une » a aussi une parallaxe : on combine les deux
-        const y = img.dataset.par ? (state.get(img)?.y ?? 0) : 0;
-        img.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.v.toFixed(4)})`;
-      }
-
-      running = moving;
-      if (moving) requestAnimationFrame(frame);
-    };
-    const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    // premier rendu : on part de l'état « invisible » pour que les cartes glissent en place
-    fades.forEach((el) => state.set(el, { o: 0 }));
-    kick();
-  }
-</script>
-
 <style>
-  /* ---------- Hero plein écran, texte incrusté sur un voile ---------- */
+  /* ---------- Accueil : photo plein écran sous le menu ---------- */
   .hero {
-    position: relative; height: 100svh; min-height: 620px; overflow: hidden;
-    display: flex; align-items: flex-end;
+    position: relative; margin-top: 68px; height: calc(100svh - 68px); min-height: 560px; overflow: hidden;
+    display: flex; align-items: flex-end; background: #111; color: #fff;
   }
-  .hero-bg {
-    will-change: transform;
-    position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; /* dépasse en haut et en bas : le décalage ne découvre jamais le fond */
-    animation: settle 2.8s var(--ease) both;
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: heroIn 1.2s var(--ease-out) both; }
+  @keyframes heroIn { from { opacity: 0; } }
+  /* Dégradé sombre côté texte + bas de l'image : lisible, sans flou */
+  .shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)) 0%, rgb(0 0 0 / 0) 55%),
+      linear-gradient(to right, rgb(0 0 0 / calc(var(--shade) * .55)) 0%, rgb(0 0 0 / 0) 60%);
   }
-  @keyframes settle { from { opacity: 0; } }
+  .side-right .shade {
+    background:
+      linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)) 0%, rgb(0 0 0 / 0) 55%),
+      linear-gradient(to left, rgb(0 0 0 / calc(var(--shade) * .55)) 0%, rgb(0 0 0 / 0) 60%);
+  }
 
-  /* Transition longue et douce vers le reste de la page : la photo se fond progressivement dans la couleur du fond */
-  .hero:not(.bare)::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 18%; z-index: 1; pointer-events: none;
-    background: linear-gradient(to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--bg) 40%, transparent) 55%,
-      var(--bg) 100%);
-  }
-
-  /* Voile : verre dépoli teinté de la couleur du fond, qui s'efface vers la photo */
-  .veil {
-    position: absolute; inset: 0; width: min(780px, 62%);
-    background: linear-gradient(to right,
-      color-mix(in srgb, var(--bg) var(--veil), transparent) 0%,
-      color-mix(in srgb, var(--bg) calc(var(--veil) * .85), transparent) 55%,
-      transparent 100%);
-    backdrop-filter: blur(16px) saturate(1.1);
-    -webkit-backdrop-filter: blur(16px) saturate(1.1);
-    mask-image: linear-gradient(to right, #000 50%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 100%);
-    animation: veilIn 1.6s .3s var(--ease) both;
-  }
-  @keyframes veilIn { from { opacity: 0; transform: translateX(-40px); } }
-  .side-right .veil { left: auto; right: 0; transform-origin: right; }
-  .side-right .veil {
-    background: linear-gradient(to left,
-      color-mix(in srgb, var(--bg) var(--veil), transparent) 0%,
-      color-mix(in srgb, var(--bg) calc(var(--veil) * .85), transparent) 55%,
-      transparent 100%);
-    mask-image: linear-gradient(to left, #000 50%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to left, #000 50%, transparent 100%);
-    animation-name: veilInR;
-  }
-  @keyframes veilInR { from { opacity: 0; transform: translateX(40px); } }
-
-
-  .hero-inner { will-change: opacity, transform; position: relative; z-index: 2; display: flex; padding-bottom: clamp(48px, 10vh, 112px); }
+  .hero-inner { position: relative; z-index: 2; display: flex; padding-bottom: clamp(44px, 9vh, 100px); }
   .side-right .hero-inner { justify-content: flex-end; }
-  .hero-text { max-width: 460px; }
+  .hero-text { max-width: 620px; }
   .side-right .hero-text { text-align: right; }
-
-  .kicker { display: flex; align-items: center; margin: 0 0 22px; color: var(--text); text-shadow: var(--soft-shadow); }
-  .side-right .kicker { justify-content: flex-end; }
-  .hero h1 { font-size: clamp(64px, 8.5vw, 132px); line-height: .86; text-shadow: var(--soft-shadow); }
-  .hero h1 .w { display: block; animation: rise 1.2s var(--ease) both; }
-  .hero h1 .w:nth-child(2) { animation-delay: .12s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
-  .tagline { text-shadow: var(--soft-shadow); margin: 26px 0 0; font-size: 16px; line-height: 1.65; max-width: 36ch; animation: rise 1.2s .25s var(--ease) both; }
+  .kicker { margin: 0 0 18px; color: rgb(255 255 255 / .85); text-shadow: var(--photo-shadow); }
+  .hero h1 {
+    font-family: var(--name-font); font-weight: var(--name-weight); letter-spacing: var(--name-ls);
+    font-size: clamp(54px, 7.4vw, 112px); line-height: 1; margin-left: -0.04em; text-shadow: var(--photo-shadow);
+  }
+  .tagline { margin: 22px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; max-width: 34ch; color: rgb(255 255 255 / .92); text-shadow: var(--photo-shadow); }
   .side-right .tagline { margin-left: auto; }
-
-  .caption {
-    position: absolute; z-index: 2; top: 96px; right: var(--gutter); margin: 0;
-    color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .45);
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
+  .side-right .hero-actions { justify-content: flex-end; }
+  .hero-link {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: #fff; text-shadow: var(--photo-shadow); padding-bottom: 3px; border-bottom: 1px solid rgb(255 255 255 / .5); transition: border-color .3s;
   }
+  .hero-link:hover { border-color: #fff; }
+  /* Entrée : fondu avec une petite montée, en cascade */
+  .a1, .a2, .a3, .a4 { animation: rise .9s var(--ease-out) both; }
+  .a2 { animation-delay: .08s; } .a3 { animation-delay: .16s; } .a4 { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+  .caption { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(44px, 9vh, 100px); margin: 0; color: rgb(255 255 255 / .85); text-shadow: var(--photo-shadow); }
   .side-right .caption { right: auto; left: var(--gutter); }
+  .hero.bare { height: 70svh; background: var(--raised); color: var(--text); }
 
+  /* ---------- Logos clients ---------- */
+  .clients-wrap { padding-block: clamp(48px, 8vh, 88px) 0; }
 
-  /* Sans photo : hero typographique simple */
-  .hero.bare { height: 80svh; }
-  .hero.bare .veil { display: none; }
-
-  /* ---------- Travaux : trois cartes compactes, légèrement décalées, sur une photo de fond estompée ---------- */
-  .works { position: relative; overflow: hidden; padding-block: clamp(96px, 16vh, 170px) clamp(72px, 12vh, 130px); }
-  /* Cadre de la taille de la section : le fondu y est appliqué, donc les bords sont toujours transparents */
-  .works-bgwrap {
-    position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-    mask-image: linear-gradient(to bottom, transparent 12%, #000 42%, #000 68%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 42%, #000 68%, transparent 100%);
-  }
-  .works-bg {
-    position: absolute; z-index: 0; left: -6%; top: -12%; width: 112%; height: 124%; max-width: none; object-fit: cover;
-    filter: blur(30px) saturate(1.1); opacity: .45; will-change: transform;
-  }
-  .works-inner { position: relative; z-index: 2; }
-  .works-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: clamp(32px, 6vh, 64px); }
-  .works-head .mono { margin: 0; order: 2; }
-  .works-head h2 { font-size: clamp(40px, 5vw, 72px); }
-
-  .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); }
-  .work { position: relative; display: block; opacity: 0; will-change: transform, opacity; }
-  .work-media { aspect-ratio: var(--card-ar, 4 / 5); }
-
+  /* ---------- Réalisations ---------- */
+  .works { padding-block: clamp(64px, 11vh, 120px) 0; }
+  .works-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: clamp(12px, 1.6vw, 20px); }
+  .work { display: block; }
   .work-media {
-    position: relative; overflow: hidden; border-radius: 6px; background: var(--raised);
-    box-shadow: 0 24px 48px -28px rgb(0 0 0 / .4), 0 1px 3px rgb(0 0 0 / .05);
-    transition: opacity .9s var(--ease-out), filter .9s var(--ease-out), box-shadow .9s var(--ease-out), transform .9s var(--ease-out);
+    position: relative; overflow: hidden; border-radius: var(--radius); background: var(--raised); aspect-ratio: var(--card-ar, 4 / 5);
   }
-  .zw { position: absolute; inset: 0; transition: transform 1.4s var(--ease-out); }
-  .zw img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  .work-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .work-media::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgb(10 11 14 / .55) 0%, rgb(10 11 14 / .12) 40%, transparent 65%);
-    opacity: .9; transition: opacity .9s var(--ease-out);
+    background: linear-gradient(to top, rgb(0 0 0 / .6) 0%, rgb(0 0 0 / .1) 45%, transparent 65%);
+    transition: background .5s var(--ease-out);
   }
-  .work-cap {
-    position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px;
-    color: #fff; display: grid; justify-items: start; gap: 12px;
-    transform: translateY(calc((1 - var(--enter, 1)) * 14px));
-    transition: transform .8s var(--ease-out);
-  }
+  .work:hover .work-media::after { background: linear-gradient(to top, rgb(0 0 0 / .7) 0%, rgb(0 0 0 / .2) 55%, rgb(0 0 0 / .05) 75%); }
+  .work-cap { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 20px; color: #fff; display: grid; justify-items: start; gap: 10px; }
+  .work-cap > * { margin: 0; }
+  .work-cap .mono { color: rgb(255 255 255 / .82); font-size: 11px; }
+  .work-cap h3 { font-size: clamp(34px, 3.2vw, 48px); line-height: 1; }
+  .more span { display: inline-block; margin-left: 6px; transition: transform .4s var(--ease-out); }
+  .work:hover .more span { transform: translateX(5px); }
 
-  /* Légende : trois lignes alignées à gauche, séparées par le même écart.
-     text-box rogne l'espace vide intégré aux polices (sinon les écarts paraissent inégaux). */
-  .work-cap > * { margin: 0; text-box: trim-both cap alphabetic; }
-  .work-cap h3 { line-height: 1; margin-left: -0.04em; } /* compense la marge intégrée à gauche de la police des titres */
-  .work-cap .mono { color: rgb(255 255 255 / .8); font-size: 10px; }
-  .work-cap h3 { font-size: clamp(28px, 2.6vw, 38px); text-shadow: 0 2px 18px rgb(0 0 0 / .25); }
-  .more { display: block; /* bloc (pas flex) : l'espace vide de la police est rogné comme pour les autres lignes */ opacity: 0; transform: translateY(6px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); font-size: 10px; }
-  .more span { margin-left: 6px; }
+  /* ---------- Services : bandeau sombre, uni ---------- */
+  .svc-band { margin-top: clamp(72px, 12vh, 140px); background: var(--ink); color: var(--on-ink); }
+  .svc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); padding-block: clamp(64px, 11vh, 120px); }
+  .svc-band .mono { color: color-mix(in srgb, var(--on-ink) 62%, var(--ink)); }
+  .svc-head > .mono:first-child { margin: 0 0 14px; }
+  .svc-head h2 { font-size: clamp(40px, 4.6vw, 66px); }
+  .svc-head .lede { margin: 20px 0 14px; color: color-mix(in srgb, var(--on-ink) 82%, var(--ink)); }
+  .svc-head .note { margin: 0; }
+  .svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
+  .svc-band .link-arrow { color: var(--on-ink); border-color: color-mix(in srgb, var(--on-ink) 30%, var(--ink)); }
+  .svc-band .link-arrow:hover { border-color: var(--on-ink); }
+  .svc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 40px; align-content: start; }
+  .svc-list a { display: grid; gap: 6px; }
+  .svc-list .num { font-size: 11px; }
+  .svc-list .display { font-size: clamp(26px, 2.2vw, 32px); transition: color .3s; }
+  .svc-list a:hover .display { color: color-mix(in srgb, var(--accent) 45%, var(--on-ink)); }
+  .svc-text { font-size: 14px; line-height: 1.55; color: color-mix(in srgb, var(--on-ink) 66%, var(--ink)); }
 
-  /* Survol : seule la carte visée réagit (elle se soulève, l'ombre s'étire, le texte monte) */
-  .work:hover .work-media { transform: translateY(-8px); box-shadow: 0 40px 70px -30px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .06); }
-  .work:hover .work-cap { transform: translateY(-4px); }
-    .work:hover .work-media::after { opacity: 1; }
-  .work:hover .more { opacity: 1; transform: none; }
+  /* ---------- À la une : photo nette, texte blanc sur dégradé sombre ---------- */
+  .featured { padding-top: clamp(72px, 12vh, 140px); }
+  .feat { position: relative; display: block; overflow: hidden; border-radius: var(--radius); height: min(64svh, 600px); min-height: 420px; background: #111; color: #fff; }
+  .feat-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .feat::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .2) 50%, transparent 75%), linear-gradient(to right, rgb(0 0 0 / .35), transparent 60%);
+  }
+  .feat-text { position: absolute; z-index: 1; left: clamp(24px, 4vw, 56px); bottom: clamp(28px, 5vh, 56px); max-width: 520px; }
+  .feat-text .mono { margin: 0 0 14px; color: rgb(255 255 255 / .82); }
+  .feat-text h3 { font-size: clamp(40px, 4.4vw, 64px); }
+  .feat-intro { font-size: 14.5px; margin: 14px 0 22px; color: rgb(255 255 255 / .88); }
+  .feat-text .more { color: #fff; }
+  .feat:hover .more span { transform: translateX(5px); }
+  .feat-meta { position: absolute; z-index: 1; right: clamp(20px, 3vw, 40px); bottom: clamp(28px, 5vh, 56px); margin: 0; color: rgb(255 255 255 / .82); }
 
-  /* ---------- À la une : grand panneau avec le même voile que le hero ---------- */
-  .featured { padding-block: clamp(40px, 8vh, 100px) 0; }
-  .feat {
-    position: relative; display: block; overflow: hidden; opacity: 0;
-    /* même largeur et mêmes marges que la rangée de cartes au-dessus */
-    width: calc(100% - 2 * var(--gutter)); margin-inline: auto;
-    height: min(62svh, 580px); min-height: 420px; border-radius: 6px; max-width: calc(var(--max) - 2 * var(--gutter));
-  }
-  .feat-img { position: absolute; inset: -4% 0; width: 100%; height: 108%; object-fit: cover; will-change: transform; }
-  .feat-veil {
-    position: absolute; inset: 0; width: min(760px, 64%);
-    background: linear-gradient(to right, color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    mask-image: linear-gradient(to right, #000 50%, transparent); -webkit-mask-image: linear-gradient(to right, #000 50%, transparent);
-  }
-  .feat-text {
-    position: absolute; left: clamp(24px, 5vw, 80px); bottom: clamp(28px, 7vh, 80px); max-width: 440px;
-    transform: translateY(calc((1 - var(--enter, 1)) * 40px));
-  }
-  .feat-text .mono { margin: 0 0 16px; color: var(--text); }
-  .feat-text h3 { font-size: clamp(36px, 4vw, 60px); line-height: .9; text-shadow: var(--soft-shadow); }
-  .feat-intro { font-size: 14px; margin: 14px 0 22px; color: color-mix(in srgb, var(--text) 80%, transparent); text-shadow: var(--soft-shadow); }
-  .feat-meta { position: absolute; right: clamp(20px, 3vw, 40px); bottom: clamp(20px, 3vw, 36px); margin: 0; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .45); }
-  .feat .link-arrow { transition: color .4s, border-color .4s; }
-  .feat:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
-
+  @media (max-width: 900px) { .svc { grid-template-columns: 1fr; gap: 40px; } }
   @media (max-width: 860px) {
     .works-grid { grid-template-columns: 1fr 1fr; }
-    .work-3 { grid-column: span 2; margin-top: 0; }
-    .work-3 .work-media { aspect-ratio: 16 / 9; }
-    .more { opacity: 1; transform: none; }
-  }}
-  @media (max-width: 640px) {
-    /* Sur mobile, le voile remonte depuis le bas */
-    .hero { height: 92svh; min-height: 560px; }
-    .veil, .side-right .veil {
-      inset: auto 0 0; width: 100%; height: 72%;
-      background: linear-gradient(to top,
-        color-mix(in srgb, var(--bg) var(--veil), transparent) 0%,
-        color-mix(in srgb, var(--bg) calc(var(--veil) * .8), transparent) 50%,
-        transparent 100%);
-      mask-image: linear-gradient(to top, #000 45%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%);
-      animation-name: veilUp;
-    }
-    @keyframes veilUp { from { opacity: 0; transform: translateY(40px); } }
-    .side-right .hero-inner { justify-content: flex-start; }
-    .side-right .hero-text, .side-right .kicker { text-align: left; justify-content: flex-start; }
-    .side-right .tagline { margin-left: 0; }
-    .caption, .side-right .caption { top: 84px; bottom: auto; right: var(--gutter); left: auto; }
+    .works-grid[style*="--cols:3"] .work-3 { grid-column: span 2; }
+    .works-grid[style*="--cols:3"] .work-3 .work-media { aspect-ratio: 16 / 9; }
   }
-  @media (max-width: 640px) {
-    .feat { height: 82svh; }
-    .feat-veil {
-      inset: auto 0 0; width: 100%; height: 75%;
-      background: linear-gradient(to top, color-mix(in srgb, var(--bg) 82%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent);
-      mask-image: linear-gradient(to top, #000 50%, transparent); -webkit-mask-image: linear-gradient(to top, #000 50%, transparent);
-    }
-    .feat-text { right: 24px; }
-    .feat-meta { top: 20px; bottom: auto; }
+  @media (max-width: 720px) {
+    .hero { margin-top: 60px; height: calc(92svh - 60px); min-height: 520px; }
+    .caption { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero h1 { font-size: clamp(40px, 13.4vw, 54px); }
+    .tagline { font-size: 16px; }
+    .hero-actions { gap: 14px 20px; margin-top: 24px; }
+    .clients-wrap { padding-top: 36px; }
+    .works { padding-top: 56px; }
+    .works-grid[style*="--cols:2"] { grid-template-columns: 1fr; gap: 10px; }
+    .works-grid[style*="--cols:2"] .work-media { aspect-ratio: 16 / 10; }
+    .work-cap { left: 16px; right: 16px; bottom: 14px; gap: 8px; }
+    .work-cap h3 { font-size: 34px; }
+    /* Services : les offres deviennent des étiquettes (le détail est sur la page Services) */
+    .svc-band { margin-top: 56px; }
+    .svc { padding-block: 52px; gap: 28px; }
+    .svc-head h2 { font-size: 40px; }
+    .svc-head .lede { font-size: 15px; }
+    .svc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .svc-list a { padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-ink) 25%, var(--ink)); }
+    .svc-list .display { font-family: var(--font-body); font-size: 13.5px; font-weight: 550; letter-spacing: 0; line-height: 1.2; text-transform: none; }
+    .svc-list .num, .svc-text { display: none; }
+    .featured { padding-top: 56px; }
+    .feat { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 74svh; }
+    .feat-intro { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .feat-meta { top: 18px; bottom: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .work, .feat { opacity: 1; }
+    .hero-bg, .a1, .a2, .a3, .a4 { animation: none; }
   }
 </style>

@@ -4,24 +4,45 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { content, url } from '../lib/media';
 // Polices préchargées : prêtes avant le premier affichage, donc pas de « flash » de police de secours
-import fontDisplay from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
+import fontBebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
+import fontSerif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import fontBody from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import fontSmall from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 
 // back : page vers laquelle ramène un balayage vers la droite (pages de détail)
 interface Props { title?: string; description?: string; bodyClass?: string; back?: string }
 const { settings } = content;
-const { title, bodyClass, back, description = `${settings.name} — ${settings.role}. Photographies, vidéos et créations visuelles.` } = Astro.props;
-const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role}`;
+const { title, bodyClass, back, description = `${settings.name}, photographe et vidéaste à Paris : événements d'entreprise, mariages, reportages, interviews, aftermovies. Devis gratuit.` } = Astro.props;
+const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role} à Paris`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const { bg, text, accent } = settings.theme;
+// Police des titres (réglage « Apparence » de l'admin) : serif élégante par défaut, ou Bebas Neue (majuscules étroites)
+const bebas = settings.titleFont === 'bebas';
+const BEBAS_VARS = `;--font-display:'Bebas Neue','Arial Narrow',sans-serif;--display-ls:.015em;--display-lh:.95;--display-shift:-0.045em;--name-font:'Bebas Neue','Arial Narrow',sans-serif;--name-weight:400;--name-ls:.015em;--display-em:normal`;
+// Fiche « entreprise » lue par Google (accueil seulement) : nom, activité, adresse, zone, réseaux
+const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
+const legal = content.legal;
+const m = legal?.address?.match(/^(.*?),\s*(\d{5})\s+(.+)$/);
+const jsonLd = isHome ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${settings.name} — ${settings.role}`,
+  url: Astro.site?.href,
+  image: new URL(url('/logo.svg'), Astro.site).href,
+  description,
+  areaServed: 'FR',
+  priceRange: 'Sur devis',
+  ...(m ? { address: { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: 'FR' } } : {}),
+  sameAs: settings.socials.map((s) => s.url),
+  makesOffer: (content.services?.items ?? []).map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title } })),
+}) : '';
 ---
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {[fontDisplay, fontBody, fontSmall].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {[bebas ? fontBebas : fontSerif, fontBody, fontSmall].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -31,6 +52,7 @@ const { bg, text, accent } = settings.theme;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <script is:inline>
       // Transitions entre pages : une page de détail arrive par la droite ; en revenant, elle repart à droite.
       // Après un retour par balayage, la page a déjà été animée au doigt : rien à rejouer.
@@ -47,7 +69,7 @@ const { bg, text, accent } = settings.theme;
         else if (from && !to) vt.types.add('pop');
       });
     </script>
-    <style set:html={`html:root{--bg:${bg};--text:${text};--accent:${accent}}`}></style>
+    <style set:html={`html:root{--bg:${bg};--text:${text};--accent:${accent}${bebas ? BEBAS_VARS : ''}}`}></style>
   </head>
   <body class={bodyClass} data-back={back ? url(back) : undefined}>
     <Nav />

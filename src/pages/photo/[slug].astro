@@ -2,25 +2,27 @@
 import Base from '../../layouts/Base.astro';
 import Backdrop from '../../components/Backdrop.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
-import { content, url, photos, cover, galleryCover } from '../../lib/media';
+import { content, url, photos, cover, galleryCover, isPro } from '../../lib/media';
 
 export function getStaticPaths() {
-  const { galleries } = content;
-  return galleries.map((g, i) => ({
-    params: { slug: g.slug },
-    props: { g, next: galleries[(i - 1 + galleries.length) % galleries.length] },
-  }));
+  return content.galleries.map((g) => {
+    // « Galerie suivante » : parmi les galeries du même côté (pro ou perso)
+    const same = content.galleries.filter((x) => isPro(x) === isPro(g) && x.photos.length);
+    const i = same.indexOf(g);
+    return { params: { slug: g.slug }, props: { g, next: same[(i - 1 + same.length) % same.length] ?? g } };
+  });
 }
 const { g, next } = Astro.props;
 const list = photos(g.photos, g.slug, 15);
 const label = [g.place, g.year].filter(Boolean).join(' · ');
 const backdrop = galleryCover(g);
+const back = isPro(g) ? { href: '/photo', label: 'Galeries' } : { href: '/perso', label: 'Projets personnels' };
 ---
-<Base back="/photo" title={g.title} description={`${g.title}${g.context ? ` (${g.context})` : ''} — galerie photo, ${g.year}.`}>
+<Base back={back.href} title={g.title} description={`${g.title}${g.context ? ` (${g.context})` : ''} — galerie photo, ${g.year}.`}>
   <Backdrop photo={backdrop} />
   <div class="wrap">
     <header class="page-head">
-      <a href={url('/photo')} class="mono back">← Galeries</a>
+      <a href={url(back.href)} class="mono back">← {back.label}</a>
       <h1 class="display">{g.title}</h1>
       <p class="mono info">
         {g.context && <span>{g.context}</span>}

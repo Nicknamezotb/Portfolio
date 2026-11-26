@@ -14,6 +14,7 @@ export type Video = {
   year: string;
   youtube: string;
   link: string;
+  pro?: boolean;        // false = projet personnel (absent = prestation pro)
 };
 
 export type VideoCategory = { category: string; items: Video[] };
@@ -28,6 +29,7 @@ export type Gallery = {
   related: string;
   photos: Photo[];
   cover?: string;       // src de la photo de couverture choisie (sinon la 1re)
+  pro?: boolean;        // false = projet personnel (absent = prestation pro)
 };
 
 export type Section = { title: string; caption: string; photos: Photo[] };
@@ -41,6 +43,7 @@ export type Creation = {
   text: string;
   sections: Section[];
   video: { title: string; credit: string; youtube: string };
+  pro?: boolean;
 };
 
 export type Project = {
@@ -55,7 +58,19 @@ export type Project = {
   sections: Section[];
   moreLabel: string;
   moreLink: string;
+  pro?: boolean;
 };
+
+/** Une offre de la page « Services ». Exemple optionnel (offre pas encore réalisée = aucun exemple) :
+ *  photo OU youtube (miniature de la vidéo) comme aperçu, link = page de l'exemple (ex. /photo/afterworks, /video#interviews). */
+export type Service = { title: string; text: string; photo: Photo | null; youtube: string; link: string };
+
+/** Étape de « Comment ça se passe » (page Services). */
+export type Step = { title: string; text: string };
+
+/** Client affiché dans « Ils m'ont fait confiance ». logo : image transparente, en couleurs.
+ *  mono : logo affiché d'une seule teinte (couleur du texte), pour un logo blanc invisible sur fond clair. */
+export type Client = { name: string; url: string; logo: Photo | null; mono?: boolean };
 
 export type Content = {
   settings: {
@@ -66,7 +81,14 @@ export type Content = {
     socials: Social[];
     theme: { bg: string; text: string; accent: string };
     demoPhotos: boolean;
+    zone: string;                  // zone d'intervention, affichée sur Services, Contact, À propos
+    titleFont?: 'serif' | 'bebas'; // police des titres : serif élégante (défaut) ou Bebas Neue
   };
+  services: { intro: string; items: Service[]; steps: Step[]; note: string };
+  clients: Client[];
+  about: { title: string; text: string; photo: Photo | null };
+  /** Mentions légales (obligatoires pour un entrepreneur individuel) */
+  legal: { name: string; status: string; siret: string; address: string; host: string };
   home: {
     tagline: string;
     heroPhoto: Photo | null;

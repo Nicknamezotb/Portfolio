@@ -2,7 +2,7 @@ import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 import type { Content, Photo } from '../lib/types';
 import { processImage } from './images';
-import { OWNER, REPO, BRANCH } from './github';
+import { OWNER, REPO, BRANCH, SITE_URL, LOCAL } from './github';
 
 export type Store = {
   content: Content;
@@ -74,6 +74,8 @@ const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/public
 export function imgUrl(p: Photo, thumb = true) {
   const path = thumb ? p.thumb : p.src;
   if (/^https?:/.test(path)) return path;
+  // GitHub (raw) sert les SVG comme du texte : un <img> ne les affiche pas. Les logos SVG viennent donc du site en ligne.
+  if (/\.svg$/i.test(path)) return previews.get(path) ?? (LOCAL ? path : `${SITE_URL}${path}`);
   return previews.get(path) ?? `${RAW}${path}`;
 }
 

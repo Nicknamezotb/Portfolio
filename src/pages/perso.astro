@@ -1,0 +1,70 @@
+---
+// Projets personnels : tout ce qui est rangé en « Perso » dans l'admin (voyages, documentaires, créations…),
+// à part des prestations pour que le reste du site reste professionnel.
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import GalleryCards from '../components/GalleryCards.astro';
+import VideoList from '../components/VideoList.astro';
+import { ASPECT } from '../lib/layout';
+import { content, url, cover, single, ytThumb, isPro, videosBy } from '../lib/media';
+
+const projects = content.projects.filter((p) => !isPro(p));
+const galleries = content.galleries.filter((g) => !isPro(g) && g.photos.length);
+const videos = videosBy(false);
+const creations = content.creations.filter((x) => !isPro(x));
+const projImg = (p: (typeof projects)[number]) =>
+  single(p.cover) ?? (p.youtube ? { thumb: ytThumb(p.youtube) } : cover(p.sections.flatMap((s) => s.photos), p.slug));
+---
+<Base title="Projets personnels" description="Voyages, documentaires et projets personnels de Quentin Girard, en dehors des prestations.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">Projets personnels</h1>
+      <p class="lede">Voyages, documentaires, créations : ce que je fais pour moi, en dehors des prestations.</p>
+    </header>
+
+    {projects.length > 0 && (
+      <section class="block">
+        <div class="section-title reveal"><h2 class="display">Projets</h2></div>
+        <div class="wide">
+          {projects.map((p, i) => (
+            <Tile href={url(`/projets/${p.slug}`)} img={projImg(p)} large title={p.title} meta={[p.kicker, p.place, p.date].filter(Boolean).join(' · ')} aspect={String(ASPECT.projectCover)} i={i} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {galleries.length > 0 && (
+      <section class="block">
+        <div class="section-title reveal"><h2 class="display">Photo</h2><span class="mono">{galleries.length}</span></div>
+        <GalleryCards galleries={galleries} />
+      </section>
+    )}
+
+    {videos.length > 0 && (
+      <section class="block">
+        <VideoList categories={videos} />
+      </section>
+    )}
+
+    {creations.length > 0 && (
+      <section class="block">
+        <div class="section-title reveal"><h2 class="display">Créations visuelles</h2><span class="mono">{creations.length}</span></div>
+        <div class="cards">
+          {creations.map((c, i) => (
+            <Tile href={url(`/creations/${c.slug}`)} img={cover(c.sections.flatMap((s) => s.photos), c.slug)} title={c.title} meta={[c.org, c.year].filter(Boolean).join(' · ')} sub={c.work} aspect={String(ASPECT.card)} i={i} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page-head .lede { margin: 18px 0 0; }
+  .block { margin-bottom: clamp(56px, 10vh, 104px); }
+  .block:has(> .cat) { margin-bottom: 0; }
+  .wide { display: grid; gap: clamp(16px, 2.4vw, 32px); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } }
+</style>

@@ -1,0 +1,53 @@
+---
+// Bandeau « Ils m'ont fait confiance » : logos des clients en couleurs.
+// Option « teinte unie » (mono) par client : pour un logo blanc, invisible sur le fond clair.
+import { content, single } from '../lib/media';
+
+interface Props { title?: string }
+const { title = 'Ils m’ont fait confiance' } = Astro.props;
+const clients = (content.clients ?? []).filter((c) => c.logo || c.name);
+// Hauteur optique : un logo très allongé paraît plus gros à hauteur égale, on le réduit un peu.
+const size = (w: number, h: number) => {
+  const r = w / h;
+  return Math.round(Math.min(46, Math.max(22, 40 / Math.sqrt(r / 2.2))));
+};
+// Fond sombre (thème « Sombre ») : logos en blanc au lieu de noir
+const hex = content.settings.theme.bg.replace('#', '');
+const lum = hex.length >= 6 ? (parseInt(hex.slice(0, 2), 16) * 299 + parseInt(hex.slice(2, 4), 16) * 587 + parseInt(hex.slice(4, 6), 16) * 114) / 1000 : 255;
+---
+{clients.length > 0 && (
+  <section class:list={['clients reveal', { dark: lum < 128 }]}>
+    <p class="mono head">{title}</p>
+    <ul>
+      {clients.map((c) => {
+        const logo = single(c.logo);
+        const inner = logo
+          ? <img class:list={{ mono: c.mono }} src={logo.src} alt={c.name} title={c.name} loading="lazy" width={logo.w} height={logo.h} style={`--h:${size(logo.w, logo.h)}px`} />
+          : <span class="name">{c.name}</span>;
+        return <li>{c.url ? <a href={c.url} target="_blank" rel="noopener" aria-label={c.name}>{inner}</a> : inner}</li>;
+      })}
+    </ul>
+  </section>
+)}
+
+<style>
+  .clients { text-align: center; }
+  .head { margin: 0 0 clamp(22px, 3vw, 32px); }
+  ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(26px, 4.4vw, 64px) clamp(32px, 5vw, 72px);
+  }
+  li { display: flex; align-items: center; }
+  a { display: block; }
+  img { height: var(--h); width: auto; max-width: 170px; object-fit: contain; transition: transform .5s var(--ease-out); }
+  a:hover img { transform: translateY(-2px); }
+  img.mono { filter: brightness(0); opacity: .85; }   /* logo blanc → teinte du texte */
+  .dark img.mono { filter: brightness(0) invert(1); }
+  .name { font-family: var(--font-display); font-size: 26px; letter-spacing: .03em; color: var(--muted); }
+  /* Téléphone : logos plus petits, 3 ou 4 par ligne au lieu de 2 */
+  @media (max-width: 560px) {
+    ul { gap: 18px 26px; }
+    img { height: calc(var(--h) * .66); max-width: 96px; }
+    .name { font-size: 20px; }
+  }
+</style>

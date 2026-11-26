@@ -23,7 +23,9 @@
       "text": "#17181c",
       "accent": "#3f6a91"
     },
-    "demoPhotos": true
+    "demoPhotos": false,
+    "zone": "Basé à Paris · déplacements partout en France",
+    "titleFont": "serif"
   },
   "home": {
     "heroCaption": "",
@@ -36,7 +38,7 @@
       "h": 1000,
       "alt": ""
     },
-    "tagline": "Je raconte des histoires en images : reportages, événements, voyages...",
+    "tagline": "Photo et vidéo pour vos événements, votre entreprise et votre marque.",
     "heroPhoto": {
       "src": "/media/mvgr2tripwove.webp",
       "thumb": "/media/mvgr2tripwove-sm.webp",
@@ -81,7 +83,7 @@
   },
   "videos": [
     {
-      "category": "Prestations",
+      "category": "Aftermovies",
       "items": [
         {
           "title": "Aftermovie — Remise des diplômes ISEP 2026",
@@ -89,15 +91,8 @@
           "credit": "Tournage & montage",
           "year": "2026",
           "youtube": "7njct8RJ4WA",
-          "link": ""
-        },
-        {
-          "title": "Interview ISEP Alumni — Seehaptic",
-          "subtitle": "",
-          "credit": "Tournage & montage",
-          "year": "",
-          "youtube": "PMtkMxTR3Ys",
-          "link": ""
+          "link": "",
+          "pro": true
         },
         {
           "title": "Aftermovie — Hackathon IA mixité & inclusion en entreprise",
@@ -105,7 +100,22 @@
           "credit": "Tournage & montage",
           "year": "",
           "youtube": "UNw12qmtXDM",
-          "link": ""
+          "link": "",
+          "pro": true
+        }
+      ]
+    },
+    {
+      "category": "Interviews",
+      "items": [
+        {
+          "title": "Interview ISEP Alumni — Seehaptic",
+          "subtitle": "",
+          "credit": "Tournage & montage",
+          "year": "",
+          "youtube": "PMtkMxTR3Ys",
+          "link": "",
+          "pro": true
         },
         {
           "title": "Interview ISEP Alumni — CityMood",
@@ -113,7 +123,17 @@
           "credit": "Tournage & montage",
           "year": "",
           "youtube": "M_PWLtt6eKo",
-          "link": ""
+          "link": "",
+          "pro": true
+        },
+        {
+          "title": "HighOnes BDP",
+          "subtitle": "Interview des présidents des bureaux de promotion pendant la campagne",
+          "credit": "",
+          "year": "",
+          "youtube": "i6hOubOY1yo",
+          "link": "",
+          "pro": true
         }
       ]
     },
@@ -126,7 +146,8 @@
           "credit": "",
           "year": "2025",
           "youtube": "0ZN13Pi7R9c",
-          "link": "/projets/machu-picchu"
+          "link": "/projets/machu-picchu",
+          "pro": false
         },
         {
           "title": "Bavière 2024 — Et si vous faisiez une pause ?",
@@ -134,7 +155,8 @@
           "credit": "",
           "year": "2024",
           "youtube": "fi7rIJfJuJM",
-          "link": ""
+          "link": "",
+          "pro": false
         },
         {
           "title": "Dolomites 2023",
@@ -142,20 +164,8 @@
           "credit": "",
           "year": "2023",
           "youtube": "csmri7LXf5s",
-          "link": ""
-        }
-      ]
-    },
-    {
-      "category": "Projets associatifs",
-      "items": [
-        {
-          "title": "HighOnes BDP",
-          "subtitle": "Interview des présidents des bureaux de promotion pendant la campagne",
-          "credit": "",
-          "year": "",
-          "youtube": "i6hOubOY1yo",
-          "link": ""
+          "link": "",
+          "pro": false
         }
       ]
     },
@@ -168,7 +178,8 @@
           "credit": "Montage, enregistrement & mix/mastering",
           "year": "",
           "youtube": "CZnX5SpGypg",
-          "link": ""
+          "link": "",
+          "pro": false
         },
         {
           "title": "E.X.A.L.T.E",
@@ -176,7 +187,8 @@
           "credit": "Enregistrement & mix/mastering",
           "year": "",
           "youtube": "mirjYh3ZRbo",
-          "link": ""
+          "link": "",
+          "pro": false
         }
       ]
     }
@@ -401,7 +413,8 @@
           "h": 2000,
           "alt": ""
         }
-      ]
+      ],
+      "pro": true
     },
     {
       "description": "J'ai réalisé la galerie photo d'un concert organisé par IsepBand, association de l'école d'ingénieur ISEP.",
@@ -580,7 +593,8 @@
           "h": 1333,
           "alt": ""
         }
-      ]
+      ],
+      "pro": true
     },
     {
       "description": "J'ai réalisé une galerie photo pour la conférence de Marco Landi, l'ex-président mondial d'Apple Computer, organisée par Andréa Follin, étudiant de l'ESCP Business School.",
@@ -1011,7 +1025,8 @@
           "h": 1333,
           "alt": ""
         }
-      ]
+      ],
+      "pro": true
     },
     {
       "description": "Diverses photos de Paris, la ville où j'ai grandi et découvert la photo.",
@@ -1204,7 +1219,8 @@
           "h": 1280,
           "alt": ""
         }
-      ]
+      ],
+      "pro": false
     },
     {
       "description": "Un voyage de 26 jours pour découvrir le Pérou avec deux amis, Loïc et Luca. Réalisation d'un documentaire et avant-première au cinéma Club de l'Étoile à Paris.",
@@ -3049,7 +3065,8 @@
           "h": 1000,
           "alt": ""
         }
-      ]
+      ],
+      "pro": false
     },
     {
       "description": "Vacances en famille autour de Naples.",
@@ -3480,7 +3497,8 @@
           "h": 2000,
           "alt": ""
         }
-      ]
+      ],
+      "pro": false
     },
     {
       "slug": "acidlactic",
@@ -4350,12 +4368,13 @@
           "h": 1333,
           "alt": ""
         }
-      ]
+      ],
+      "pro": true
     },
     {
       "slug": "lesptitsreveurs",
       "title": "Les p'tits Rêveurs",
-      "context": "Photo professionnelles pour deux magiciens.",
+      "context": "Photos professionnelles pour deux magiciens.",
       "place": "",
       "year": "2026",
       "description": "",
@@ -4450,13 +4469,14 @@
           "h": 1333,
           "alt": ""
         }
-      ]
+      ],
+      "pro": true
     },
     {
-      "slug": "galerie-98kn",
-      "title": "Nouvelle galerie",
+      "slug": "thailande",
+      "title": "Thaïlande",
       "context": "",
-      "place": "",
+      "place": "Thaïlande",
       "year": "2026",
       "description": "",
       "related": "",
@@ -4802,7 +4822,8 @@
           "h": 2000,
           "alt": ""
         }
-      ]
+      ],
+      "pro": false
     }
   ],
   "creations": [
@@ -4832,7 +4853,8 @@
         "title": "",
         "credit": "",
         "youtube": ""
-      }
+      },
+      "pro": false
     },
     {
       "slug": "nevera",
@@ -4880,7 +4902,8 @@
         "title": "Son de campagne — ROIS",
         "credit": "Enregistrement, mix, mastering, clip",
         "youtube": "CZnX5SpGypg"
-      }
+      },
+      "pro": false
     },
     {
       "slug": "exalte",
@@ -4921,7 +4944,8 @@
         "title": "Son de campagne — E.X.A.L.T.E",
         "credit": "Enregistrement & mix/mastering",
         "youtube": "mirjYh3ZRbo"
-      }
+      },
+      "pro": false
     }
   ],
   "projects": [
@@ -5270,7 +5294,8 @@
         }
       ],
       "moreLabel": "Plus de photos du Pérou",
-      "moreLink": "/photo/perou"
+      "moreLink": "/photo/perou",
+      "pro": false
     }
   ],
   "pageBgs": {
@@ -5302,5 +5327,196 @@
       "h": 1280,
       "alt": ""
     }
+  },
+  "services": {
+    "intro": "Photo et vidéo pour les entreprises, les associations, les marques et les particuliers. De la prise de vue au montage, je m'occupe de tout.",
+    "items": [
+      {
+        "title": "Mariage",
+        "text": "Photo et vidéo de votre mariage, des préparatifs à la soirée. Des images naturelles et un film souvenir monté avec soin.",
+        "photo": null,
+        "youtube": "",
+        "link": ""
+      },
+      {
+        "title": "Séminaires et événements d'entreprise",
+        "text": "Conférences, soirées, lancements : je couvre votre événement pour votre communication interne et vos réseaux.",
+        "photo": {
+          "src": "/media/a-781f85487574.webp",
+          "thumb": "/media/a-781f85487574-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "youtube": "",
+        "link": "/photo/conference-marco-landi"
+      },
+      {
+        "title": "Reportage photo",
+        "text": "Un reportage complet de votre événement, retouché et livré en galerie en ligne, prêt à partager.",
+        "photo": {
+          "src": "/media/a-4cd2b9425b3f.webp",
+          "thumb": "/media/a-4cd2b9425b3f-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "youtube": "",
+        "link": "/photo/afterworks"
+      },
+      {
+        "title": "Interviews",
+        "text": "Interviews filmées pour présenter votre entreprise, votre projet ou vos équipes : cadrage, son, lumière et montage.",
+        "photo": null,
+        "youtube": "PMtkMxTR3Ys",
+        "link": "/video#interviews"
+      },
+      {
+        "title": "Captation",
+        "text": "Concerts, conférences, spectacles : une captation vidéo propre, pour diffuser ou garder une trace.",
+        "photo": null,
+        "youtube": "",
+        "link": ""
+      },
+      {
+        "title": "Aftermovies",
+        "text": "Un film court et rythmé qui résume votre événement, pensé pour les réseaux sociaux et votre site.",
+        "photo": null,
+        "youtube": "7njct8RJ4WA",
+        "link": "/video#aftermovies"
+      },
+      {
+        "title": "Plans commerciaux",
+        "text": "Photos et vidéos de vos produits, de vos lieux et de vos équipes, pour votre site, vos réseaux et vos campagnes.",
+        "photo": {
+          "src": "/media/mw3pxik88n0qt.webp",
+          "thumb": "/media/mw3pxik88n0qt-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "youtube": "",
+        "link": "/photo/acidlactic"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Vous me présentez votre projet",
+        "text": "Par le formulaire ou par e-mail : la date, le lieu et ce dont vous avez besoin."
+      },
+      {
+        "title": "Je vous envoie un devis",
+        "text": "Un devis clair et détaillé, adapté à votre projet. Les déplacements sont compris."
+      },
+      {
+        "title": "Tournage et livraison",
+        "text": "Prise de vue, montage et retouche, puis livraison de vos fichiers en ligne."
+      }
+    ],
+    "note": "Tarifs sur devis, déplacements compris."
+  },
+  "clients": [
+    {
+      "name": "ISEP",
+      "url": "https://www.isep.fr",
+      "logo": {
+        "src": "/media/client-isep.svg",
+        "thumb": "/media/client-isep.svg",
+        "w": 187,
+        "h": 79,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "Lenovo",
+      "url": "https://www.lenovo.com/fr",
+      "logo": {
+        "src": "/media/client-lenovo.svg",
+        "thumb": "/media/client-lenovo.svg",
+        "w": 500,
+        "h": 105,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "Cercle InterL",
+      "url": "https://www.interelles.com",
+      "logo": {
+        "src": "/media/client-interl.svg",
+        "thumb": "/media/client-interl.svg",
+        "w": 625,
+        "h": 333,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "Maria Schools",
+      "url": "https://www.mariaschools.com",
+      "logo": {
+        "src": "/media/client-maria-schools.svg",
+        "thumb": "/media/client-maria-schools.svg",
+        "w": 3000,
+        "h": 1275,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "SeeHaptic",
+      "url": "https://www.seehaptic.com",
+      "logo": {
+        "src": "/media/client-seehaptic.webp",
+        "thumb": "/media/client-seehaptic.webp",
+        "w": 800,
+        "h": 126,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "CityMood",
+      "url": "https://www.citymood.io",
+      "logo": {
+        "src": "/media/client-citymood.webp",
+        "thumb": "/media/client-citymood.webp",
+        "w": 723,
+        "h": 160,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "Badaboum",
+      "url": "https://badaboum.paris",
+      "logo": {
+        "src": "/media/client-badaboum.svg",
+        "thumb": "/media/client-badaboum.svg",
+        "w": 1296,
+        "h": 421,
+        "alt": ""
+      },
+      "mono": true
+    }
+  ],
+  "about": {
+    "title": "Bonjour, je suis Quentin",
+    "text": "Photographe et vidéaste basé à Paris, je couvre des événements, je tourne des interviews et je réalise des aftermovies pour des écoles, des entreprises, des associations et des particuliers.\n\nEn parallèle de mes études d'ingénieur à l'ISEP, je préside **IsepLive**, l'association audiovisuelle de l'école : j'y coordonne les équipes qui couvrent les événements en photo et en vidéo.\n\nLe jour J, je reste discret et je m'adapte au rythme de votre événement. Ensuite, je m'occupe de tout : tri, retouche, montage, jusqu'à la livraison.\n\nEn dehors des prestations, je réalise aussi des documentaires de voyage, comme **Projet Machu Picchu**, projeté en avant-première au cinéma Club de l'Étoile à Paris.",
+    "photo": {
+      "src": "/media/about-quentin.webp",
+      "thumb": "/media/about-quentin-sm.webp",
+      "w": 1365,
+      "h": 1706,
+      "alt": "Quentin Girard en train de photographier"
+    }
+  },
+  "legal": {
+    "name": "Quentin Girard",
+    "status": "Entrepreneur individuel (micro-entreprise)",
+    "siret": "100 698 323 00019",
+    "address": "5 rue Olivier Noyer, 75014 Paris",
+    "host": "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
   }
 }
