@@ -1,5 +1,6 @@
 {
   "settings": {
+    "zone": "Basé à Paris · déplacements partout en France",
     "name": "Quentin Girard",
     "role": "Photographe · Vidéaste",
     "email": "qg.girard@gmail.com",
@@ -24,7 +25,6 @@
       "accent": "#3f6a91"
     },
     "demoPhotos": false,
-    "zone": "Basé à Paris · déplacements partout en France",
     "titleFont": "sans"
   },
   "home": {
@@ -38,18 +38,13 @@
       "h": 1000,
       "alt": ""
     },
-    "tagline": "Photo et vidéo pour vos événements, votre entreprise et votre marque.",
+    "tagline": "Photographe et vidéaste basé à Paris. Je prends des photos et des vidés de tout type d'évènement. Disponible partout en France",
     "heroPhoto": {
-      "src": "/media/mvgr2tripwove.webp",
-      "thumb": "/media/mvgr2tripwove-sm.webp",
-      "w": 1333,
-      "h": 2000,
-      "alt": "",
-      "crop": {
-        "x": 49.4,
-        "y": 36.9,
-        "zoom": 1
-      }
+      "src": "/media/a-aa61b86c0175.webp",
+      "thumb": "/media/a-aa61b86c0175-sm.webp",
+      "w": 2000,
+      "h": 1333,
+      "alt": ""
     },
     "cards": {
       "photo": {
@@ -83,28 +78,13 @@
     "heroSlides": [
       {
         "photo": {
-          "src": "/media/mvgr2tripwove.webp",
-          "thumb": "/media/mvgr2tripwove-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "",
-          "crop": {
-            "x": 49.4,
-            "y": 36.9,
-            "zoom": 1
-          }
-        },
-        "caption": ""
-      },
-      {
-        "photo": {
-          "src": "/media/a-9b71dae27b93.webp",
-          "thumb": "/media/a-9b71dae27b93-sm.webp",
+          "src": "/media/a-aa61b86c0175.webp",
+          "thumb": "/media/a-aa61b86c0175-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
         },
-        "caption": "un concert à l’ISEP"
+        "caption": "Chanteuse en concert"
       },
       {
         "photo": {
@@ -114,27 +94,47 @@
           "h": 1333,
           "alt": ""
         },
-        "caption": "une conférence à l’ESCP"
+        "caption": "Conférence de Marco Landi"
       },
       {
         "photo": {
-          "src": "/media/mw3pxwdtqu55w.webp",
-          "thumb": "/media/mw3pxwdtqu55w-sm.webp",
+          "src": "/media/mw3pxt62mnygg.webp",
+          "thumb": "/media/mw3pxt62mnygg-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
         },
-        "caption": "pour la pizzeria AcidLactic"
+        "caption": "Pour la pizzeria AcidLactic"
+      },
+      {
+        "photo": {
+          "src": "/media/mw3qabhkuo4uh.webp",
+          "thumb": "/media/mw3qabhkuo4uh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "caption": "Sur une rivière en Thaïlande"
+      },
+      {
+        "photo": {
+          "src": "/media/a-4f36cf04d66a.webp",
+          "thumb": "/media/a-4f36cf04d66a-sm.webp",
+          "w": 1920,
+          "h": 960,
+          "alt": ""
+        },
+        "caption": "Désert au Pérou"
       }
     ],
     "showcase": {
-      "text": "Soirées, concerts, conférences, photos de produits : je photographie sur le terrain, sans me faire remarquer, puis je trie et retouche chaque image avant de vous la livrer.",
+      "text": "Soirées, concerts, conférences, événements d'entreprise, portraits,  photos de produits",
       "photos": [
         {
-          "src": "/media/a-4941187579f1.webp",
-          "thumb": "/media/a-4941187579f1-sm.webp",
-          "w": 1920,
-          "h": 1280,
+          "src": "/media/a-46165c339d17.webp",
+          "thumb": "/media/a-46165c339d17-sm.webp",
+          "w": 1333,
+          "h": 2000,
           "alt": ""
         },
         {
@@ -145,27 +145,6 @@
           "alt": ""
         },
         {
-          "src": "/media/a-a2787d20138d.webp",
-          "thumb": "/media/a-a2787d20138d-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-d423f09eea7a.webp",
-          "thumb": "/media/a-d423f09eea7a-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py5mhk6aa8.webp",
-          "thumb": "/media/mw3py5mhk6aa8-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
           "src": "/media/a-255f3b70c358.webp",
           "thumb": "/media/a-255f3b70c358-sm.webp",
           "w": 2000,
@@ -173,24 +152,45 @@
           "alt": ""
         },
         {
-          "src": "/media/mw3q6num3dnf1.webp",
-          "thumb": "/media/mw3q6num3dnf1-sm.webp",
+          "src": "/media/mw3pxdkliw8f8.webp",
+          "thumb": "/media/mw3pxdkliw8f8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-63ee2cac44a1.webp",
+          "thumb": "/media/a-63ee2cac44a1-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/a-e7e45bc00b27.webp",
-          "thumb": "/media/a-e7e45bc00b27-sm.webp",
+          "src": "/media/a-abd2fb318eb1.webp",
+          "thumb": "/media/a-abd2fb318eb1-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
         },
         {
-          "src": "/media/mw3pya2nqjo27.webp",
-          "thumb": "/media/mw3pya2nqjo27-sm.webp",
+          "src": "/media/a-817697d43128.webp",
+          "thumb": "/media/a-817697d43128-sm.webp",
           "w": 2000,
           "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz2tkkyx6r.webp",
+          "thumb": "/media/mw3pz2tkkyx6r-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pynu6ksnr9.webp",
+          "thumb": "/media/mw3pynu6ksnr9-sm.webp",
+          "w": 1333,
+          "h": 2000,
           "alt": ""
         }
       ]
@@ -198,19 +198,19 @@
     "showreel": {
       "youtube": "7njct8RJ4WA",
       "title": "Aftermovie de la remise des diplômes ISEP",
-      "text": "Un aperçu de mon travail en vidéo : tournage, montage et étalonnage."
+      "text": "Un aperçu de mon travail en vidéo"
     },
     "stats": [
       {
-        "value": "",
+        "value": "+200",
         "label": "événements couverts"
       },
       {
-        "value": "",
+        "value": "+20",
         "label": "vidéos réalisées"
       },
       {
-        "value": "",
+        "value": "+40000",
         "label": "photos livrées"
       }
     ],
@@ -218,7 +218,7 @@
     "faq": [
       {
         "q": "Combien coûte une prestation photo ou vidéo ?",
-        "a": "Chaque projet est différent : le prix dépend de la durée, du type de prestation (photo, vidéo ou les deux) et du montage demandé. Décrivez-moi votre projet et je vous envoie un devis clair et détaillé, sans engagement."
+        "a": "Chaque projet est différent et le prix dépend de la durée, du type de prestation (photo, vidéo ou les deux) du matériel requis et des éventuels frais de déplacement. Décrivez moi votre projet, nous convenons d'un rdv téléphonique pour cerner vos besoins et je vous fait un devis détaillé."
       },
       {
         "q": "Dans quelles zones intervenez-vous ?",
@@ -226,15 +226,15 @@
       },
       {
         "q": "Peut-on avoir la photo et la vidéo sur un même événement ?",
-        "a": "Oui. Je fais les deux : dites-moi ce dont vous avez besoin et je vous propose une formule adaptée."
+        "a": "Oui. Je fais les deux dans la mesure ou une captation entière n'est pas requise. Dites moi ce dont vous avez besoin et je vous propose une formule adaptée. Je peux être accompagné de collègues de confiance pour mener a bien tout type de projet."
       },
       {
         "q": "Comment se déroule une prestation ?",
-        "a": "Vous me présentez votre projet (date, lieu, besoins), je vous envoie un devis, puis je m’occupe de la prise de vue, du tri, de la retouche et du montage jusqu’à la livraison."
+        "a": "Vous me présentez votre projet (date, lieu, besoins), nous avons ensuite un rendez-vous téléphonique (ou en présentiel selon l'ampleur du projet) au terme duquel, après avoir cerné vos besoins, je vous envoie un devis. Enfin, je m’occupe de la prise de vue, du tri, de la retouche et du montage jusqu’à la livraison."
       },
       {
         "q": "Comment les photos et vidéos sont-elles livrées ?",
-        "a": "En ligne : une galerie pour les photos, un lien de téléchargement pour les vidéos, en haute définition et prêts à partager."
+        "a": "Les photos et vidéos sont livrées par un lien drive en qualité maximale."
       },
       {
         "q": "Êtes-vous un prestataire déclaré ?",
@@ -3676,12 +3676,12 @@
       "pro": false
     },
     {
+      "description": "",
       "slug": "acidlactic",
       "title": "Pizzeria AcidLactic",
       "context": "Photos pour une pizzeria parisienne, AcidLactic. Site web, réseaux sociaux.",
       "place": "",
       "year": "2026",
-      "description": "",
       "related": "",
       "photos": [
         {
@@ -4547,12 +4547,12 @@
       "pro": true
     },
     {
+      "description": "",
       "slug": "lesptitsreveurs",
       "title": "Les p'tits Rêveurs",
       "context": "Photos professionnelles pour deux magiciens.",
       "place": "",
       "year": "2026",
-      "description": "",
       "related": "",
       "photos": [
         {
@@ -4648,12 +4648,12 @@
       "pro": true
     },
     {
+      "description": "",
       "slug": "thailande",
       "title": "Thaïlande",
       "context": "",
       "place": "Thaïlande",
       "year": "2026",
-      "description": "",
       "related": "",
       "photos": [
         {
@@ -5507,8 +5507,6 @@
     "intro": "Photo et vidéo pour les entreprises, les associations, les marques et les particuliers. De la prise de vue au montage, je m'occupe de tout.",
     "items": [
       {
-        "title": "Séminaires et événements d'entreprise",
-        "text": "Conférences, soirées, lancements : je couvre votre événement pour votre communication interne et vos réseaux.",
         "photo": {
           "src": "/media/a-781f85487574.webp",
           "thumb": "/media/a-781f85487574-sm.webp",
@@ -5517,11 +5515,11 @@
           "alt": ""
         },
         "youtube": "",
-        "link": "/photo/conference-marco-landi"
+        "link": "/photo/conference-marco-landi",
+        "title": "Séminaires et événements d'entreprise",
+        "text": "Conférences, soirées, lancements : je couvre votre événement pour votre communication interne et vos réseaux."
       },
       {
-        "title": "Reportage photo",
-        "text": "Un reportage complet de votre événement, retouché et livré en galerie en ligne, prêt à partager.",
         "photo": {
           "src": "/media/a-4cd2b9425b3f.webp",
           "thumb": "/media/a-4cd2b9425b3f-sm.webp",
@@ -5530,32 +5528,32 @@
           "alt": ""
         },
         "youtube": "",
-        "link": "/photo/afterworks"
+        "link": "/photo/afterworks",
+        "title": "Reportage photo",
+        "text": "Un reportage complet de votre événement, retouché et livré en galerie en ligne, prêt à partager."
       },
       {
-        "title": "Interviews",
-        "text": "Interviews filmées pour présenter votre entreprise, votre projet ou vos équipes : cadrage, son, lumière et montage.",
         "photo": null,
         "youtube": "PMtkMxTR3Ys",
-        "link": "/video#interviews"
+        "link": "/video#interviews",
+        "title": "Interviews",
+        "text": "Interviews filmées pour présenter votre entreprise, votre projet ou vos équipes : cadrage, son, lumière et montage."
       },
       {
-        "title": "Captation",
-        "text": "Concerts, conférences, spectacles : une captation vidéo propre, pour diffuser ou garder une trace.",
         "photo": null,
         "youtube": "",
-        "link": ""
+        "link": "",
+        "title": "Captation",
+        "text": "Concerts, conférences, spectacles : une captation vidéo propre, pour diffuser ou garder une trace."
       },
       {
-        "title": "Aftermovies",
-        "text": "Un film court et rythmé qui résume votre événement, pensé pour les réseaux sociaux et votre site.",
         "photo": null,
         "youtube": "7njct8RJ4WA",
-        "link": "/video#aftermovies"
+        "link": "/video#aftermovies",
+        "title": "Aftermovies",
+        "text": "Un film court et rythmé qui résume votre événement, pensé pour les réseaux sociaux et votre site."
       },
       {
-        "title": "Plans commerciaux",
-        "text": "Photos et vidéos de vos produits, de vos lieux et de vos équipes, pour votre site, vos réseaux et vos campagnes.",
         "photo": {
           "src": "/media/mw3pxik88n0qt.webp",
           "thumb": "/media/mw3pxik88n0qt-sm.webp",
@@ -5564,7 +5562,9 @@
           "alt": ""
         },
         "youtube": "",
-        "link": "/photo/acidlactic"
+        "link": "/photo/acidlactic",
+        "title": "Plans commerciaux",
+        "text": "Photos et vidéos de vos produits, de vos lieux et de vos équipes, pour votre site, vos réseaux et vos campagnes."
       }
     ],
     "steps": [
