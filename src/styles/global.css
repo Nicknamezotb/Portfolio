@@ -18,11 +18,15 @@
   --ink: color-mix(in srgb, var(--text) 94%, #000);
   --on-ink: color-mix(in srgb, var(--bg) 92%, #fff);
 
-  /* Titres : serif élégante par défaut ; « Bebas » possible depuis l'admin (Base.astro remplace ces variables) */
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --display-ls: -.005em;   /* espacement des lettres des titres */
-  --display-lh: 1;         /* hauteur de ligne des titres */
-  --display-shift: -0.02em; /* compense la marge intégrée à gauche des lettres */
+  /* Titres (2026-12-08) : même police que ton nom, grasse et resserrée. « Élégante » (serif) ou « Majuscules » (Bebas)
+     possibles depuis l'admin : Base.astro remplace alors ces variables. */
+  --font-display: 'Inter Variable', system-ui, sans-serif;
+  --display-weight: 640;
+  --display-ls: -.035em;   /* espacement des lettres des titres */
+  --display-lh: 1.02;      /* hauteur de ligne des titres */
+  --display-shift: -0.04em; /* compense la marge intégrée à gauche des lettres */
+  --display-em: normal;    /* pas d'italique dans les titres */
+  --display-adjust: .47;   /* police plus « grosse » qu'une serif à taille égale : ramenée à la même hauteur de lettres */
   --display-case: none;
   /* Ton nom (grand titre de l'accueil, nom dans le menu) : sans empattements, gras et resserré */
   --name-font: 'Inter Variable', system-ui, sans-serif;
@@ -63,7 +67,8 @@ button { font: inherit; color: inherit; }
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--display-weight, 400);
+  font-size-adjust: var(--display-adjust, none);
   letter-spacing: var(--display-ls);
   line-height: var(--display-lh);
   text-transform: var(--display-case);

@@ -111,14 +111,17 @@ export function General() {
         <div class="field wide">
           <span class="label">Police des titres</span>
           <div class="seg">
-            <button type="button" class={(s.titleFont ?? 'serif') === 'serif' ? 'active' : ''} onClick={() => set((d) => (d.settings.titleFont = 'serif'))}>
+            <button type="button" class={(s.titleFont ?? 'sans') === 'sans' ? 'active' : ''} onClick={() => set((d) => (d.settings.titleFont = 'sans'))}>
+              <span style={{ fontFamily: "'Inter Variable', sans-serif", fontWeight: 640, letterSpacing: '-.03em', fontSize: '15px' }}>Comme ton nom</span>
+            </button>
+            <button type="button" class={s.titleFont === 'serif' ? 'active' : ''} onClick={() => set((d) => (d.settings.titleFont = 'serif'))}>
               <span style={{ fontFamily: "'Instrument Serif', serif", fontSize: '18px' }}>Élégante</span>
             </button>
             <button type="button" class={s.titleFont === 'bebas' ? 'active' : ''} onClick={() => set((d) => (d.settings.titleFont = 'bebas'))}>
               <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '.03em' }}>MAJUSCULES</span>
             </button>
           </div>
-          <span class="hint">« Élégante » : titres à empattements (Services, Réalisations…), ton nom reste en police droite et nette. « Majuscules » : l'ancien style.</span>
+          <span class="hint">« Comme ton nom » : titres dans la même police grasse et resserrée que ton nom. « Élégante » : titres à empattements, avec un mot en italique. « Majuscules » : l'ancien style.</span>
         </div>
         <ColorField label="Fond" value={s.theme.bg} onChange={(v) => set((d) => (d.settings.theme.bg = v))} />
         <ColorField label="Texte" value={s.theme.text} onChange={(v) => set((d) => (d.settings.theme.text = v))} />

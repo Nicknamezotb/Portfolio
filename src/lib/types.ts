@@ -87,7 +87,7 @@ export type Content = {
     theme: { bg: string; text: string; accent: string };
     demoPhotos: boolean;
     zone: string;                  // zone d'intervention, affichée sur Services, Contact, À propos
-    titleFont?: 'serif' | 'bebas'; // police des titres : serif élégante (défaut) ou Bebas Neue
+    titleFont?: 'sans' | 'serif' | 'bebas'; // police des titres : celle du nom (défaut), serif élégante ou Bebas Neue
   };
   services: { intro: string; items: Service[]; steps: Step[]; note: string };
   clients: Client[];

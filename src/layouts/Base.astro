@@ -16,9 +16,11 @@ const { title, bodyClass, back, description = `${settings.name}, photographe et 
 const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role} à Paris`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const { bg, text, accent } = settings.theme;
-// Police des titres (réglage « Apparence » de l'admin) : serif élégante par défaut, ou Bebas Neue (majuscules étroites)
+// Police des titres (réglage « Apparence » de l'admin) : police du nom par défaut (global.css), serif élégante, ou Bebas Neue
 const bebas = settings.titleFont === 'bebas';
-const BEBAS_VARS = `;--font-display:'Bebas Neue','Arial Narrow',sans-serif;--display-ls:.015em;--display-lh:.95;--display-shift:-0.045em;--name-font:'Bebas Neue','Arial Narrow',sans-serif;--name-weight:400;--name-ls:.015em;--display-em:normal`;
+const serif = settings.titleFont === 'serif';
+const SERIF_VARS = `;--font-display:'Instrument Serif',Georgia,serif;--display-weight:400;--display-ls:-.005em;--display-lh:1;--display-shift:-0.02em;--display-em:italic;--display-adjust:none`;
+const BEBAS_VARS = `;--display-weight:400;--display-adjust:none;--font-display:'Bebas Neue','Arial Narrow',sans-serif;--display-ls:.015em;--display-lh:.95;--display-shift:-0.045em;--name-font:'Bebas Neue','Arial Narrow',sans-serif;--name-weight:400;--name-ls:.015em;--display-em:normal`;
 // Fiche « entreprise » lue par Google (accueil seulement) : nom, activité, adresse, zone, réseaux
 const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
 const legal = content.legal;
@@ -42,7 +44,7 @@ const jsonLd = isHome ? JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {[bebas ? fontBebas : fontSerif, fontBody, fontSmall].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {[...(bebas ? [fontBebas] : serif ? [fontSerif] : []), fontBody, fontSmall].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -69,7 +71,7 @@ const jsonLd = isHome ? JSON.stringify({
         else if (from && !to) vt.types.add('pop');
       });
     </script>
-    <style set:html={`html:root{--bg:${bg};--text:${text};--accent:${accent}${bebas ? BEBAS_VARS : ''}}`}></style>
+    <style set:html={`html:root{--bg:${bg};--text:${text};--accent:${accent}${bebas ? BEBAS_VARS : serif ? SERIF_VARS : ''}}`}></style>
   </head>
   <body class={bodyClass} data-back={back ? url(back) : undefined}>
     <Nav />
