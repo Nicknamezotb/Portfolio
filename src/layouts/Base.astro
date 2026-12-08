@@ -12,7 +12,7 @@ import fontSmall from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-nor
 // back : page vers laquelle ramène un balayage vers la droite (pages de détail)
 interface Props { title?: string; description?: string; bodyClass?: string; back?: string }
 const { settings } = content;
-const { title, bodyClass, back, description = `${settings.name}, photographe et vidéaste à Paris : événements d'entreprise, mariages, reportages, interviews, aftermovies. Devis gratuit.` } = Astro.props;
+const { title, bodyClass, back, description = `${settings.name}, photographe et vidéaste à Paris : événements d'entreprise, reportages, interviews, aftermovies. Devis gratuit.` } = Astro.props;
 const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role} à Paris`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const { bg, text, accent } = settings.theme;

@@ -7,7 +7,7 @@ const { settings, services } = content;
 const action = settings.formspreeId ? `https://formspree.io/f/${settings.formspreeId}` : '';
 const offers = (services?.items ?? []).map((s) => s.title);
 ---
-<Base title="Demander un devis" description={`Demander un devis à ${settings.name}, ${settings.role.toLowerCase()} : événements, entreprises, mariages, interviews.`}>
+<Base title="Demander un devis" description={`Demander un devis à ${settings.name}, ${settings.role.toLowerCase()} : événements, entreprises, interviews, aftermovies.`}>
   <Backdrop photo={single(content.pageBgs?.contact ?? null)} />
   <div class="wrap">
     <header class="page-head">

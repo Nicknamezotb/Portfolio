@@ -5493,13 +5493,6 @@
     "intro": "Photo et vidéo pour les entreprises, les associations, les marques et les particuliers. De la prise de vue au montage, je m'occupe de tout.",
     "items": [
       {
-        "title": "Mariage",
-        "text": "Photo et vidéo de votre mariage, des préparatifs à la soirée. Des images naturelles et un film souvenir monté avec soin.",
-        "photo": null,
-        "youtube": "",
-        "link": ""
-      },
-      {
         "title": "Séminaires et événements d'entreprise",
         "text": "Conférences, soirées, lancements : je couvre votre événement pour votre communication interne et vos réseaux.",
         "photo": {
