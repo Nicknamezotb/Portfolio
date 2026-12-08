@@ -1,6 +1,6 @@
 ---
 import { content, url, isPro, anchor } from '../lib/media';
-import { LOGO_PATH } from '../lib/logo';
+import Logo from './Logo.astro';
 // Menu (2026-12-08, comme studio.benevolence.fr) : Accueil, Prestations ▾ (les offres), Portfolio ▾ (Photo, Vidéo, Créations), À propos.
 // « Créations » n'apparaît que s'il y a des créations rangées en prestation pro.
 type Link = { href: string; label: string };
@@ -32,9 +32,7 @@ const itemActive = (it: Item) => (it.match ?? [it.href]).some(isActive);
 <!-- Accueil : barre transparente sur la photo tant qu'on est en haut de page (classe « over »), pleine dès qu'on descend -->
 <header class:list={['nav', { over: isHome }]} data-over={isHome ? '' : undefined}>
   <div class="wrap nav-inner">
-    <a href={url('/')} class="brand display" aria-label="Accueil">
-      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d={LOGO_PATH} /></svg>{content.settings.name}
-    </a>
+    <a href={url('/')} class="brand" aria-label={`${content.settings.name}, accueil`}><Logo /></a>
     <!-- Téléphone : bouton « Devis » toujours visible à côté du menu -->
     {!isActive('/contact') && <a href={url('/contact')} class="m-cta">Devis</a>}
     <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">
@@ -82,16 +80,13 @@ const itemActive = (it: Item) => (it.match ?? [it.href]).some(isActive);
   .nav.over .burger span { background: #fff; }
   .brand, .top, .burger span, nav a.cta, .m-cta { transition: color .4s var(--ease), background .4s var(--ease), transform .35s var(--ease); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand {
-    font-family: var(--name-font); font-weight: var(--name-weight); letter-spacing: -.02em; font-size: 20px; line-height: 1;
-    font-size-adjust: none; position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px;
-  }
+  .brand { font-size: 21px; position: relative; z-index: 2; display: inline-flex; }
   /* Logo diaphragme : il tourne d'un sixième de tour au survol et à l'arrivée sur l'accueil (comme une bague qu'on règle) */
-  .logo { width: 26px; height: 26px; flex: none; fill: currentColor; transition: transform .8s var(--ease-out); }
-  .brand:hover .logo { transform: rotate(60deg); }
-  .nav[data-over] .logo { animation: turn 1.2s var(--ease-out) .1s backwards; }
+  .brand :global(.qg-mark) { transition: transform .8s var(--ease-out); }
+  .brand:hover :global(.qg-mark) { transform: rotate(60deg); }
+  .nav[data-over] .brand :global(.qg-mark) { animation: turn 1.2s var(--ease-out) .1s backwards; }
   @keyframes turn { from { transform: rotate(-120deg); } }
-  @media (prefers-reduced-motion: reduce) { .nav[data-over] .logo { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .nav[data-over] .brand :global(.qg-mark) { animation: none; } }
   .m-cta { display: none; }
 
   nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 40px); }
@@ -143,8 +138,7 @@ const itemActive = (it: Item) => (it.match ?? [it.href]).some(isActive);
 
   @media (max-width: 720px) {
     .nav-inner { height: 60px; }
-    .brand { font-size: 18px; gap: 8px; }
-    .logo { width: 22px; height: 22px; }
+    .brand { font-size: 19px; }
     .burger { display: block; z-index: 2; }
     .m-cta {
       display: inline-flex; align-items: center; height: 32px; padding: 0 14px; margin-left: auto; margin-right: 10px; border-radius: 999px;

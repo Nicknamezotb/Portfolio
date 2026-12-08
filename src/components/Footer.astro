@@ -1,6 +1,7 @@
 ---
 // Pied de page : bandeau sombre uni, appel à l'action puis colonnes de liens (structure nette, sans traits ni fondus).
 import { content, url, hasPerso, isPro } from '../lib/media';
+import Logo from './Logo.astro';
 const { settings } = content;
 const nav = [
   { href: '/photo', label: 'Photo' },
@@ -34,7 +35,7 @@ const onContact = Astro.url.pathname.replace(/\/+$/, '').endsWith('/contact');
 
     <div class="cols">
       <div class="col id">
-        <a href={url('/')} class="name">{settings.name}</a>
+        <a href={url('/')} class="name" aria-label={`${settings.name}, accueil`}><Logo /></a>
         <p>{settings.role}</p>
         {settings.zone && <p>{settings.zone}</p>}
       </div>
@@ -80,7 +81,7 @@ const onContact = Astro.url.pathname.replace(/\/+$/, '').endsWith('/contact');
   }
   .col p { margin: 0 0 6px; font-size: 14px; color: var(--soft); }
   .col .mono { margin-bottom: 14px; font-size: 11px; }
-  .name { display: inline-block; margin-bottom: 12px; font-family: var(--name-font); font-weight: var(--name-weight); letter-spacing: -.02em; font-size: 20px; }
+  .name { display: inline-flex; margin-bottom: 16px; font-size: 24px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   ul a { font-size: 14px; transition: color .3s; }
   ul a:hover { color: var(--soft); }
@@ -98,7 +99,7 @@ const onContact = Astro.url.pathname.replace(/\/+$/, '').endsWith('/contact');
     .cols { gap: 22px 16px; padding-block: 8px 28px; }
     .col.nav { display: none; }
     .col.id p { display: none; }
-    .name { margin-bottom: 0; font-size: 18px; }
+    .name { margin-bottom: 0; font-size: 20px; }
     .col .mono { margin-bottom: 10px; }
     ul { gap: 6px; }
     .copy { padding-bottom: 22px; }

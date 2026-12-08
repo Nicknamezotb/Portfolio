@@ -1,0 +1,29 @@
+---
+// Logo (2026-12-08) : diaphragme + prénom / nom sur deux lignes, dans la police du nom (--name-font).
+// Le rond fait exactement la hauteur des deux lignes (du haut des majuscules de la 1re ligne au pied de la 2e).
+// Taille réglée par font-size du parent : 1em = taille du prénom ; le nom est à 52/64 du prénom.
+// Fichiers équivalents (texte vectorisé) : public/logo-nom.svg et logo-nom-blanc.svg.
+import { LOGO_PATH } from '../lib/logo';
+import { content } from '../lib/media';
+const name = content.settings.name.trim();
+const cut = name.indexOf(' ');
+const first = cut > 0 ? name.slice(0, cut) : name;
+const last = cut > 0 ? name.slice(cut + 1) : '';
+---
+<span class="qg-logo">
+  <svg class="qg-mark" viewBox="4 4 92 92" aria-hidden="true"><path d={LOGO_PATH} /></svg>
+  <span class="qg-name"><span>{first}</span>{last && <span class="last">{last}</span>}</span>
+</span>
+
+<style>
+  .qg-logo {
+    display: inline-flex; align-items: flex-start; gap: .28em;
+    font-family: var(--name-font); font-weight: var(--name-weight); font-size-adjust: none;
+  }
+  /* Hauteur des majuscules d'Inter = 0,7275 em : une ligne de cette hauteur va pile du haut des capitales à la ligne de base */
+  .qg-name { display: flex; flex-direction: column; gap: .219em; white-space: nowrap; }
+  .qg-name > span { line-height: .7275; letter-spacing: var(--name-ls, -.035em); }
+  .qg-name .last { font-size: .8125em; }
+  /* rond = majuscules prénom + écart + majuscules nom (+ léger débord, comme les lettres rondes) */
+  .qg-mark { width: 1.569em; height: 1.569em; margin-top: -.016em; flex: none; fill: currentColor; }
+</style>
