@@ -25,9 +25,11 @@ const items: Item[] = [
 ];
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/\/+$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const isHome = path === '/';
 const itemActive = (it: Item) => (it.match ?? [it.href]).some(isActive);
 ---
-<header class="nav">
+<!-- Accueil : barre transparente sur la photo tant qu'on est en haut de page (classe « over »), pleine dès qu'on descend -->
+<header class:list={['nav', { over: isHome }]} data-over={isHome ? '' : undefined}>
   <div class="wrap nav-inner">
     <a href={url('/')} class="brand display" aria-label="Accueil">{content.settings.name}</a>
     <!-- Téléphone : bouton « Devis » toujours visible à côté du menu -->
@@ -65,7 +67,17 @@ const itemActive = (it: Item) => (it.match ?? [it.href]).some(isActive);
     position: fixed; inset: 0 0 auto; z-index: 50;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
+    transition: background .4s var(--ease), border-color .4s var(--ease);
   }
+  /* Transparente en haut de l'accueil : texte blanc lisible grâce au dégradé sombre du haut de la photo */
+  .nav.over { background: transparent; border-color: transparent; }
+  .nav.over .brand, .nav.over .top, .nav.over .drop:hover .top, .nav.over .drop.open .top { color: #fff; text-shadow: var(--photo-shadow); }
+  .nav.over .top:not(.active) { color: rgb(255 255 255 / .85); }
+  .nav.over .top:hover { color: #fff; }
+  .nav.over nav a.cta, .nav.over .m-cta { background: #fff; color: #111; }
+  .nav.over nav a.cta:hover { background: var(--accent); color: #fff; }
+  .nav.over .burger span { background: #fff; }
+  .brand, .top, .burger span, nav a.cta, .m-cta { transition: color .4s var(--ease), background .4s var(--ease), transform .35s var(--ease); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .brand {
     font-family: var(--name-font); font-weight: var(--name-weight); letter-spacing: -.02em; font-size: 20px; line-height: 1;
@@ -167,10 +179,17 @@ const itemActive = (it: Item) => (it.match ?? [it.href]).some(isActive);
   const close = () => {
     document.body.classList.remove('menu-open');
     burger.setAttribute('aria-expanded', 'false');
+    paint();
   };
+  // Accueil : transparente en haut de page, pleine dès qu'on descend ou que le menu du téléphone est ouvert
+  const bar = document.querySelector<HTMLElement>('.nav[data-over]');
+  const paint = () => bar?.classList.toggle('over', scrollY < 24 && !document.body.classList.contains('menu-open'));
+  if (bar) { addEventListener('scroll', paint, { passive: true }); paint(); }
+
   burger.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     burger.setAttribute('aria-expanded', String(open));
+    paint();
   });
 
   // Menus déroulants : clic (téléphone, clavier) en plus du survol ; un seul ouvert ; Échap ou clic ailleurs ferme

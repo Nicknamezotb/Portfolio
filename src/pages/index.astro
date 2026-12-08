@@ -272,7 +272,7 @@ const faqLd = faq.length
 <style>
   /* ---------- Accueil : photos plein écran sous le menu ---------- */
   .hero {
-    position: relative; margin-top: 68px; height: calc(100svh - 68px); min-height: 560px; overflow: hidden;
+    position: relative; height: 100svh; min-height: 600px; overflow: hidden;
     display: flex; align-items: flex-end; background: #111; color: #fff;
   }
   .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s var(--ease-out); }
@@ -283,11 +283,13 @@ const faqLd = faq.length
   .shade {
     position: absolute; inset: 0; pointer-events: none;
     background:
+      linear-gradient(to bottom, rgb(0 0 0 / .42) 0, rgb(0 0 0 / 0) 150px),
       linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)) 0%, rgb(0 0 0 / 0) 55%),
       linear-gradient(to right, rgb(0 0 0 / calc(var(--shade) * .55)) 0%, rgb(0 0 0 / 0) 60%);
   }
   .side-right .shade {
     background:
+      linear-gradient(to bottom, rgb(0 0 0 / .42) 0, rgb(0 0 0 / 0) 150px),
       linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)) 0%, rgb(0 0 0 / 0) 55%),
       linear-gradient(to left, rgb(0 0 0 / calc(var(--shade) * .55)) 0%, rgb(0 0 0 / 0) 60%);
   }
@@ -443,7 +445,7 @@ const faqLd = faq.length
     .faq { grid-template-columns: 1fr; gap: 24px; }
   }
   @media (max-width: 720px) {
-    .hero { margin-top: 60px; height: calc(92svh - 60px); min-height: 520px; }
+    .hero { height: 92svh; min-height: 560px; }
     .hero-side { left: var(--gutter); right: var(--gutter); bottom: 18px; justify-items: start; }
     .side-right .hero-side { justify-items: start; }
     .caption { display: none; }
