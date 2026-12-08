@@ -72,6 +72,11 @@ export type Step = { title: string; text: string };
  *  mono : logo affiché d'une seule teinte (couleur du texte), pour un logo blanc invisible sur fond clair. */
 export type Client = { name: string; url: string; logo: Photo | null; mono?: boolean };
 
+export type Slide = { photo: Photo | null; caption: string };
+export type Stat = { value: string; label: string };
+export type Review = { name: string; role: string; service: string; text: string };
+export type Faq = { q: string; a: string };
+
 export type Content = {
   settings: {
     name: string;
@@ -96,8 +101,19 @@ export type Content = {
     heroSide: 'left' | 'right';    // côté du texte
     heroOpacity: number;           // opacité du voile derrière le texte, 0–100
     worksBg: Photo | null;          // photo floutée derrière la section « Travaux »
-    cards: { photo: Photo | null; video: Photo | null; creations: Photo | null };
+    cards: { photo: Photo | null; video: Photo | null; creations: Photo | null }; // plus affichées depuis 2026-12-08
     featured: string;
+    /** Photos qui défilent en haut de l'accueil, chacune avec sa petite légende. Vide = heroPhoto seule. */
+    heroSlides: Slide[];
+    /** Bloc « Photographie » : texte + mosaïque de photos choisies */
+    showcase: { text: string; photos: Photo[] };
+    /** Bloc « Showreel » : une vidéo YouTube mise en avant */
+    showreel: { youtube: string; title: string; text: string };
+    /** Chiffres sous « À propos » (affichés seulement si value est rempli) */
+    stats: Stat[];
+    /** Avis clients (bloc masqué tant que la liste est vide) */
+    reviews: Review[];
+    faq: Faq[];
   };
   /** photo floutée en fond du haut des pages Photo, Vidéo, Créations et Contact */
   pageBgs: { photo: Photo | null; video: Photo | null; creations: Photo | null; contact: Photo | null };

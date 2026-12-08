@@ -79,7 +79,168 @@
         "alt": "Créations visuelles : NEVERA, EXALTE, BAIANA"
       }
     },
-    "featured": "machu-picchu"
+    "featured": "machu-picchu",
+    "heroSlides": [
+      {
+        "photo": {
+          "src": "/media/mvgr2tripwove.webp",
+          "thumb": "/media/mvgr2tripwove-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 49.4,
+            "y": 36.9,
+            "zoom": 1
+          }
+        },
+        "caption": ""
+      },
+      {
+        "photo": {
+          "src": "/media/a-9b71dae27b93.webp",
+          "thumb": "/media/a-9b71dae27b93-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "caption": "un concert à l’ISEP"
+      },
+      {
+        "photo": {
+          "src": "/media/a-36748dd16467.webp",
+          "thumb": "/media/a-36748dd16467-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "caption": "une conférence à l’ESCP"
+      },
+      {
+        "photo": {
+          "src": "/media/mw3pxwdtqu55w.webp",
+          "thumb": "/media/mw3pxwdtqu55w-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "caption": "pour la pizzeria AcidLactic"
+      }
+    ],
+    "showcase": {
+      "text": "Soirées, concerts, conférences, photos de produits : je photographie sur le terrain, sans me faire remarquer, puis je trie et retouche chaque image avant de vous la livrer.",
+      "photos": [
+        {
+          "src": "/media/a-4941187579f1.webp",
+          "thumb": "/media/a-4941187579f1-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6q8wa8bx3.webp",
+          "thumb": "/media/mw3q6q8wa8bx3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-a2787d20138d.webp",
+          "thumb": "/media/a-a2787d20138d-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-d423f09eea7a.webp",
+          "thumb": "/media/a-d423f09eea7a-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py5mhk6aa8.webp",
+          "thumb": "/media/mw3py5mhk6aa8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-255f3b70c358.webp",
+          "thumb": "/media/a-255f3b70c358-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6num3dnf1.webp",
+          "thumb": "/media/mw3q6num3dnf1-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-e7e45bc00b27.webp",
+          "thumb": "/media/a-e7e45bc00b27-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pya2nqjo27.webp",
+          "thumb": "/media/mw3pya2nqjo27-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
+    },
+    "showreel": {
+      "youtube": "7njct8RJ4WA",
+      "title": "Aftermovie de la remise des diplômes ISEP",
+      "text": "Un aperçu de mon travail en vidéo : tournage, montage et étalonnage."
+    },
+    "stats": [
+      {
+        "value": "",
+        "label": "événements couverts"
+      },
+      {
+        "value": "",
+        "label": "vidéos réalisées"
+      },
+      {
+        "value": "",
+        "label": "photos livrées"
+      }
+    ],
+    "reviews": [],
+    "faq": [
+      {
+        "q": "Combien coûte une prestation photo ou vidéo ?",
+        "a": "Chaque projet est différent : le prix dépend de la durée, du type de prestation (photo, vidéo ou les deux) et du montage demandé. Décrivez-moi votre projet et je vous envoie un devis clair et détaillé, sans engagement."
+      },
+      {
+        "q": "Dans quelles zones intervenez-vous ?",
+        "a": "Je suis basé à Paris et je me déplace partout en France. Les frais de déplacement sont compris dans le devis."
+      },
+      {
+        "q": "Peut-on avoir la photo et la vidéo sur un même événement ?",
+        "a": "Oui. Je fais les deux : dites-moi ce dont vous avez besoin et je vous propose une formule adaptée."
+      },
+      {
+        "q": "Comment se déroule une prestation ?",
+        "a": "Vous me présentez votre projet (date, lieu, besoins), je vous envoie un devis, puis je m’occupe de la prise de vue, du tri, de la retouche et du montage jusqu’à la livraison."
+      },
+      {
+        "q": "Comment les photos et vidéos sont-elles livrées ?",
+        "a": "En ligne : une galerie pour les photos, un lien de téléchargement pour les vidéos, en haute définition et prêts à partager."
+      },
+      {
+        "q": "Êtes-vous un prestataire déclaré ?",
+        "a": "Oui, je suis entrepreneur individuel (micro-entreprise) et je vous remets une facture pour chaque prestation."
+      }
+    ]
   },
   "videos": [
     {

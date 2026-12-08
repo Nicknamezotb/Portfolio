@@ -325,6 +325,13 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
         data.pageBgs = { photo: null, video: null, creations: null, contact: null, ...data.pageBgs };
         data.galleries = data.galleries.map((g: any) => ({ description: '', ...g }));
         data.home.cards = { photo: null, video: null, creations: null, ...data.home.cards };
+        // Accueil 2026-12-08 : photos qui défilent, mosaïque, showreel, chiffres, avis, questions
+        data.home.heroSlides = data.home.heroSlides ?? (data.home.heroPhoto ? [{ photo: data.home.heroPhoto, caption: data.home.heroCaption ?? '' }] : []);
+        data.home.showcase = { text: '', photos: [], ...data.home.showcase };
+        data.home.showreel = { youtube: '', title: '', text: '', ...data.home.showreel };
+        data.home.stats = data.home.stats ?? [];
+        data.home.reviews = data.home.reviews ?? [];
+        data.home.faq = data.home.faq ?? [];
         data.settings = { zone: '', ...data.settings };
         data.services = { intro: '', items: [], steps: [], note: '', ...data.services };
         data.services.items = data.services.items.map((s: any) => ({ photo: null, youtube: '', link: '', ...s }));

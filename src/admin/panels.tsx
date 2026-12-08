@@ -1,7 +1,7 @@
 import type { Content } from '../lib/types';
 import { useStore, slugify } from './store';
 import { cropCss } from './ui';
-import { GRID, ASPECT, homeCardAspect } from '../lib/layout';
+import { GRID, ASPECT } from '../lib/layout';
 import { Panel, Card, Field, Area, Toggle, ColorField, SlugField, YouTubeField, ItemList, PhotoManager, SectionsEditor, Cropper } from './ui';
 import { Icon } from './icons';
 import { useState } from 'preact/hooks';
@@ -140,21 +140,17 @@ export function General() {
 
 /* ---------- Accueil ---------- */
 
-const CARD_LABELS = {
-  photo: ['Carte « Photo »', 'Par défaut : la couverture de ta première galerie pro.'],
-  video: ['Carte « Vidéo »', 'Par défaut : la miniature de ta première vidéo pro.'],
-  creations: ['Carte « Créations »', 'Par défaut : la première image de ta première création pro.'],
-} as const;
-
 function HeroPreview() {
   const { content: c, imgUrl } = useStore();
   const h = c.home;
   const [first, ...rest] = c.settings.name.trim().split(/\s+/);
   const t = c.settings.theme;
-  const bg = h.heroPhoto ? imgUrl(h.heroPhoto, false) : 'https://picsum.photos/seed/hero-cover/1200/800';
+  const slide = h.heroSlides.find((s) => s.photo);
+  const photo = slide?.photo ?? h.heroPhoto;
+  const bg = photo ? imgUrl(photo, false) : 'https://picsum.photos/seed/hero-cover/1200/800';
   return (
     <div class={`hero-preview side-${h.heroSide}`} style={{ '--bg': t.bg, '--text': t.text, '--accent': t.accent, '--shade': String((h.heroOpacity ?? 55) / 100) } as any}>
-      <img src={bg} alt="" style={cropCss(h.heroPhoto?.crop)} />
+      <img src={bg} alt="" style={cropCss(photo?.crop)} />
       <div class="hp-veil" />
       <div class="hp-text">
         <span class="hp-kicker">{c.settings.role}</span>
@@ -162,34 +158,48 @@ function HeroPreview() {
         <span class="hp-tag">{h.tagline}</span>
         <span class="hp-btn">Demander un devis</span>
       </div>
-      {h.heroCaption && <span class="hp-cap">{h.heroCaption}</span>}
+      {slide?.caption && <span class="hp-cap">{slide.caption}</span>}
     </div>
   );
 }
 
 export function Home() {
-  const { content: c, set } = useStore();
+  const { content: c, set, imgUrl } = useStore();
   const h = c.home;
-  // Même règle que le site : la carte « Créations » n'existe que s'il y a des créations pro
-  const homeCards = (Object.keys(CARD_LABELS) as (keyof typeof CARD_LABELS)[]).filter((k) => k !== 'creations' || c.creations.some(isPro));
+  // La 1re photo du défilement sert aussi de photo d'accueil de secours (heroPhoto)
+  const setSlides = (v: typeof h.heroSlides) =>
+    set((d) => {
+      d.home.heroSlides = v;
+      d.home.heroPhoto = v.find((s) => s.photo)?.photo ?? null;
+    });
   return (
-    <Panel title="Accueil" intro="La première chose que voient tes visiteurs.">
+    <Panel title="Accueil" intro="La première chose que voient tes visiteurs. Les blocs s'affichent dans l'ordre de cette page.">
       <Card title="Écran d'arrivée">
         <div class="field wide">
           <span class="label">Aperçu</span>
           <HeroPreview />
-          <span class="hint">Aperçu indicatif. Le rendu exact est visible sur le site après publication.</span>
+          <span class="hint">Aperçu indicatif (1re photo). Le rendu exact est visible sur le site après publication.</span>
         </div>
-        <PhotoManager
-          label="Photo plein écran"
-          single
-          aspect={ASPECT.hero}
-          photos={h.heroPhoto ? [h.heroPhoto] : []}
-          onChange={(p) => set((d) => (d.home.heroPhoto = p[0] ?? null))}
-          hint="Occupe tout l'écran. Choisis une photo horizontale dont le sujet est du côté opposé au texte. "
-        />
+        <div class="field wide">
+          <span class="label">Photos qui défilent</span>
+          <span class="hint">Elles passent en fondu toutes les 6 secondes. Choisis des photos horizontales dont le sujet est du côté opposé au texte. La légende s'écrit en italique dans le coin.</span>
+          <ItemList
+            items={h.heroSlides}
+            onChange={setSlides}
+            title={(s) => s.caption || 'Sans légende'}
+            meta={(s) => (s.photo ? '' : 'Pas encore de photo')}
+            thumb={(s) => (s.photo ? imgUrl(s.photo) : undefined)}
+            create={() => ({ photo: null, caption: '' })}
+            addLabel="Ajouter une photo"
+            render={(s, up) => (
+              <div class="grid">
+                <PhotoManager label="Photo" single compact aspect={ASPECT.hero} photos={s.photo ? [s.photo] : []} onChange={(p) => up((x) => (x.photo = p[0] ?? null))} />
+                <Field label="Légende (optionnelle)" value={s.caption} onChange={(v) => up((x) => (x.caption = v))} placeholder="ex. un concert à l’ISEP" wide />
+              </div>
+            )}
+          />
+        </div>
         <Area label="Phrase d'accroche" rows={2} value={h.tagline} onChange={(v) => set((d) => (d.home.tagline = v))} />
-        <Field label="Légende de la photo (optionnelle)" value={h.heroCaption} onChange={(v) => set((d) => (d.home.heroCaption = v))} placeholder="ex. Cusco, Pérou · 2025" />
         <label class="field">
           <span class="label">Côté du texte</span>
           <div class="seg">
@@ -203,33 +213,100 @@ export function Home() {
         <label class="field">
           <span class="label">Assombrissement derrière le texte : {h.heroOpacity} %</span>
           <input type="range" min="0" max="100" step="5" value={h.heroOpacity} onInput={(e) => set((d) => (d.home.heroOpacity = Number(e.currentTarget.value)))} />
-          <span class="hint">Dégradé sombre sous le texte blanc. Monte-le si la photo est claire et le texte peu lisible.</span>
+          <span class="hint">Dégradé sombre sous le texte blanc. Monte-le si les photos sont claires et le texte peu lisible.</span>
         </label>
       </Card>
 
-      <Card title="Cartes « Réalisations »">
-        <div class="field wide cards3">
-          {homeCards.map((k) => (
-            <PhotoManager
-              label={CARD_LABELS[k][0]}
-              single
-              compact
-              aspect={homeCardAspect(homeCards.length)}
-              photos={h.cards[k] ? [h.cards[k]!] : []}
-              onChange={(p) => set((d) => (d.home.cards[k] = p[0] ?? null))}
-              hint={CARD_LABELS[k][1]}
-            />
-          ))}
+      <Card title="Prestations">
+        <p class="hint wide">Les cartes reprennent tes offres de l'onglet « Services » (titre, texte et photo d'exemple). Une offre sans exemple a une carte sans photo.</p>
+      </Card>
+
+      <Card title="Photographie">
+        <Area label="Texte" rows={3} value={h.showcase.text} onChange={(v) => set((d) => (d.home.showcase.text = v))} />
+        <PhotoManager
+          label="Mosaïque de photos"
+          photos={h.showcase.photos}
+          columns={4}
+          onChange={(p) => set((d) => (d.home.showcase.photos = p))}
+          hint="Tes meilleures photos pro, 8 à 12 idéalement. Glisse-les pour changer l'ordre. « Choisir parmi les photos du site » pour reprendre celles des galeries. "
+        />
+      </Card>
+
+      <Card title="Vidéo mise en avant (showreel)">
+        <YouTubeField label="Vidéo YouTube" value={h.showreel.youtube} onChange={(v) => set((d) => (d.home.showreel.youtube = v))} />
+        <Field label="Titre" value={h.showreel.title} onChange={(v) => set((d) => (d.home.showreel.title = v))} placeholder="Showreel 2026" wide />
+        <Area label="Texte (optionnel)" rows={2} value={h.showreel.text} onChange={(v) => set((d) => (d.home.showreel.text = v))} />
+        <p class="hint wide">Sans vidéo, le bloc n'apparaît pas.</p>
+      </Card>
+
+      <Card title="Avis clients">
+        <div class="field wide">
+          <span class="hint">Le bloc « Ce qu'ils en disent » n'apparaît que quand il y a au moins un avis. Recopie les avis mot pour mot, avec l'accord du client.</span>
+          <ItemList
+            items={h.reviews}
+            onChange={(v) => set((d) => (d.home.reviews = v))}
+            title={(r) => r.name || 'Avis sans nom'}
+            meta={(r) => join(r.role, r.service)}
+            create={() => ({ name: '', role: '', service: '', text: '' })}
+            addLabel="Ajouter un avis"
+            render={(r, up) => (
+              <div class="grid">
+                <Field label="Nom" value={r.name} onChange={(v) => up((x) => (x.name = v))} placeholder="ex. Marie Dupont" />
+                <Field label="Fonction (optionnelle)" value={r.role} onChange={(v) => up((x) => (x.role = v))} placeholder="ex. Responsable com, ISEP" />
+                <Field label="Prestation" value={r.service} onChange={(v) => up((x) => (x.service = v))} placeholder="ex. Aftermovie" wide />
+                <Area label="Avis" rows={4} value={r.text} onChange={(v) => up((x) => (x.text = v))} />
+              </div>
+            )}
+          />
         </div>
       </Card>
+
       <Card title="À la une">
         <label class="field wide">
           <span class="label">Projet mis en avant</span>
           <select value={c.home.featured} onChange={(e) => set((d) => (d.home.featured = e.currentTarget.value))}>
             {c.projects.map((p) => <option value={p.slug}>{p.title}</option>)}
           </select>
-          <span class="hint">Grand panneau en bas de l'accueil. Titré « À la une » pour un projet pro, « Projet personnel » sinon. Les projets se gèrent dans l'onglet « Projets ».</span>
+          <span class="hint">Grand panneau sous les logos clients. Titré « À la une » pour un projet pro, « Projet personnel » sinon. Les projets se gèrent dans l'onglet « Projets ».</span>
         </label>
+      </Card>
+
+      <Card title="À propos : chiffres">
+        <div class="field wide">
+          <span class="hint">Sous ta présentation (titre, photo et 2 premiers paragraphes de l'onglet « À propos »). Un chiffre vide n'est pas affiché : mets seulement des chiffres vrais.</span>
+          <ItemList
+            items={h.stats}
+            onChange={(v) => set((d) => (d.home.stats = v))}
+            title={(s) => (s.value ? `${s.value} ${s.label}` : `(vide) ${s.label}`)}
+            create={() => ({ value: '', label: '' })}
+            addLabel="Ajouter un chiffre"
+            render={(s, up) => (
+              <div class="grid">
+                <Field label="Chiffre" value={s.value} onChange={(v) => up((x) => (x.value = v))} placeholder="ex. 50+" />
+                <Field label="Légende" value={s.label} onChange={(v) => up((x) => (x.label = v))} placeholder="ex. événements couverts" />
+              </div>
+            )}
+          />
+        </div>
+      </Card>
+
+      <Card title="Questions fréquentes">
+        <div class="field wide">
+          <span class="hint">Elles s'ouvrent au clic en bas de l'accueil, et Google peut les afficher dans ses résultats.</span>
+          <ItemList
+            items={h.faq}
+            onChange={(v) => set((d) => (d.home.faq = v))}
+            title={(f) => f.q || 'Question vide'}
+            create={() => ({ q: '', a: '' })}
+            addLabel="Ajouter une question"
+            render={(f, up) => (
+              <div class="grid">
+                <Field label="Question" value={f.q} onChange={(v) => up((x) => (x.q = v))} wide />
+                <Area label="Réponse" rows={3} value={f.a} onChange={(v) => up((x) => (x.a = v))} />
+              </div>
+            )}
+          />
+        </div>
       </Card>
     </Panel>
   );
