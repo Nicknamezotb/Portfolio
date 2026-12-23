@@ -4999,6 +4999,159 @@
         }
       ],
       "pro": false
+    },
+    {
+      "slug": "festivalvivalearn",
+      "title": "Festival Viva Learn",
+      "context": "Une journée entière consacrée au learning, réunissant jusqu'à 120 personnes au cœur du 2e arrondissement. J'ai assuré la couverture photo de l'événement, pour en restituer l'ambiance, les échanges et les moments forts.",
+      "place": "",
+      "year": "2026",
+      "description": "",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/my0cmgfte0vj0.webp",
+          "thumb": "/media/my0cmgfte0vj0-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmg7dys5en.webp",
+          "thumb": "/media/my0cmg7dys5en-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmfzzub5eh.webp",
+          "thumb": "/media/my0cmfzzub5eh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmhpgei7jp.webp",
+          "thumb": "/media/my0cmhpgei7jp-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmhdbvt05n.webp",
+          "thumb": "/media/my0cmhdbvt05n-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmisbxey0u.webp",
+          "thumb": "/media/my0cmisbxey0u-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmikuo5maf.webp",
+          "thumb": "/media/my0cmikuo5maf-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmjkkw1ph8.webp",
+          "thumb": "/media/my0cmjkkw1ph8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmjqjsj0v1.webp",
+          "thumb": "/media/my0cmjqjsj0v1-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmkd0rydeq.webp",
+          "thumb": "/media/my0cmkd0rydeq-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmkl712yi4.webp",
+          "thumb": "/media/my0cmkl712yi4-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cml40pxeqm.webp",
+          "thumb": "/media/my0cml40pxeqm-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cml88qbsqv.webp",
+          "thumb": "/media/my0cml88qbsqv-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmlki8zj8h.webp",
+          "thumb": "/media/my0cmlki8zj8h-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmm04aznm2.webp",
+          "thumb": "/media/my0cmm04aznm2-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmm5fblude.webp",
+          "thumb": "/media/my0cmm5fblude-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmmt74p0a9.webp",
+          "thumb": "/media/my0cmmt74p0a9-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmn2swo4eg.webp",
+          "thumb": "/media/my0cmn2swo4eg-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmnbiglp0a.webp",
+          "thumb": "/media/my0cmnbiglp0a-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmntgyioxw.webp",
+          "thumb": "/media/my0cmntgyioxw-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ],
+      "pro": true,
+      "cover": "/media/my0cmisbxey0u.webp"
     }
   ],
   "creations": [
