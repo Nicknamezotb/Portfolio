@@ -1,0 +1,20 @@
+---
+// Rangée de liens : une photo (ou un film) et son nom.
+import type { Photo } from '../lib/types';
+import { ratio, typo, url } from '../lib/media';
+import { stripCss, type RowOptions } from '../lib/rows';
+import Film from './Film.astro';
+import Pic from './Pic.astro';
+export type LinkItem = { title: string; href?: string; photo?: Photo; film?: string; info?: string };
+interface Props { id: string; items: LinkItem[]; options?: RowOptions }
+const { id, items, options } = Astro.props;
+const css = stripCss(id, items.map((x) => (x.photo ? ratio(x.photo) : 1.778)), options);
+---
+<style is:inline set:html={css}></style>
+<div class="row" id={id}>
+  {items.map((x, i) => x.photo ? (
+    <a class="it" href={url(x.href!)} style={`--r:${ratio(x.photo)}`}><Pic photo={x.photo} n={i} /><span class="cap"><b>{typo(x.title)}</b></span></a>
+  ) : (
+    <Film id={x.film!} title={x.title} info={x.info} caption={typo(x.title)} n={i} />
+  ))}
+</div>

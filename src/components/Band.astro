@@ -1,0 +1,25 @@
+---
+// Bande de couleur : le nom à gauche, les photos à droite. Le texte passe en noir ou en blanc selon la couleur.
+import { inkOn } from '../lib/color';
+import { typo, url } from '../lib/media';
+interface Props {
+  id?: string; color: string; title: string; text?: string; meta?: string; over?: string; big?: boolean; class?: string;
+  link?: { href: string; label: string; short?: string };
+}
+const { id, color, title, text, meta, over, big = false, link, class: cls } = Astro.props;
+const filled = Astro.slots.has('default');
+---
+<section class:list={['bd', { seul: !filled }, cls]} id={id} style={`--c:${color};--i:${inkOn(color)}`} data-nav>
+  <div class="bt">
+    {over && <p class="mt">{over}</p>}
+    <h2 class={big ? 'big' : 'mid'}>{typo(title)}</h2>
+    {meta && <p class="mt">{typo(meta)}</p>}
+    {text && <p>{typo(text)}</p>}
+    {link && (
+      <a class="lk" href={url(link.href)} aria-label={`${link.label} : ${title}`}>
+        {link.short ? <Fragment><span class="lo">{link.label}</span><span class="ct">{link.short}</span></Fragment> : link.label}
+      </a>
+    )}
+  </div>
+  <slot />
+</section>

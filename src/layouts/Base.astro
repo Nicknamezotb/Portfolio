@@ -1,98 +1,86 @@
 ---
-import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/grid.css';
+import '../styles/viewer.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { content, url } from '../lib/media';
-// Polices préchargées : prêtes avant le premier affichage, donc pas de « flash » de police de secours
-import fontBebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
-import fontSerif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
-import fontBody from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import fontSmall from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import { content, url, PAPER } from '../lib/media';
+import { INK, inkOn } from '../lib/color';
+import { shareImages } from '../lib/share';
+// Polices préchargées : prêtes avant le premier affichage
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 
-// back : page vers laquelle ramène un balayage vers la droite (pages de détail)
-interface Props { title?: string; description?: string; bodyClass?: string; back?: string }
-const { settings } = content;
-const { title, bodyClass, back, description = `${settings.name}, photographe et vidéaste à Paris : événements d'entreprise, reportages, interviews, aftermovies. Devis gratuit.` } = Astro.props;
-const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role} à Paris`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props {
+  title?: string; description?: string;
+  /** couleur de la page */ color?: string;
+  /** menu transparent posé sur la photo d'ouverture */ over?: boolean;
+  /** entrée du menu à souligner */ section?: string;
+  /** image de partage (lib/share.ts) */ image?: string;
+  /** bas de page */ service?: string; bareFooter?: boolean;
+  noindex?: boolean; jsonLd?: object[];
+}
+const { settings, home } = content;
+const { title, description = home.tagline, color = PAPER, over = false, section, image = 'accueil', service, bareFooter, noindex, jsonLd = [] } = Astro.props;
+const fullTitle = title ? `${title} | ${settings.name}` : `${settings.name}, photographe et vidéaste à Paris`;
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/+$/, '$1'), Astro.site);
+const images = shareImages();
+const share = new URL(url(`/og/${images[image] ? image : 'accueil'}.jpg`), Astro.site).href;
 const { bg, text, accent } = settings.theme;
-// Police des titres (réglage « Apparence » de l'admin) : police du nom par défaut (global.css), serif élégante, ou Bebas Neue
-const bebas = settings.titleFont === 'bebas';
-const serif = settings.titleFont === 'serif';
-const SERIF_VARS = `;--font-display:'Instrument Serif',Georgia,serif;--display-weight:400;--display-ls:-.005em;--display-lh:1;--display-shift:-0.02em;--display-em:italic;--display-adjust:none`;
-const BEBAS_VARS = `;--display-weight:400;--display-adjust:none;--font-display:'Bebas Neue','Arial Narrow',sans-serif;--display-ls:.015em;--display-lh:.95;--display-shift:-0.045em;--name-font:'Bebas Neue','Arial Narrow',sans-serif;--name-weight:400;--name-ls:.015em;--display-em:normal`;
-// Fiche « entreprise » lue par Google (accueil seulement) : nom, activité, adresse, zone, réseaux
-const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
-const legal = content.legal;
-const m = legal?.address?.match(/^(.*?),\s*(\d{5})\s+(.+)$/);
-const jsonLd = isHome ? JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: `${settings.name} — ${settings.role}`,
-  url: Astro.site?.href,
-  image: new URL(url('/logo.svg'), Astro.site).href,
-  description,
-  areaServed: 'FR',
-  priceRange: 'Sur devis',
-  ...(m ? { address: { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: 'FR' } } : {}),
-  sameAs: settings.socials.map((s) => s.url),
-  makesOffer: (content.services?.items ?? []).map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title } })),
-}) : '';
+// Police des titres (réglage « Apparence » du back-office)
+const FONTS = {
+  sans: { file: '', css: '' },
+  serif: { file: serif, css: `;--tf:'Instrument Serif',Georgia,serif;--tw:400;--tl:-.01em;--tz:1.16` },
+  bebas: { file: bebas, css: `;--tf:'Bebas Neue','Arial Narrow',sans-serif;--tw:400;--tl:.01em;--tz:1.18` },
+};
+const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
 ---
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {[...(bebas ? [fontBebas] : serif ? [fontSerif] : []), fontBody, fontSmall].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {[archivo, inter, font.file].filter(Boolean).map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content={bg} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={over ? '#131417' : color} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-    <script is:inline>
-      // Transitions entre pages : une page de détail arrive par la droite ; en revenant, elle repart à droite.
-      // Après un retour par balayage, la page a déjà été animée au doigt : rien à rejouer.
-      addEventListener('pagereveal', function (e) {
-        var swiped = sessionStorage.getItem('qg-swiped');
-        sessionStorage.removeItem('qg-swiped');
-        var vt = e.viewTransition; if (!vt) return;
-        if (swiped) { vt.skipTransition(); return; }
-        var act = window.navigation && navigation.activation;
-        if (!act || !act.from || !act.entry || !vt.types) return;
-        var detail = function (u) { return /^\/(photo|creations|projets)\/[^/]+/.test(new URL(u).pathname); };
-        var from = detail(act.from.url), to = detail(act.entry.url);
-        if (to && (!from || act.navigationType === 'push')) vt.types.add('push');
-        else if (from && !to) vt.types.add('pop');
-      });
-    </script>
-    <style set:html={`html:root{--bg:${bg};--text:${text};--accent:${accent}${bebas ? BEBAS_VARS : serif ? SERIF_VARS : ''}}`}></style>
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd.map((x) => <script is:inline type="application/ld+json" set:html={JSON.stringify(x).replace(/</g, '\\u003c')} />)}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <style is:inline set:html={`html:root{--pap:${bg};--ink:${text};--blue:${accent};--on-blue:${inkOn(accent) === INK ? INK : '#fff'};--page:${color};--on-page:${color === bg ? text : inkOn(color)}${font.css}}`}></style>
   </head>
-  <body class={bodyClass} data-back={back ? url(back) : undefined}>
-    <Nav />
-    <!-- #page : ce qui bouge avec les gestes de page (le menu fixe reste en place) -->
+  <body>
+    <a class="skip" href="#page">Aller au contenu</a>
+    <Nav over={over} section={section} />
     <div id="page">
       <main>
         <slot />
       </main>
-      <Footer />
+      <Footer service={service} bare={bareFooter} />
     </div>
     <script>
-      import { initOpticalAlign } from '../lib/optical';
-      initOpticalAlign();
-
-      import { attachPageGestures } from '../lib/pageGestures';
-      attachPageGestures(document.getElementById('page')!);
-
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }, { rootMargin: '0px 0px -6% 0px' });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      import { initSite } from '../lib/site';
+      import { initGrids } from '../lib/grid';
+      import { initViewer } from '../lib/viewer';
+      import { initFilms } from '../lib/film';
+      initSite();
+      initGrids();
+      initViewer();
+      initFilms();
     </script>
   </body>
 </html>

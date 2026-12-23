@@ -4,16 +4,23 @@ import type { Content, Photo } from '../lib/types';
 import { processImage } from './images';
 import { OWNER, REPO, BRANCH, SITE_URL, LOCAL } from './github';
 
+/** Modifie un élément du contenu sur place. tag : plusieurs modifications de même nom s'annulent d'un coup. */
+export type Edit<T> = (fn: (x: T) => void, tag?: string) => void;
+export type ToastAction = { label: string; run: () => void };
+
 export type Store = {
   content: Content;
-  /** Modifie le contenu : la fonction reçoit une copie modifiable. */
-  set: (fn: (draft: Content) => void) => void;
+  /** La fonction reçoit une copie modifiable du contenu. */
+  set: Edit<Content>;
+  undo: () => void;
   /** Compresse des fichiers ; chaque photo prête est transmise à `onPhoto` dans l'ordre (en attente de publication). */
   addFiles: (files: File[], onPhoto: (p: Photo) => void) => Promise<void>;
-  /** URL affichable dans l'admin (aperçu local si la photo n'est pas encore publiée). */
-  imgUrl: (p: Photo, thumb?: boolean) => string;
-  /** Message court (en bas de l'écran). */
-  toast: (msg: string, kind?: 'ok' | 'err') => void;
+  /** Cette page existe-t-elle déjà sur le site en ligne ? */
+  published: (path: string) => boolean;
+  /** Message court en bas de l'écran. */
+  toast: (msg: string, kind?: 'ok' | 'err', action?: ToastAction) => void;
+  /** Ouvre un écran : 'bureau', 'prestations', 'galerie/3'… */
+  go: (route: string) => void;
 };
 
 export const StoreCtx = createContext<Store>(null as any);
@@ -26,7 +33,12 @@ const previews = new Map<string, string>();
 /** La photo n'est pas encore sur GitHub (ajoutée depuis la dernière publication). */
 export const isPending = (p: Photo) => pending.has(`public${p.src}`);
 
-/* Compressions en cours, toutes rubriques confondues : la publication attend qu'elles soient finies. */
+/** Photos déposées sur le bureau, à ajouter dès que la galerie choisie s'ouvre. */
+let handed: File[] = [];
+export const handFiles = (f: File[]) => { handed = f; };
+export const takeFiles = () => { const f = handed; handed = []; return f; };
+
+/* Compressions en cours, tous écrans confondus : la publication attend qu'elles soient finies. */
 let compressing = 0;
 const listeners = new Set<(n: number) => void>();
 const emit = () => listeners.forEach((f) => f(compressing));
@@ -36,8 +48,10 @@ export const whenIdle = () => new Promise<void>((ok) => {
   const off = onCompressing((n) => { if (!n) { off(); setTimeout(ok, 60); } });
 });
 
+export const isImage = (f: File) => f.type.startsWith('image/') || /\.(heic|heif|avif|webp|jpe?g|png|gif|tiff?)$/i.test(f.name);
+
 export async function addFiles(files: File[], onPhoto: (p: Photo) => void, onError?: (name: string) => void) {
-  const list = files.filter((f) => f.type.startsWith('image/') || /\.(heic|heif|avif|webp|jpe?g|png|gif|tiff?)$/i.test(f.name));
+  const list = files.filter(isImage);
   compressing += list.length; emit();
   // 3 compressions en parallèle, mais les photos sont livrées dans l'ordre choisi
   const results: (Photo | null | undefined)[] = new Array(list.length);
@@ -63,82 +77,21 @@ export async function addFiles(files: File[], onPhoto: (p: Photo) => void, onErr
         results[i] = null;
         onError?.(list[i].name);
       }
-      compressing--; emit();
       flush();
+      compressing--; emit();
     }
   }));
 }
 
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/public`;
 
+/** Adresse affichable dans le back-office : l'aperçu local si la photo n'est pas encore publiée, sinon GitHub (toujours à jour). */
 export function imgUrl(p: Photo, thumb = true) {
   const path = thumb ? p.thumb : p.src;
   if (/^https?:/.test(path)) return path;
-  // GitHub (raw) sert les SVG comme du texte : un <img> ne les affiche pas. Les logos SVG viennent donc du site en ligne.
-  if (/\.svg$/i.test(path)) return previews.get(path) ?? (LOCAL ? path : `${SITE_URL}${path}`);
-  return previews.get(path) ?? `${RAW}${path}`;
+  if (previews.has(path)) return previews.get(path)!;
+  if (LOCAL) return path;
+  // GitHub sert les SVG comme du texte : un <img> ne les affiche pas. Les logos SVG viennent donc du site en ligne.
+  return /\.svg$/i.test(path) ? `${SITE_URL}${path}` : `${RAW}${path}`;
 }
-
-/** Tous les chemins de photos référencés dans un contenu. */
-export function photoPaths(c: Content): Set<string> {
-  const set = new Set<string>();
-  const walk = (v: any) => {
-    if (!v || typeof v !== 'object') return;
-    if (typeof v.src === 'string' && typeof v.thumb === 'string' && 'w' in v) {
-      set.add(v.src); set.add(v.thumb);
-      return;
-    }
-    Object.values(v).forEach(walk);
-  };
-  walk(c);
-  return set;
-}
-
-export const slugify = (s: string) =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-/** Extrait l'identifiant d'une URL YouTube (ou renvoie la saisie si c'est déjà un ID). */
-export function youtubeId(input: string) {
-  const s = input.trim();
-  const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
-  return m ? m[1] : s;
-}
-
-/** Vérifications avant publication. Renvoie la liste des problèmes. */
-export function validate(c: Content): string[] {
-  const errs: string[] = [];
-  const check = (list: { slug: string; title: string }[], label: string) => {
-    const seen = new Set<string>();
-    for (const x of list) {
-      if (!x.slug) errs.push(`${label} « ${x.title || 'sans titre'} » : l'adresse (slug) est vide.`);
-      else if (seen.has(x.slug)) errs.push(`${label} : l'adresse « ${x.slug} » est utilisée deux fois.`);
-      seen.add(x.slug);
-    }
-  };
-  check(c.galleries, 'Galerie');
-  check(c.creations, 'Création');
-  check(c.projects, 'Projet');
-  if (!c.settings.name.trim()) errs.push('Général : le nom est vide.');
-  return errs;
-}
-
-export type PhotoGroup = { label: string; photos: Photo[] };
-
-/** Toutes les photos déjà présentes sur le site, rangées par provenance (sans doublons). */
-export function photoLibrary(c: Content): PhotoGroup[] {
-  const seen = new Set<string>();
-  const groups: PhotoGroup[] = [];
-  const push = (label: string, list: (Photo | null | undefined)[]) => {
-    const photos = list.filter((p): p is Photo => !!p && !seen.has(p.src));
-    photos.forEach((p) => seen.add(p.src));
-    if (photos.length) groups.push({ label, photos });
-  };
-  for (const g of c.galleries) push(`Galerie · ${g.title}`, g.photos);
-  for (const p of c.projects) {
-    push(`Projet · ${p.title} · couverture`, [p.cover]);
-    p.sections.forEach((s) => push(`Projet · ${p.title} · ${s.title}`, s.photos));
-  }
-  for (const cr of c.creations) cr.sections.forEach((s) => push(`Création · ${cr.title} · ${s.title}`, s.photos));
-  push('Accueil', [c.home.heroPhoto, c.home.worksBg, c.home.cards?.photo, c.home.cards?.video, c.home.cards?.creations]);
-  return groups;
-}
+export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;

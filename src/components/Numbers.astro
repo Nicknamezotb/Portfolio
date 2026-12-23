@@ -1,0 +1,13 @@
+---
+import { content, typo } from '../lib/media';
+const stats = content.home.stats.filter((s) => s.value.trim());
+---
+{stats.length > 0 && (
+  <div class="nb rv" style="transition-delay:.2s">
+    {stats.map((s) => <p><b class="big nbr">{typo(s.value)}</b><span class="mt">{s.label}</span></p>)}
+  </div>
+)}
+<style>
+  .nb { display: grid; gap: 14px; }
+  .nb b { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: clamp(26px, 2.6vw, 40px); }
+</style>

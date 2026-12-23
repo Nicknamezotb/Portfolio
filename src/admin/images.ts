@@ -2,6 +2,7 @@
 // redimensionnement + WebP. Le passage par un canvas supprime toutes les métadonnées (dont le GPS).
 
 import type { Photo } from '../lib/types';
+import { hex } from '../lib/color';
 
 export const FULL = 2000;
 export const THUMB = 720;
@@ -37,4 +38,19 @@ export async function processImage(file: File): Promise<Processed> {
   } finally {
     bmp.close();
   }
+}
+
+/** Teinte sombre tirée d'une photo : elle remplit l'écran pendant que la photo se charge, sous un texte blanc. */
+export async function photoColor(url: string) {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = url;
+  await img.decode();
+  const ctx = new OffscreenCanvas(24, 24).getContext('2d')!;
+  ctx.drawImage(img, 0, 0, 24, 24);
+  const d = ctx.getImageData(0, 0, 24, 24).data;
+  let r = 0, g = 0, b = 0;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+  const k = 46 / Math.max(46, (r * 0.3 + g * 0.59 + b * 0.11) / 576) / 576;
+  return hex(r * k, g * k, b * k);
 }

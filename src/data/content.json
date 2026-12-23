@@ -1,8 +1,6 @@
 {
   "settings": {
-    "zone": "Basé à Paris · déplacements partout en France",
     "name": "Quentin Girard",
-    "role": "Photographe · Vidéaste",
     "email": "qg.girard@gmail.com",
     "formspreeId": "xaeqgewr",
     "socials": [
@@ -20,207 +18,146 @@
       }
     ],
     "theme": {
-      "bg": "#f5f3ee",
-      "text": "#17181c",
-      "accent": "#3f6a91"
+      "bg": "#f2f2f0",
+      "text": "#131417",
+      "accent": "#2b5bd0"
     },
-    "demoPhotos": false,
     "titleFont": "sans"
   },
   "home": {
-    "heroCaption": "",
-    "heroSide": "left",
-    "heroOpacity": 60,
-    "worksBg": {
-      "src": "/media/a-a8789c2150fa.webp",
-      "thumb": "/media/a-a8789c2150fa-sm.webp",
-      "w": 2000,
-      "h": 1000,
-      "alt": ""
-    },
-    "tagline": "Photographe et vidéaste basé à Paris. Je prends des photos et des vidés de tout type d'évènement. Disponible partout en France",
-    "heroPhoto": {
-      "src": "/media/a-46165c339d17.webp",
-      "thumb": "/media/a-46165c339d17-sm.webp",
-      "w": 1333,
-      "h": 2000,
-      "alt": "",
-      "crop": {
-        "x": 51,
-        "y": 33,
-        "zoom": 1
-      }
-    },
-    "cards": {
-      "photo": {
-        "src": "/media/a-63ee2cac44a1.webp",
-        "thumb": "/media/a-63ee2cac44a1-sm.webp",
-        "w": 1333,
-        "h": 2000,
-        "alt": "",
-        "crop": {
-          "x": 51.2,
-          "y": 30.7,
-          "zoom": 1
-        }
-      },
-      "video": {
-        "src": "/media/mvgs75gpbx1u2.webp",
-        "thumb": "/media/mvgs75gpbx1u2-sm.webp",
-        "w": 2000,
-        "h": 1333,
-        "alt": ""
-      },
-      "creations": {
-        "src": "/media/creations-cover-v3.webp",
-        "thumb": "/media/creations-cover-v3-sm.webp",
-        "w": 1600,
-        "h": 2000,
-        "alt": "Créations visuelles : NEVERA, EXALTE, BAIANA"
-      }
-    },
-    "featured": "machu-picchu",
-    "heroSlides": [
+    "kicker": "Photographe et vidéaste à Paris",
+    "tagline": "Photographe et vidéaste basé à Paris : événements d'entreprise, reportages, interviews, aftermovies. Disponible partout en France. Devis gratuit.",
+    "opening": [
       {
-        "photo": {
-          "src": "/media/a-46165c339d17.webp",
-          "thumb": "/media/a-46165c339d17-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "",
+        "title": "Concert IsepBand",
+        "link": "/photo/concert-isepband",
+        "color": "#1d1838",
+        "wide": {
+          "src": "/media/accueil-concert.webp",
+          "thumb": "/media/accueil-concert-sm.webp",
+          "w": 2000,
+          "h": 1120,
+          "alt": "Pianiste en concert",
           "crop": {
-            "x": 51,
-            "y": 33,
+            "x": 50,
+            "y": 50,
             "zoom": 1
           }
         },
-        "caption": "Pianiste en concert"
-      },
-      {
-        "photo": {
-          "src": "/media/a-36748dd16467.webp",
-          "thumb": "/media/a-36748dd16467-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        "caption": "Conférence de Marco Landi"
-      },
-      {
-        "photo": {
-          "src": "/media/mw3pxt62mnygg.webp",
-          "thumb": "/media/mw3pxt62mnygg-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        "caption": "Pour la pizzeria AcidLactic"
-      },
-      {
-        "photo": {
-          "src": "/media/mw3qabhkuo4uh.webp",
-          "thumb": "/media/mw3qabhkuo4uh-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        "caption": "Sur une rivière en Thaïlande"
-      },
-      {
-        "photo": {
-          "src": "/media/a-4f36cf04d66a.webp",
-          "thumb": "/media/a-4f36cf04d66a-sm.webp",
-          "w": 1920,
-          "h": 960,
-          "alt": ""
-        },
-        "caption": "Désert au Pérou"
-      }
-    ],
-    "showcase": {
-      "text": "Soirées, concerts, conférences, événements d'entreprise, portraits,  photos de produits",
-      "photos": [
-        {
-          "src": "/media/a-46165c339d17.webp",
-          "thumb": "/media/a-46165c339d17-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6q8wa8bx3.webp",
-          "thumb": "/media/mw3q6q8wa8bx3-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-255f3b70c358.webp",
-          "thumb": "/media/a-255f3b70c358-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxdkliw8f8.webp",
-          "thumb": "/media/mw3pxdkliw8f8-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
+        "tall": {
           "src": "/media/a-63ee2cac44a1.webp",
           "thumb": "/media/a-63ee2cac44a1-sm.webp",
           "w": 1333,
           "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-abd2fb318eb1.webp",
-          "thumb": "/media/a-abd2fb318eb1-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-817697d43128.webp",
-          "thumb": "/media/a-817697d43128-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz2tkkyx6r.webp",
-          "thumb": "/media/mw3pz2tkkyx6r-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pynu6ksnr9.webp",
-          "thumb": "/media/mw3pynu6ksnr9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
+          "alt": "",
+          "crop": {
+            "x": 28,
+            "y": 50,
+            "zoom": 1
+          }
         }
-      ]
-    },
-    "showreel": {
-      "youtube": "7njct8RJ4WA",
-      "title": "Aftermovie de la remise des diplômes ISEP",
-      "text": "Un aperçu de mon travail en vidéo"
-    },
+      },
+      {
+        "title": "Pérou, projet perso",
+        "link": "/projets/machu-picchu",
+        "color": "#2a2716",
+        "wide": {
+          "src": "/media/a-1a036de8915e.webp",
+          "thumb": "/media/a-1a036de8915e-sm.webp",
+          "w": 2000,
+          "h": 1500,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 54,
+            "zoom": 1
+          }
+        },
+        "tall": {
+          "src": "/media/a-7506ab822cc8.webp",
+          "thumb": "/media/a-7506ab822cc8-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          }
+        }
+      },
+      {
+        "title": "Pizzeria AcidLactic",
+        "link": "/photo/acidlactic",
+        "color": "#33190c",
+        "wide": {
+          "src": "/media/mw3pxwdtqu55w.webp",
+          "thumb": "/media/mw3pxwdtqu55w-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 45,
+            "zoom": 1
+          }
+        },
+        "tall": {
+          "src": "/media/mw3pym3c6tkrr.webp",
+          "thumb": "/media/mw3pym3c6tkrr-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 42,
+            "y": 50,
+            "zoom": 1
+          }
+        }
+      },
+      {
+        "title": "Italie, projet perso",
+        "link": "/photo/italie",
+        "color": "#0f3540",
+        "wide": {
+          "src": "/media/a-a9803af88c05.webp",
+          "thumb": "/media/a-a9803af88c05-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 38,
+            "zoom": 1
+          }
+        },
+        "tall": {
+          "src": "/media/a-f8af12533f12.webp",
+          "thumb": "/media/a-f8af12533f12-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          }
+        }
+      }
+    ],
+    "intro": "Je couvre des événements, je tourne des interviews et je réalise des aftermovies pour des écoles, des entreprises et des associations. Le jour J, je reste discret ; ensuite, je m'occupe de tout, jusqu'à la livraison.",
+    "featured": "perou",
     "stats": [
       {
-        "value": "+200",
-        "label": "événements couverts"
+        "value": "200+",
+        "label": "événements"
       },
       {
-        "value": "+20",
-        "label": "vidéos réalisées"
+        "value": "20+",
+        "label": "vidéos"
       },
       {
-        "value": "+40000",
+        "value": "40 000+",
         "label": "photos livrées"
       }
     ],
@@ -228,7 +165,7 @@
     "faq": [
       {
         "q": "Combien coûte une prestation photo ou vidéo ?",
-        "a": "Chaque projet est différent et le prix dépend de la durée, du type de prestation (photo, vidéo ou les deux) du matériel requis et des éventuels frais de déplacement. Décrivez moi votre projet, nous convenons d'un rdv téléphonique pour cerner vos besoins et je vous fait un devis détaillé."
+        "a": "Chaque projet est différent et le prix dépend de la durée, du type de prestation (photo, vidéo ou les deux), du matériel requis et des éventuels frais de déplacement. Décrivez-moi votre projet : nous convenons d'un rendez-vous téléphonique pour cerner vos besoins, puis je vous fais un devis détaillé."
       },
       {
         "q": "Dans quelles zones intervenez-vous ?",
@@ -236,15 +173,15 @@
       },
       {
         "q": "Peut-on avoir la photo et la vidéo sur un même événement ?",
-        "a": "Oui. Je fais les deux dans la mesure ou une captation entière n'est pas requise. Dites moi ce dont vous avez besoin et je vous propose une formule adaptée. Je peux être accompagné de collègues de confiance pour mener a bien tout type de projet."
+        "a": "Oui. Je fais les deux dans la mesure où une captation entière n'est pas requise. Dites-moi ce dont vous avez besoin et je vous propose une formule adaptée. Je peux être accompagné de collègues de confiance pour mener à bien tout type de projet."
       },
       {
         "q": "Comment se déroule une prestation ?",
-        "a": "Vous me présentez votre projet (date, lieu, besoins), nous avons ensuite un rendez-vous téléphonique (ou en présentiel selon l'ampleur du projet) au terme duquel, après avoir cerné vos besoins, je vous envoie un devis. Enfin, je m’occupe de la prise de vue, du tri, de la retouche et du montage jusqu’à la livraison."
+        "a": "Vous me présentez votre projet (date, lieu, besoins), nous avons ensuite un rendez-vous téléphonique (ou en présentiel selon l'ampleur du projet) au terme duquel, après avoir cerné vos besoins, je vous envoie un devis. Enfin, je m'occupe de la prise de vue, du tri, de la retouche et du montage jusqu’à la livraison."
       },
       {
         "q": "Comment les photos et vidéos sont-elles livrées ?",
-        "a": "Les photos et vidéos sont livrées par un lien drive en qualité maximale."
+        "a": "Les photos et vidéos sont livrées par un lien Drive en qualité maximale."
       },
       {
         "q": "Êtes-vous un prestataire déclaré ?",
@@ -257,22 +194,24 @@
       "category": "Aftermovies",
       "items": [
         {
-          "title": "Aftermovie — Remise des diplômes ISEP 2026",
+          "title": "Remise des diplômes ISEP",
           "subtitle": "",
           "credit": "Tournage & montage",
           "year": "2026",
           "youtube": "7njct8RJ4WA",
           "link": "",
-          "pro": true
+          "pro": true,
+          "service": "aftermovies"
         },
         {
-          "title": "Aftermovie — Hackathon IA mixité & inclusion en entreprise",
+          "title": "Hackathon IA, mixité et inclusion",
           "subtitle": "Cercle InterL, LENOVO, ISEP",
           "credit": "Tournage & montage",
           "year": "",
           "youtube": "UNw12qmtXDM",
           "link": "",
-          "pro": true
+          "pro": true,
+          "service": "aftermovies"
         }
       ]
     },
@@ -280,22 +219,24 @@
       "category": "Interviews",
       "items": [
         {
-          "title": "Interview ISEP Alumni — Seehaptic",
-          "subtitle": "",
+          "title": "SeeHaptic",
+          "subtitle": "Interview pour ISEP Alumni",
           "credit": "Tournage & montage",
           "year": "",
           "youtube": "PMtkMxTR3Ys",
           "link": "",
-          "pro": true
+          "pro": true,
+          "service": "interviews"
         },
         {
-          "title": "Interview ISEP Alumni — CityMood",
-          "subtitle": "",
+          "title": "CityMood",
+          "subtitle": "Interview pour ISEP Alumni",
           "credit": "Tournage & montage",
           "year": "",
           "youtube": "M_PWLtt6eKo",
           "link": "",
-          "pro": true
+          "pro": true,
+          "service": "interviews"
         },
         {
           "title": "HighOnes BDP",
@@ -304,7 +245,8 @@
           "year": "",
           "youtube": "i6hOubOY1yo",
           "link": "",
-          "pro": true
+          "pro": true,
+          "service": "interviews"
         }
       ]
     },
@@ -312,47 +254,53 @@
       "category": "Teasers",
       "items": [
         {
-          "title": "Teaser — Alex et Zinzin et les Souvenirs Oubliés",
-          "subtitle": "Comédie magique interactive pour toute la famille — Les P'tits Rêveurs",
+          "title": "Alex et Zinzin, le teaser",
+          "subtitle": "Alex et Zinzin et les Souvenirs Oubliés, comédie magique des P'tits Rêveurs",
           "credit": "Tournage & montage",
           "year": "",
           "youtube": "uWpScJtocJk",
           "link": "",
-          "pro": true
+          "pro": true,
+          "service": "plans-commerciaux"
         }
       ]
     },
     {
-      "category": "Documentaires de voyage",
+      "category": "Films de montagne",
       "items": [
         {
-          "title": "Projet Machu Picchu",
-          "subtitle": "Documentaire, avant-première au cinéma Club de l'Étoile, Paris",
-          "credit": "",
-          "year": "2025",
-          "youtube": "0ZN13Pi7R9c",
-          "link": "/projets/machu-picchu",
-          "pro": false
-        },
-        {
-          "title": "Bavière 2024 — Et si vous faisiez une pause ?",
-          "subtitle": "",
-          "credit": "",
-          "year": "2024",
-          "youtube": "fi7rIJfJuJM",
-          "link": "",
-          "pro": false
-        },
-        {
-          "title": "Dolomites 2023",
+          "title": "Dolomites, 2023",
           "subtitle": "DJI Mavic · 4K",
           "credit": "",
           "year": "2023",
           "youtube": "csmri7LXf5s",
           "link": "",
-          "pro": false
+          "pro": false,
+          "service": ""
+        },
+        {
+          "title": "Bavière, 2024",
+          "subtitle": "Et si vous faisiez une pause ?",
+          "credit": "",
+          "year": "2024",
+          "youtube": "fi7rIJfJuJM",
+          "link": "",
+          "pro": false,
+          "service": ""
+        },
+        {
+          "title": "Pérou, 2025",
+          "subtitle": "Documentaire, avant-première au cinéma Club de l'Étoile, Paris",
+          "credit": "",
+          "year": "2025",
+          "youtube": "0ZN13Pi7R9c",
+          "link": "/projets/machu-picchu",
+          "pro": false,
+          "service": ""
         }
-      ]
+      ],
+      "text": "Dolomites, Bavière, Pérou",
+      "color": "#16201d"
     },
     {
       "category": "Clips",
@@ -364,7 +312,8 @@
           "year": "",
           "youtube": "CZnX5SpGypg",
           "link": "",
-          "pro": false
+          "pro": false,
+          "service": ""
         },
         {
           "title": "E.X.A.L.T.E",
@@ -373,414 +322,13 @@
           "year": "",
           "youtube": "mirjYh3ZRbo",
           "link": "",
-          "pro": false
+          "pro": false,
+          "service": ""
         }
       ]
     }
   ],
   "galleries": [
-    {
-      "description": "Je prends des photos de nombreux événements festifs : afterworks, soirées, etc. En tant que président d'IsepLive, l'association audiovisuelle de mon école, je gère des équipes chargées de couvrir ces événements en vidéo et en photo.",
-      "slug": "afterworks",
-      "title": "Soirées Afterworks",
-      "context": "IsepLive",
-      "place": "ISEP",
-      "year": "2026",
-      "related": "",
-      "photos": [
-        {
-          "src": "/media/a-4cd2b9425b3f.webp",
-          "thumb": "/media/a-4cd2b9425b3f-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-d6cb17d11ab2.webp",
-          "thumb": "/media/a-d6cb17d11ab2-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-817697d43128.webp",
-          "thumb": "/media/a-817697d43128-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-8fdf86e59e35.webp",
-          "thumb": "/media/a-8fdf86e59e35-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-1f4fa617455f.webp",
-          "thumb": "/media/a-1f4fa617455f-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-6fda3450cca3.webp",
-          "thumb": "/media/a-6fda3450cca3-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-199642f7e920.webp",
-          "thumb": "/media/a-199642f7e920-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-3300280d514c.webp",
-          "thumb": "/media/a-3300280d514c-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-a686197db33b.webp",
-          "thumb": "/media/a-a686197db33b-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-71944635b200.webp",
-          "thumb": "/media/a-71944635b200-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-1110636d7c28.webp",
-          "thumb": "/media/a-1110636d7c28-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-fe516f556022.webp",
-          "thumb": "/media/a-fe516f556022-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-2756b8d8f831.webp",
-          "thumb": "/media/a-2756b8d8f831-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-57e47fad26d8.webp",
-          "thumb": "/media/a-57e47fad26d8-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-f9eb4d70e074.webp",
-          "thumb": "/media/a-f9eb4d70e074-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-e7e45bc00b27.webp",
-          "thumb": "/media/a-e7e45bc00b27-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-8a1afefe2a92.webp",
-          "thumb": "/media/a-8a1afefe2a92-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-aaf6a904a74e.webp",
-          "thumb": "/media/a-aaf6a904a74e-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-2153d6f7c225.webp",
-          "thumb": "/media/a-2153d6f7c225-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-2e4898cc12d1.webp",
-          "thumb": "/media/a-2e4898cc12d1-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-90253e02ac0a.webp",
-          "thumb": "/media/a-90253e02ac0a-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-a2787d20138d.webp",
-          "thumb": "/media/a-a2787d20138d-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-1a23e53fc0af.webp",
-          "thumb": "/media/a-1a23e53fc0af-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-ccc0af96cbbd.webp",
-          "thumb": "/media/a-ccc0af96cbbd-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-68df429b7193.webp",
-          "thumb": "/media/a-68df429b7193-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-08cf93b5c138.webp",
-          "thumb": "/media/a-08cf93b5c138-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-9a926d1bb890.webp",
-          "thumb": "/media/a-9a926d1bb890-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-bc02afd82e81.webp",
-          "thumb": "/media/a-bc02afd82e81-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-b59a03234452.webp",
-          "thumb": "/media/a-b59a03234452-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-796487d551ed.webp",
-          "thumb": "/media/a-796487d551ed-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        }
-      ],
-      "pro": true
-    },
-    {
-      "description": "J'ai réalisé la galerie photo d'un concert organisé par IsepBand, association de l'école d'ingénieur ISEP.",
-      "slug": "concert-isepband",
-      "title": "Concert IsepBand",
-      "context": "",
-      "place": "ISEP",
-      "year": "2026",
-      "related": "",
-      "photos": [
-        {
-          "src": "/media/a-63ee2cac44a1.webp",
-          "thumb": "/media/a-63ee2cac44a1-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-6b04fc76cf1e.webp",
-          "thumb": "/media/a-6b04fc76cf1e-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-7967c694de46.webp",
-          "thumb": "/media/a-7967c694de46-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-3a45b5f01f3e.webp",
-          "thumb": "/media/a-3a45b5f01f3e-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-4941187579f1.webp",
-          "thumb": "/media/a-4941187579f1-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-1a4c767d2444.webp",
-          "thumb": "/media/a-1a4c767d2444-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-8447cc990a83.webp",
-          "thumb": "/media/a-8447cc990a83-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-8d638abba1b5.webp",
-          "thumb": "/media/a-8d638abba1b5-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-81ff0747310d.webp",
-          "thumb": "/media/a-81ff0747310d-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-c16de481e5ce.webp",
-          "thumb": "/media/a-c16de481e5ce-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-de958e4d9640.webp",
-          "thumb": "/media/a-de958e4d9640-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-e740d7175adb.webp",
-          "thumb": "/media/a-e740d7175adb-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-02c8fd822162.webp",
-          "thumb": "/media/a-02c8fd822162-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-9b71dae27b93.webp",
-          "thumb": "/media/a-9b71dae27b93-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-6f58ccc2b59e.webp",
-          "thumb": "/media/a-6f58ccc2b59e-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-469fcc5b08d7.webp",
-          "thumb": "/media/a-469fcc5b08d7-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-255f3b70c358.webp",
-          "thumb": "/media/a-255f3b70c358-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-aa61b86c0175.webp",
-          "thumb": "/media/a-aa61b86c0175-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-b81961ad6090.webp",
-          "thumb": "/media/a-b81961ad6090-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-46165c339d17.webp",
-          "thumb": "/media/a-46165c339d17-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-6ef248cc90a2.webp",
-          "thumb": "/media/a-6ef248cc90a2-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-9c35bd18faee.webp",
-          "thumb": "/media/a-9c35bd18faee-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-02913a4b1c70.webp",
-          "thumb": "/media/a-02913a4b1c70-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-643a6ff3e303.webp",
-          "thumb": "/media/a-643a6ff3e303-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        }
-      ],
-      "pro": true
-    },
     {
       "description": "J'ai réalisé une galerie photo pour la conférence de Marco Landi, l'ex-président mondial d'Apple Computer, organisée par Andréa Follin, étudiant de l'ESCP Business School.",
       "slug": "conference-marco-landi",
@@ -1211,207 +759,2026 @@
           "alt": ""
         }
       ],
-      "pro": true
+      "pro": true,
+      "service": "evenements",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/a-781f85487574.webp",
+          "thumb": "/media/a-781f85487574-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6c903ff0169c.webp",
+          "thumb": "/media/a-6c903ff0169c-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-abd2fb318eb1.webp",
+          "thumb": "/media/a-abd2fb318eb1-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-4f203dd72952.webp",
+          "thumb": "/media/a-4f203dd72952-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-19c889ed448d.webp",
+          "thumb": "/media/a-19c889ed448d-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-fa644c37ab55.webp",
+          "thumb": "/media/a-fa644c37ab55-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-0cc8806d5082.webp",
+          "thumb": "/media/a-0cc8806d5082-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
     },
     {
-      "description": "Diverses photos de Paris, la ville où j'ai grandi et découvert la photo.",
-      "slug": "paris",
-      "title": "Paris",
+      "description": "Une journée entière consacrée au learning, réunissant jusqu'à 120 personnes au cœur du 2e arrondissement. J'ai assuré la couverture photo de l'événement, pour en restituer l'ambiance, les échanges et les moments forts.",
+      "slug": "festivalvivalearn",
+      "title": "Festival Viva Learn",
       "context": "",
-      "place": "Paris",
-      "year": "2025",
+      "place": "",
+      "year": "2026",
       "related": "",
       "photos": [
         {
-          "src": "/media/a-3a87bb73476e.webp",
-          "thumb": "/media/a-3a87bb73476e-sm.webp",
-          "w": 1920,
-          "h": 1280,
+          "src": "/media/my0cmgfte0vj0.webp",
+          "thumb": "/media/my0cmgfte0vj0-sm.webp",
+          "w": 2000,
+          "h": 1333,
           "alt": ""
         },
         {
-          "src": "/media/a-21f1714232ea.webp",
-          "thumb": "/media/a-21f1714232ea-sm.webp",
-          "w": 1920,
-          "h": 1280,
+          "src": "/media/my0cmg7dys5en.webp",
+          "thumb": "/media/my0cmg7dys5en-sm.webp",
+          "w": 2000,
+          "h": 1333,
           "alt": ""
         },
         {
-          "src": "/media/a-f9147d36978c.webp",
-          "thumb": "/media/a-f9147d36978c-sm.webp",
+          "src": "/media/my0cmfzzub5eh.webp",
+          "thumb": "/media/my0cmfzzub5eh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmhpgei7jp.webp",
+          "thumb": "/media/my0cmhpgei7jp-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmhdbvt05n.webp",
+          "thumb": "/media/my0cmhdbvt05n-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmisbxey0u.webp",
+          "thumb": "/media/my0cmisbxey0u-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmikuo5maf.webp",
+          "thumb": "/media/my0cmikuo5maf-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/a-771367d91720.webp",
-          "thumb": "/media/a-771367d91720-sm.webp",
+          "src": "/media/my0cmjkkw1ph8.webp",
+          "thumb": "/media/my0cmjkkw1ph8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmjqjsj0v1.webp",
+          "thumb": "/media/my0cmjqjsj0v1-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmkd0rydeq.webp",
+          "thumb": "/media/my0cmkd0rydeq-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmkl712yi4.webp",
+          "thumb": "/media/my0cmkl712yi4-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cml40pxeqm.webp",
+          "thumb": "/media/my0cml40pxeqm-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cml88qbsqv.webp",
+          "thumb": "/media/my0cml88qbsqv-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmlki8zj8h.webp",
+          "thumb": "/media/my0cmlki8zj8h-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmm04aznm2.webp",
+          "thumb": "/media/my0cmm04aznm2-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmm5fblude.webp",
+          "thumb": "/media/my0cmm5fblude-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmmt74p0a9.webp",
+          "thumb": "/media/my0cmmt74p0a9-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmn2swo4eg.webp",
+          "thumb": "/media/my0cmn2swo4eg-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmnbiglp0a.webp",
+          "thumb": "/media/my0cmnbiglp0a-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/a-2fbae4d1c5bc.webp",
-          "thumb": "/media/a-2fbae4d1c5bc-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-b6ae9b42e26e.webp",
-          "thumb": "/media/a-b6ae9b42e26e-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-f15e6b74f22d.webp",
-          "thumb": "/media/a-f15e6b74f22d-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-2d62a5ae7c7c.webp",
-          "thumb": "/media/a-2d62a5ae7c7c-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-7c8fda367de4.webp",
-          "thumb": "/media/a-7c8fda367de4-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-08bcee58640e.webp",
-          "thumb": "/media/a-08bcee58640e-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-36fde8ddf2c8.webp",
-          "thumb": "/media/a-36fde8ddf2c8-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-11e69dec561b.webp",
-          "thumb": "/media/a-11e69dec561b-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-665dfa928ecc.webp",
-          "thumb": "/media/a-665dfa928ecc-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-ae34b99f7060.webp",
-          "thumb": "/media/a-ae34b99f7060-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-f4f1456383d2.webp",
-          "thumb": "/media/a-f4f1456383d2-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-5fd51cf69c09.webp",
-          "thumb": "/media/a-5fd51cf69c09-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-140207cc7a5c.webp",
-          "thumb": "/media/a-140207cc7a5c-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-62ccd4f661d9.webp",
-          "thumb": "/media/a-62ccd4f661d9-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-16d94253666c.webp",
-          "thumb": "/media/a-16d94253666c-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-97c2e88da8ba.webp",
-          "thumb": "/media/a-97c2e88da8ba-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-d98e38150f22.webp",
-          "thumb": "/media/a-d98e38150f22-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-ea56e5840deb.webp",
-          "thumb": "/media/a-ea56e5840deb-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-939e2355b28d.webp",
-          "thumb": "/media/a-939e2355b28d-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-69b5c08c435f.webp",
-          "thumb": "/media/a-69b5c08c435f-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-955322b15ab9.webp",
-          "thumb": "/media/a-955322b15ab9-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-9a8c9ba96e1d.webp",
-          "thumb": "/media/a-9a8c9ba96e1d-sm.webp",
-          "w": 1920,
-          "h": 1280,
+          "src": "/media/my0cmntgyioxw.webp",
+          "thumb": "/media/my0cmntgyioxw-sm.webp",
+          "w": 2000,
+          "h": 1333,
           "alt": ""
         }
       ],
-      "pro": false
+      "pro": true,
+      "service": "evenements",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/my0cmlki8zj8h.webp",
+          "thumb": "/media/my0cmlki8zj8h-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmjqjsj0v1.webp",
+          "thumb": "/media/my0cmjqjsj0v1-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cml88qbsqv.webp",
+          "thumb": "/media/my0cml88qbsqv-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmisbxey0u.webp",
+          "thumb": "/media/my0cmisbxey0u-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmhdbvt05n.webp",
+          "thumb": "/media/my0cmhdbvt05n-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmmt74p0a9.webp",
+          "thumb": "/media/my0cmmt74p0a9-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmfzzub5eh.webp",
+          "thumb": "/media/my0cmfzzub5eh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cmm04aznm2.webp",
+          "thumb": "/media/my0cmm04aznm2-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
     },
     {
-      "description": "Un voyage de 26 jours pour découvrir le Pérou avec deux amis, Loïc et Luca. Réalisation d'un documentaire et avant-première au cinéma Club de l'Étoile à Paris.",
+      "description": "J'ai réalisé la galerie photo d'un concert organisé par IsepBand, association de l'école d'ingénieur ISEP.",
+      "slug": "concert-isepband",
+      "title": "Concert IsepBand",
+      "context": "",
+      "place": "ISEP",
+      "year": "2026",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/a-63ee2cac44a1.webp",
+          "thumb": "/media/a-63ee2cac44a1-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6b04fc76cf1e.webp",
+          "thumb": "/media/a-6b04fc76cf1e-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-7967c694de46.webp",
+          "thumb": "/media/a-7967c694de46-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-3a45b5f01f3e.webp",
+          "thumb": "/media/a-3a45b5f01f3e-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-4941187579f1.webp",
+          "thumb": "/media/a-4941187579f1-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-1a4c767d2444.webp",
+          "thumb": "/media/a-1a4c767d2444-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-8447cc990a83.webp",
+          "thumb": "/media/a-8447cc990a83-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-8d638abba1b5.webp",
+          "thumb": "/media/a-8d638abba1b5-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-81ff0747310d.webp",
+          "thumb": "/media/a-81ff0747310d-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-c16de481e5ce.webp",
+          "thumb": "/media/a-c16de481e5ce-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-de958e4d9640.webp",
+          "thumb": "/media/a-de958e4d9640-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-e740d7175adb.webp",
+          "thumb": "/media/a-e740d7175adb-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-02c8fd822162.webp",
+          "thumb": "/media/a-02c8fd822162-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-9b71dae27b93.webp",
+          "thumb": "/media/a-9b71dae27b93-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6f58ccc2b59e.webp",
+          "thumb": "/media/a-6f58ccc2b59e-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-469fcc5b08d7.webp",
+          "thumb": "/media/a-469fcc5b08d7-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-255f3b70c358.webp",
+          "thumb": "/media/a-255f3b70c358-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-aa61b86c0175.webp",
+          "thumb": "/media/a-aa61b86c0175-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-b81961ad6090.webp",
+          "thumb": "/media/a-b81961ad6090-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-46165c339d17.webp",
+          "thumb": "/media/a-46165c339d17-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6ef248cc90a2.webp",
+          "thumb": "/media/a-6ef248cc90a2-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-9c35bd18faee.webp",
+          "thumb": "/media/a-9c35bd18faee-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-02913a4b1c70.webp",
+          "thumb": "/media/a-02913a4b1c70-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-643a6ff3e303.webp",
+          "thumb": "/media/a-643a6ff3e303-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ],
+      "pro": true,
+      "service": "reportage",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/a-aa61b86c0175.webp",
+          "thumb": "/media/a-aa61b86c0175-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-7967c694de46.webp",
+          "thumb": "/media/a-7967c694de46-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-9b71dae27b93.webp",
+          "thumb": "/media/a-9b71dae27b93-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6ef248cc90a2.webp",
+          "thumb": "/media/a-6ef248cc90a2-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-255f3b70c358.webp",
+          "thumb": "/media/a-255f3b70c358-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-e740d7175adb.webp",
+          "thumb": "/media/a-e740d7175adb-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-c16de481e5ce.webp",
+          "thumb": "/media/a-c16de481e5ce-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-46165c339d17.webp",
+          "thumb": "/media/a-46165c339d17-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-63ee2cac44a1.webp",
+          "thumb": "/media/a-63ee2cac44a1-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "description": "Je prends des photos de nombreux événements festifs : afterworks, soirées, etc. En tant que président d'IsepLive, l'association audiovisuelle de mon école, je gère des équipes chargées de couvrir ces événements en vidéo et en photo.",
+      "slug": "afterworks",
+      "title": "Soirées Afterworks",
+      "context": "IsepLive",
+      "place": "ISEP",
+      "year": "2026",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/a-4cd2b9425b3f.webp",
+          "thumb": "/media/a-4cd2b9425b3f-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-d6cb17d11ab2.webp",
+          "thumb": "/media/a-d6cb17d11ab2-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-817697d43128.webp",
+          "thumb": "/media/a-817697d43128-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-8fdf86e59e35.webp",
+          "thumb": "/media/a-8fdf86e59e35-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-1f4fa617455f.webp",
+          "thumb": "/media/a-1f4fa617455f-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6fda3450cca3.webp",
+          "thumb": "/media/a-6fda3450cca3-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-199642f7e920.webp",
+          "thumb": "/media/a-199642f7e920-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-3300280d514c.webp",
+          "thumb": "/media/a-3300280d514c-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-a686197db33b.webp",
+          "thumb": "/media/a-a686197db33b-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-71944635b200.webp",
+          "thumb": "/media/a-71944635b200-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-1110636d7c28.webp",
+          "thumb": "/media/a-1110636d7c28-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-fe516f556022.webp",
+          "thumb": "/media/a-fe516f556022-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-2756b8d8f831.webp",
+          "thumb": "/media/a-2756b8d8f831-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-57e47fad26d8.webp",
+          "thumb": "/media/a-57e47fad26d8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-f9eb4d70e074.webp",
+          "thumb": "/media/a-f9eb4d70e074-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-e7e45bc00b27.webp",
+          "thumb": "/media/a-e7e45bc00b27-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-8a1afefe2a92.webp",
+          "thumb": "/media/a-8a1afefe2a92-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-aaf6a904a74e.webp",
+          "thumb": "/media/a-aaf6a904a74e-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-2153d6f7c225.webp",
+          "thumb": "/media/a-2153d6f7c225-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-2e4898cc12d1.webp",
+          "thumb": "/media/a-2e4898cc12d1-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-90253e02ac0a.webp",
+          "thumb": "/media/a-90253e02ac0a-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-a2787d20138d.webp",
+          "thumb": "/media/a-a2787d20138d-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-1a23e53fc0af.webp",
+          "thumb": "/media/a-1a23e53fc0af-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-ccc0af96cbbd.webp",
+          "thumb": "/media/a-ccc0af96cbbd-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-68df429b7193.webp",
+          "thumb": "/media/a-68df429b7193-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-08cf93b5c138.webp",
+          "thumb": "/media/a-08cf93b5c138-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-9a926d1bb890.webp",
+          "thumb": "/media/a-9a926d1bb890-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-bc02afd82e81.webp",
+          "thumb": "/media/a-bc02afd82e81-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-b59a03234452.webp",
+          "thumb": "/media/a-b59a03234452-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-796487d551ed.webp",
+          "thumb": "/media/a-796487d551ed-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
+      ],
+      "pro": true,
+      "service": "reportage",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/a-1a23e53fc0af.webp",
+          "thumb": "/media/a-1a23e53fc0af-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-1f4fa617455f.webp",
+          "thumb": "/media/a-1f4fa617455f-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-71944635b200.webp",
+          "thumb": "/media/a-71944635b200-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-4cd2b9425b3f.webp",
+          "thumb": "/media/a-4cd2b9425b3f-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-f9eb4d70e074.webp",
+          "thumb": "/media/a-f9eb4d70e074-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-9a926d1bb890.webp",
+          "thumb": "/media/a-9a926d1bb890-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "description": "",
+      "slug": "acidlactic",
+      "title": "Pizzeria AcidLactic",
+      "context": "Photos pour une pizzeria parisienne, AcidLactic. Site web, réseaux sociaux.",
+      "place": "",
+      "year": "2026",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/mw3pxik88n0qt.webp",
+          "thumb": "/media/mw3pxik88n0qt-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 49,
+            "y": 0,
+            "zoom": 1.18
+          }
+        },
+        {
+          "src": "/media/mw3pwzezmd28l.webp",
+          "thumb": "/media/mw3pwzezmd28l-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pwzvl2c5dj.webp",
+          "thumb": "/media/mw3pwzvl2c5dj-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px0de5cqdi.webp",
+          "thumb": "/media/mw3px0de5cqdi-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px0x3v4euu.webp",
+          "thumb": "/media/mw3px0x3v4euu-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px1ghxajv9.webp",
+          "thumb": "/media/mw3px1ghxajv9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px1ymf2zs4.webp",
+          "thumb": "/media/mw3px1ymf2zs4-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px2fy99u5m.webp",
+          "thumb": "/media/mw3px2fy99u5m-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px30wabjfq.webp",
+          "thumb": "/media/mw3px30wabjfq-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px3xi8ucsc.webp",
+          "thumb": "/media/mw3px3xi8ucsc-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px4w9xgg9b.webp",
+          "thumb": "/media/mw3px4w9xgg9b-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px637aln4q.webp",
+          "thumb": "/media/mw3px637aln4q-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px6yvt4v3m.webp",
+          "thumb": "/media/mw3px6yvt4v3m-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px7oxz357l.webp",
+          "thumb": "/media/mw3px7oxz357l-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px8ioqe66o.webp",
+          "thumb": "/media/mw3px8ioqe66o-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px98t8fya8.webp",
+          "thumb": "/media/mw3px98t8fya8-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxa7kjulrn.webp",
+          "thumb": "/media/mw3pxa7kjulrn-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxb574wj48.webp",
+          "thumb": "/media/mw3pxb574wj48-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxbwqdzf1d.webp",
+          "thumb": "/media/mw3pxbwqdzf1d-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxcpsfocsx.webp",
+          "thumb": "/media/mw3pxcpsfocsx-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxdkliw8f8.webp",
+          "thumb": "/media/mw3pxdkliw8f8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxegqv2q32.webp",
+          "thumb": "/media/mw3pxegqv2q32-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxfbjabcvx.webp",
+          "thumb": "/media/mw3pxfbjabcvx-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxg84hap3g.webp",
+          "thumb": "/media/mw3pxg84hap3g-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxgy35wolg.webp",
+          "thumb": "/media/mw3pxgy35wolg-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxht67mnph.webp",
+          "thumb": "/media/mw3pxht67mnph-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxjgvo9mda.webp",
+          "thumb": "/media/mw3pxjgvo9mda-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxk9yagrz7.webp",
+          "thumb": "/media/mw3pxk9yagrz7-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxlajorfif.webp",
+          "thumb": "/media/mw3pxlajorfif-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxm2ba9kjh.webp",
+          "thumb": "/media/mw3pxm2ba9kjh-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxmzwrsz7u.webp",
+          "thumb": "/media/mw3pxmzwrsz7u-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxnyll4hxv.webp",
+          "thumb": "/media/mw3pxnyll4hxv-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxoseci79p.webp",
+          "thumb": "/media/mw3pxoseci79p-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxpnxh3k9i.webp",
+          "thumb": "/media/mw3pxpnxh3k9i-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxqkrumu67.webp",
+          "thumb": "/media/mw3pxqkrumu67-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxrh4lvij3.webp",
+          "thumb": "/media/mw3pxrh4lvij3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxsfh0uq8d.webp",
+          "thumb": "/media/mw3pxsfh0uq8d-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxt62mnygg.webp",
+          "thumb": "/media/mw3pxt62mnygg-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxu1imwbqy.webp",
+          "thumb": "/media/mw3pxu1imwbqy-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxutyexq3t.webp",
+          "thumb": "/media/mw3pxutyexq3t-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxvmsfy2av.webp",
+          "thumb": "/media/mw3pxvmsfy2av-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxwdtqu55w.webp",
+          "thumb": "/media/mw3pxwdtqu55w-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxx0z0z29m.webp",
+          "thumb": "/media/mw3pxx0z0z29m-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxxh8wwuix.webp",
+          "thumb": "/media/mw3pxxh8wwuix-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxy70ezrfo.webp",
+          "thumb": "/media/mw3pxy70ezrfo-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxyup6184y.webp",
+          "thumb": "/media/mw3pxyup6184y-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxzu3l134k.webp",
+          "thumb": "/media/mw3pxzu3l134k-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py0netu833.webp",
+          "thumb": "/media/mw3py0netu833-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py1hfvur3x.webp",
+          "thumb": "/media/mw3py1hfvur3x-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py2e5sjnw8.webp",
+          "thumb": "/media/mw3py2e5sjnw8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py36iyz2uk.webp",
+          "thumb": "/media/mw3py36iyz2uk-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py45bh5h0s.webp",
+          "thumb": "/media/mw3py45bh5h0s-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py4vrpyvzz.webp",
+          "thumb": "/media/mw3py4vrpyvzz-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py5mhk6aa8.webp",
+          "thumb": "/media/mw3py5mhk6aa8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py6h2zoz2b.webp",
+          "thumb": "/media/mw3py6h2zoz2b-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py7groomyd.webp",
+          "thumb": "/media/mw3py7groomyd-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py8bn2a2yo.webp",
+          "thumb": "/media/mw3py8bn2a2yo-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3py99qhhin0.webp",
+          "thumb": "/media/mw3py99qhhin0-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pya2nqjo27.webp",
+          "thumb": "/media/mw3pya2nqjo27-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyb0ehos42.webp",
+          "thumb": "/media/mw3pyb0ehos42-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pybpu9lc4d.webp",
+          "thumb": "/media/mw3pybpu9lc4d-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pycffh6ihd.webp",
+          "thumb": "/media/mw3pycffh6ihd-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pydei9zz9n.webp",
+          "thumb": "/media/mw3pydei9zz9n-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyebbbpo59.webp",
+          "thumb": "/media/mw3pyebbbpo59-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyez5hgwpj.webp",
+          "thumb": "/media/mw3pyez5hgwpj-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyfwb37ibt.webp",
+          "thumb": "/media/mw3pyfwb37ibt-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pygwfmelxb.webp",
+          "thumb": "/media/mw3pygwfmelxb-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyhkgln2iu.webp",
+          "thumb": "/media/mw3pyhkgln2iu-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyikhicdvq.webp",
+          "thumb": "/media/mw3pyikhicdvq-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyjguirv5m.webp",
+          "thumb": "/media/mw3pyjguirv5m-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pykc9wb5mh.webp",
+          "thumb": "/media/mw3pykc9wb5mh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyle4ij7lo.webp",
+          "thumb": "/media/mw3pyle4ij7lo-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pym3c6tkrr.webp",
+          "thumb": "/media/mw3pym3c6tkrr-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pymylor73k.webp",
+          "thumb": "/media/mw3pymylor73k-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pynu6ksnr9.webp",
+          "thumb": "/media/mw3pynu6ksnr9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyotl6e4wg.webp",
+          "thumb": "/media/mw3pyotl6e4wg-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pypomvyqse.webp",
+          "thumb": "/media/mw3pypomvyqse-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyqmk0xj9e.webp",
+          "thumb": "/media/mw3pyqmk0xj9e-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyreuved4y.webp",
+          "thumb": "/media/mw3pyreuved4y-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pysbjik9vm.webp",
+          "thumb": "/media/mw3pysbjik9vm-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyt81abl56.webp",
+          "thumb": "/media/mw3pyt81abl56-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyu3v4fs9j.webp",
+          "thumb": "/media/mw3pyu3v4fs9j-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyv8oytqht.webp",
+          "thumb": "/media/mw3pyv8oytqht-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pywc6jzg8t.webp",
+          "thumb": "/media/mw3pywc6jzg8t-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyx800jist.webp",
+          "thumb": "/media/mw3pyx800jist-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyy4bt902y.webp",
+          "thumb": "/media/mw3pyy4bt902y-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyyo3aocjt.webp",
+          "thumb": "/media/mw3pyyo3aocjt-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyz92tc3py.webp",
+          "thumb": "/media/mw3pyz92tc3py-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyzztjvwhv.webp",
+          "thumb": "/media/mw3pyzztjvwhv-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz0kf50wgc.webp",
+          "thumb": "/media/mw3pz0kf50wgc-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz15vqshzh.webp",
+          "thumb": "/media/mw3pz15vqshzh-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz1rf7m67p.webp",
+          "thumb": "/media/mw3pz1rf7m67p-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz2b6864yj.webp",
+          "thumb": "/media/mw3pz2b6864yj-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz2tkkyx6r.webp",
+          "thumb": "/media/mw3pz2tkkyx6r-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz3a7a5q6x.webp",
+          "thumb": "/media/mw3pz3a7a5q6x-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz3qvs79hv.webp",
+          "thumb": "/media/mw3pz3qvs79hv-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz47rwvxty.webp",
+          "thumb": "/media/mw3pz47rwvxty-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz5dbv5gn4.webp",
+          "thumb": "/media/mw3pz5dbv5gn4-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz5xdutz1j.webp",
+          "thumb": "/media/mw3pz5xdutz1j-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz6ezfbz6a.webp",
+          "thumb": "/media/mw3pz6ezfbz6a-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz6twbdb5v.webp",
+          "thumb": "/media/mw3pz6twbdb5v-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz7d9686y6.webp",
+          "thumb": "/media/mw3pz7d9686y6-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz7ykoop1q.webp",
+          "thumb": "/media/mw3pz7ykoop1q-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz8hhu55sm.webp",
+          "thumb": "/media/mw3pz8hhu55sm-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz8vfpd26x.webp",
+          "thumb": "/media/mw3pz8vfpd26x-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz9fwu4xps.webp",
+          "thumb": "/media/mw3pz9fwu4xps-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pza1ea9fdq.webp",
+          "thumb": "/media/mw3pza1ea9fdq-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzapazjjef.webp",
+          "thumb": "/media/mw3pzapazjjef-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzbdy0ipvq.webp",
+          "thumb": "/media/mw3pzbdy0ipvq-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzbxijxmqe.webp",
+          "thumb": "/media/mw3pzbxijxmqe-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzcgpl3t9t.webp",
+          "thumb": "/media/mw3pzcgpl3t9t-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzczwpwcc8.webp",
+          "thumb": "/media/mw3pzczwpwcc8-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzdih7m42n.webp",
+          "thumb": "/media/mw3pzdih7m42n-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pze2zijmlf.webp",
+          "thumb": "/media/mw3pze2zijmlf-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzengg9erf.webp",
+          "thumb": "/media/mw3pzengg9erf-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzf8mf69s1.webp",
+          "thumb": "/media/mw3pzf8mf69s1-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzfral3tuq.webp",
+          "thumb": "/media/mw3pzfral3tuq-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzgbfd2j08.webp",
+          "thumb": "/media/mw3pzgbfd2j08-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pzgoq74888.webp",
+          "thumb": "/media/mw3pzgoq74888-sm.webp",
+          "w": 1437,
+          "h": 2000,
+          "alt": ""
+        }
+      ],
+      "pro": true,
+      "service": "plans-commerciaux",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/mw3pxoseci79p.webp",
+          "thumb": "/media/mw3pxoseci79p-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pya2nqjo27.webp",
+          "thumb": "/media/mw3pya2nqjo27-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px6yvt4v3m.webp",
+          "thumb": "/media/mw3px6yvt4v3m-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pykc9wb5mh.webp",
+          "thumb": "/media/mw3pykc9wb5mh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxsfh0uq8d.webp",
+          "thumb": "/media/mw3pxsfh0uq8d-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pynu6ksnr9.webp",
+          "thumb": "/media/mw3pynu6ksnr9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pygwfmelxb.webp",
+          "thumb": "/media/mw3pygwfmelxb-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3px4w9xgg9b.webp",
+          "thumb": "/media/mw3px4w9xgg9b-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pxik88n0qt.webp",
+          "thumb": "/media/mw3pxik88n0qt-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 49,
+            "y": 0,
+            "zoom": 1.18
+          }
+        },
+        {
+          "src": "/media/mw3pz5xdutz1j.webp",
+          "thumb": "/media/mw3pz5xdutz1j-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pz7ykoop1q.webp",
+          "thumb": "/media/mw3pz7ykoop1q-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3pyreuved4y.webp",
+          "thumb": "/media/mw3pyreuved4y-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "description": "",
+      "slug": "lesptitsreveurs",
+      "title": "Les p'tits Rêveurs",
+      "context": "Photos professionnelles pour deux magiciens.",
+      "place": "",
+      "year": "2026",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/mw3q6q8wa8bx3.webp",
+          "thumb": "/media/mw3q6q8wa8bx3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 54,
+            "y": 32.8,
+            "zoom": 1
+          }
+        },
+        {
+          "src": "/media/mw3q6num3dnf1.webp",
+          "thumb": "/media/mw3q6num3dnf1-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6o7deh2ab.webp",
+          "thumb": "/media/mw3q6o7deh2ab-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6oj38zb41.webp",
+          "thumb": "/media/mw3q6oj38zb41-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6ou311w7c.webp",
+          "thumb": "/media/mw3q6ou311w7c-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6p4rl7fac.webp",
+          "thumb": "/media/mw3q6p4rl7fac-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6perrdf8e.webp",
+          "thumb": "/media/mw3q6perrdf8e-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6pojbjnt6.webp",
+          "thumb": "/media/mw3q6pojbjnt6-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6pxrlnu7b.webp",
+          "thumb": "/media/mw3q6pxrlnu7b-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6qlbnuqnt.webp",
+          "thumb": "/media/mw3q6qlbnuqnt-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qh0hgqpblp.webp",
+          "thumb": "/media/mw3qh0hgqpblp-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qh0yt8i3lj.webp",
+          "thumb": "/media/mw3qh0yt8i3lj-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ],
+      "pro": true,
+      "service": "plans-commerciaux",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/mw3q6pxrlnu7b.webp",
+          "thumb": "/media/mw3q6pxrlnu7b-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6q8wa8bx3.webp",
+          "thumb": "/media/mw3q6q8wa8bx3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 54,
+            "y": 32.8,
+            "zoom": 1
+          }
+        },
+        {
+          "src": "/media/mw3q6p4rl7fac.webp",
+          "thumb": "/media/mw3q6p4rl7fac-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6ou311w7c.webp",
+          "thumb": "/media/mw3q6ou311w7c-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q6pojbjnt6.webp",
+          "thumb": "/media/mw3q6pojbjnt6-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "description": "Shooting photo pour DJ Julo",
+      "slug": "djjulo",
+      "title": "Shooting DJ Julo",
+      "context": "",
+      "place": "",
+      "year": "2026",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/my0cphemhhvmu.webp",
+          "thumb": "/media/my0cphemhhvmu-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cphjei9abv.webp",
+          "thumb": "/media/my0cphjei9abv-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpgc2hox6p.webp",
+          "thumb": "/media/my0cpgc2hox6p-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cphyucos4x.webp",
+          "thumb": "/media/my0cphyucos4x-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpi3ma37vi.webp",
+          "thumb": "/media/my0cpi3ma37vi-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpigu8deh9.webp",
+          "thumb": "/media/my0cpigu8deh9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cping0fjpo.webp",
+          "thumb": "/media/my0cping0fjpo-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpj0f9ady0.webp",
+          "thumb": "/media/my0cpj0f9ady0-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpj6902lj3.webp",
+          "thumb": "/media/my0cpj6902lj3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 57.8,
+            "y": 46.6,
+            "zoom": 1
+          }
+        }
+      ],
+      "pro": true,
+      "service": "plans-commerciaux",
+      "color": "",
+      "preview": [
+        {
+          "src": "/media/my0cpj6902lj3.webp",
+          "thumb": "/media/my0cpj6902lj3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 57.8,
+            "y": 46.6,
+            "zoom": 1
+          }
+        },
+        {
+          "src": "/media/my0cping0fjpo.webp",
+          "thumb": "/media/my0cping0fjpo-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpgc2hox6p.webp",
+          "thumb": "/media/my0cpgc2hox6p-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpi3ma37vi.webp",
+          "thumb": "/media/my0cpi3ma37vi-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cphjei9abv.webp",
+          "thumb": "/media/my0cphjei9abv-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpj0f9ady0.webp",
+          "thumb": "/media/my0cpj0f9ady0-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "galerie-ts3q",
+      "title": "Nouvelle galerie",
+      "context": "",
+      "place": "",
+      "year": "2026",
+      "description": "",
+      "related": "",
+      "photos": [],
+      "pro": true,
+      "service": "",
+      "color": "",
+      "preview": []
+    },
+    {
+      "description": "Avec Loïc et Luca : 26 jours, un documentaire et sa projection au cinéma Club de l'Étoile, à Paris.",
       "slug": "perou",
       "title": "Pérou",
-      "context": "26 jours de voyage",
+      "context": "26 jours",
       "place": "Pérou",
       "year": "2025",
       "related": "/projets/machu-picchu",
@@ -3251,13 +4618,477 @@
           "alt": ""
         }
       ],
-      "pro": false
+      "pro": false,
+      "service": "",
+      "color": "#d9b88c",
+      "preview": [
+        {
+          "src": "/media/a-0c992c8728b8.webp",
+          "thumb": "/media/a-0c992c8728b8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-eb1da764f1bc.webp",
+          "thumb": "/media/a-eb1da764f1bc-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-a22f419fb7db.webp",
+          "thumb": "/media/a-a22f419fb7db-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6590ed30dddf.webp",
+          "thumb": "/media/a-6590ed30dddf-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-c1254cf05753.webp",
+          "thumb": "/media/a-c1254cf05753-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-6a10cb210ffe.webp",
+          "thumb": "/media/a-6a10cb210ffe-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-121cf9315eaf.webp",
+          "thumb": "/media/a-121cf9315eaf-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
     },
     {
-      "description": "Vacances en famille autour de Naples.",
+      "description": "",
+      "slug": "thailande",
+      "title": "Thaïlande",
+      "context": "",
+      "place": "Thaïlande",
+      "year": "2026",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/mw3qacwq57f51.webp",
+          "thumb": "/media/mw3qacwq57f51-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 37.2,
+            "zoom": 1
+          }
+        },
+        {
+          "src": "/media/mw3q9w9xydovb.webp",
+          "thumb": "/media/mw3q9w9xydovb-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q9wo23w5t0.webp",
+          "thumb": "/media/mw3q9wo23w5t0-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q9xzzdnyxr.webp",
+          "thumb": "/media/mw3q9xzzdnyxr-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3q9zhemtso2.webp",
+          "thumb": "/media/mw3q9zhemtso2-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa0c2lvm62.webp",
+          "thumb": "/media/mw3qa0c2lvm62-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa10qwc71l.webp",
+          "thumb": "/media/mw3qa10qwc71l-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa1h0aon27.webp",
+          "thumb": "/media/mw3qa1h0aon27-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa3c52x5p9.webp",
+          "thumb": "/media/mw3qa3c52x5p9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa5jwx3zsf.webp",
+          "thumb": "/media/mw3qa5jwx3zsf-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa7bvk2n9a.webp",
+          "thumb": "/media/mw3qa7bvk2n9a-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa7qlgpz0s.webp",
+          "thumb": "/media/mw3qa7qlgpz0s-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa850cz65e.webp",
+          "thumb": "/media/mw3qa850cz65e-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa8o614sgv.webp",
+          "thumb": "/media/mw3qa8o614sgv-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa94v3fwyg.webp",
+          "thumb": "/media/mw3qa94v3fwyg-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa9mjd29aw.webp",
+          "thumb": "/media/mw3qa9mjd29aw-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaa5yd6ae9.webp",
+          "thumb": "/media/mw3qaa5yd6ae9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaantjv2tj.webp",
+          "thumb": "/media/mw3qaantjv2tj-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qab2layi8z.webp",
+          "thumb": "/media/mw3qab2layi8z-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qabhkuo4uh.webp",
+          "thumb": "/media/mw3qabhkuo4uh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qadaw1v8sk.webp",
+          "thumb": "/media/mw3qadaw1v8sk-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qado6cczt9.webp",
+          "thumb": "/media/mw3qado6cczt9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qae3ooyigx.webp",
+          "thumb": "/media/mw3qae3ooyigx-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaelce7hi0.webp",
+          "thumb": "/media/mw3qaelce7hi0-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaf3hy36l2.webp",
+          "thumb": "/media/mw3qaf3hy36l2-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qag2rdv21n.webp",
+          "thumb": "/media/mw3qag2rdv21n-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qahn9vjx2a.webp",
+          "thumb": "/media/mw3qahn9vjx2a-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qajheecftm.webp",
+          "thumb": "/media/mw3qajheecftm-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qal2wtfnit.webp",
+          "thumb": "/media/mw3qal2wtfnit-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaligjacbr.webp",
+          "thumb": "/media/mw3qaligjacbr-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qalyv8w7hq.webp",
+          "thumb": "/media/mw3qalyv8w7hq-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qan1bkz188.webp",
+          "thumb": "/media/mw3qan1bkz188-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaoo9rbr3h.webp",
+          "thumb": "/media/mw3qaoo9rbr3h-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaqez9y3ut.webp",
+          "thumb": "/media/mw3qaqez9y3ut-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qarjq4ldpp.webp",
+          "thumb": "/media/mw3qarjq4ldpp-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qasdg2smpy.webp",
+          "thumb": "/media/mw3qasdg2smpy-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qat3o07diw.webp",
+          "thumb": "/media/mw3qat3o07diw-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qau6ioq45z.webp",
+          "thumb": "/media/mw3qau6ioq45z-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qav9092dgn.webp",
+          "thumb": "/media/mw3qav9092dgn-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qawkm423g0.webp",
+          "thumb": "/media/mw3qawkm423g0-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qayi2zlktw.webp",
+          "thumb": "/media/mw3qayi2zlktw-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaz7dqdf1k.webp",
+          "thumb": "/media/mw3qaz7dqdf1k-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qazmfmxbe9.webp",
+          "thumb": "/media/mw3qazmfmxbe9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qb03iv1y7w.webp",
+          "thumb": "/media/mw3qb03iv1y7w-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qb0fxsfgmq.webp",
+          "thumb": "/media/mw3qb0fxsfgmq-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qb0vnknukp.webp",
+          "thumb": "/media/mw3qb0vnknukp-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qb1e59cfug.webp",
+          "thumb": "/media/mw3qb1e59cfug-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qb1ypnx783.webp",
+          "thumb": "/media/mw3qb1ypnx783-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
+      ],
+      "pro": false,
+      "service": "",
+      "color": "#2c3a2a",
+      "preview": [
+        {
+          "src": "/media/mw3qa850cz65e.webp",
+          "thumb": "/media/mw3qa850cz65e-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qae3ooyigx.webp",
+          "thumb": "/media/mw3qae3ooyigx-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qa7bvk2n9a.webp",
+          "thumb": "/media/mw3qa7bvk2n9a-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qb1ypnx783.webp",
+          "thumb": "/media/mw3qb1ypnx783-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qacwq57f51.webp",
+          "thumb": "/media/mw3qacwq57f51-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 50,
+            "y": 37.2,
+            "zoom": 1
+          }
+        },
+        {
+          "src": "/media/mw3q9wo23w5t0.webp",
+          "thumb": "/media/mw3q9wo23w5t0-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/mw3qaantjv2tj.webp",
+          "thumb": "/media/mw3qaantjv2tj-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "description": "Autour de Naples, en famille.",
       "slug": "italie",
       "title": "Italie",
-      "context": "Autour de Naples",
+      "context": "",
       "place": "Naples",
       "year": "2025",
       "related": "",
@@ -3683,1577 +5514,293 @@
           "alt": ""
         }
       ],
-      "pro": false
-    },
-    {
-      "description": "",
-      "slug": "acidlactic",
-      "title": "Pizzeria AcidLactic",
-      "context": "Photos pour une pizzeria parisienne, AcidLactic. Site web, réseaux sociaux.",
-      "place": "",
-      "year": "2026",
-      "related": "",
-      "photos": [
+      "pro": false,
+      "service": "",
+      "color": "#e6b9ae",
+      "preview": [
         {
-          "src": "/media/mw3pxik88n0qt.webp",
-          "thumb": "/media/mw3pxik88n0qt-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "",
-          "crop": {
-            "x": 49,
-            "y": 0,
-            "zoom": 1.18
-          }
-        },
-        {
-          "src": "/media/mw3pwzezmd28l.webp",
-          "thumb": "/media/mw3pwzezmd28l-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pwzvl2c5dj.webp",
-          "thumb": "/media/mw3pwzvl2c5dj-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px0de5cqdi.webp",
-          "thumb": "/media/mw3px0de5cqdi-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px0x3v4euu.webp",
-          "thumb": "/media/mw3px0x3v4euu-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px1ghxajv9.webp",
-          "thumb": "/media/mw3px1ghxajv9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px1ymf2zs4.webp",
-          "thumb": "/media/mw3px1ymf2zs4-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px2fy99u5m.webp",
-          "thumb": "/media/mw3px2fy99u5m-sm.webp",
+          "src": "/media/a-a9803af88c05.webp",
+          "thumb": "/media/a-a9803af88c05-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
         },
         {
-          "src": "/media/mw3px30wabjfq.webp",
-          "thumb": "/media/mw3px30wabjfq-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px3xi8ucsc.webp",
-          "thumb": "/media/mw3px3xi8ucsc-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px4w9xgg9b.webp",
-          "thumb": "/media/mw3px4w9xgg9b-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px637aln4q.webp",
-          "thumb": "/media/mw3px637aln4q-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px6yvt4v3m.webp",
-          "thumb": "/media/mw3px6yvt4v3m-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px7oxz357l.webp",
-          "thumb": "/media/mw3px7oxz357l-sm.webp",
+          "src": "/media/a-16295ff35f2e.webp",
+          "thumb": "/media/a-16295ff35f2e-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
         },
         {
-          "src": "/media/mw3px8ioqe66o.webp",
-          "thumb": "/media/mw3px8ioqe66o-sm.webp",
+          "src": "/media/a-c7179107d7df.webp",
+          "thumb": "/media/a-c7179107d7df-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3px98t8fya8.webp",
-          "thumb": "/media/mw3px98t8fya8-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxa7kjulrn.webp",
-          "thumb": "/media/mw3pxa7kjulrn-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxb574wj48.webp",
-          "thumb": "/media/mw3pxb574wj48-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxbwqdzf1d.webp",
-          "thumb": "/media/mw3pxbwqdzf1d-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxcpsfocsx.webp",
-          "thumb": "/media/mw3pxcpsfocsx-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxdkliw8f8.webp",
-          "thumb": "/media/mw3pxdkliw8f8-sm.webp",
+          "src": "/media/a-0121b0a95f08.webp",
+          "thumb": "/media/a-0121b0a95f08-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
         },
         {
-          "src": "/media/mw3pxegqv2q32.webp",
-          "thumb": "/media/mw3pxegqv2q32-sm.webp",
-          "w": 1333,
+          "src": "/media/a-9c34b4ab6962.webp",
+          "thumb": "/media/a-9c34b4ab6962-sm.webp",
+          "w": 1334,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3pxfbjabcvx.webp",
-          "thumb": "/media/mw3pxfbjabcvx-sm.webp",
-          "w": 1333,
+          "src": "/media/a-7f23766ed3c7.webp",
+          "thumb": "/media/a-7f23766ed3c7-sm.webp",
+          "w": 1334,
           "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxg84hap3g.webp",
-          "thumb": "/media/mw3pxg84hap3g-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxgy35wolg.webp",
-          "thumb": "/media/mw3pxgy35wolg-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxht67mnph.webp",
-          "thumb": "/media/mw3pxht67mnph-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxjgvo9mda.webp",
-          "thumb": "/media/mw3pxjgvo9mda-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxk9yagrz7.webp",
-          "thumb": "/media/mw3pxk9yagrz7-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxlajorfif.webp",
-          "thumb": "/media/mw3pxlajorfif-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxm2ba9kjh.webp",
-          "thumb": "/media/mw3pxm2ba9kjh-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxmzwrsz7u.webp",
-          "thumb": "/media/mw3pxmzwrsz7u-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxnyll4hxv.webp",
-          "thumb": "/media/mw3pxnyll4hxv-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxoseci79p.webp",
-          "thumb": "/media/mw3pxoseci79p-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxpnxh3k9i.webp",
-          "thumb": "/media/mw3pxpnxh3k9i-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxqkrumu67.webp",
-          "thumb": "/media/mw3pxqkrumu67-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxrh4lvij3.webp",
-          "thumb": "/media/mw3pxrh4lvij3-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxsfh0uq8d.webp",
-          "thumb": "/media/mw3pxsfh0uq8d-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxt62mnygg.webp",
-          "thumb": "/media/mw3pxt62mnygg-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxu1imwbqy.webp",
-          "thumb": "/media/mw3pxu1imwbqy-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxutyexq3t.webp",
-          "thumb": "/media/mw3pxutyexq3t-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxvmsfy2av.webp",
-          "thumb": "/media/mw3pxvmsfy2av-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxwdtqu55w.webp",
-          "thumb": "/media/mw3pxwdtqu55w-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxx0z0z29m.webp",
-          "thumb": "/media/mw3pxx0z0z29m-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxxh8wwuix.webp",
-          "thumb": "/media/mw3pxxh8wwuix-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxy70ezrfo.webp",
-          "thumb": "/media/mw3pxy70ezrfo-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxyup6184y.webp",
-          "thumb": "/media/mw3pxyup6184y-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxzu3l134k.webp",
-          "thumb": "/media/mw3pxzu3l134k-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py0netu833.webp",
-          "thumb": "/media/mw3py0netu833-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py1hfvur3x.webp",
-          "thumb": "/media/mw3py1hfvur3x-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py2e5sjnw8.webp",
-          "thumb": "/media/mw3py2e5sjnw8-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py36iyz2uk.webp",
-          "thumb": "/media/mw3py36iyz2uk-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py45bh5h0s.webp",
-          "thumb": "/media/mw3py45bh5h0s-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py4vrpyvzz.webp",
-          "thumb": "/media/mw3py4vrpyvzz-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py5mhk6aa8.webp",
-          "thumb": "/media/mw3py5mhk6aa8-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py6h2zoz2b.webp",
-          "thumb": "/media/mw3py6h2zoz2b-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py7groomyd.webp",
-          "thumb": "/media/mw3py7groomyd-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py8bn2a2yo.webp",
-          "thumb": "/media/mw3py8bn2a2yo-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3py99qhhin0.webp",
-          "thumb": "/media/mw3py99qhhin0-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pya2nqjo27.webp",
-          "thumb": "/media/mw3pya2nqjo27-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyb0ehos42.webp",
-          "thumb": "/media/mw3pyb0ehos42-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pybpu9lc4d.webp",
-          "thumb": "/media/mw3pybpu9lc4d-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pycffh6ihd.webp",
-          "thumb": "/media/mw3pycffh6ihd-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pydei9zz9n.webp",
-          "thumb": "/media/mw3pydei9zz9n-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyebbbpo59.webp",
-          "thumb": "/media/mw3pyebbbpo59-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyez5hgwpj.webp",
-          "thumb": "/media/mw3pyez5hgwpj-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyfwb37ibt.webp",
-          "thumb": "/media/mw3pyfwb37ibt-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pygwfmelxb.webp",
-          "thumb": "/media/mw3pygwfmelxb-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyhkgln2iu.webp",
-          "thumb": "/media/mw3pyhkgln2iu-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyikhicdvq.webp",
-          "thumb": "/media/mw3pyikhicdvq-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyjguirv5m.webp",
-          "thumb": "/media/mw3pyjguirv5m-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pykc9wb5mh.webp",
-          "thumb": "/media/mw3pykc9wb5mh-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyle4ij7lo.webp",
-          "thumb": "/media/mw3pyle4ij7lo-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pym3c6tkrr.webp",
-          "thumb": "/media/mw3pym3c6tkrr-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pymylor73k.webp",
-          "thumb": "/media/mw3pymylor73k-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pynu6ksnr9.webp",
-          "thumb": "/media/mw3pynu6ksnr9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyotl6e4wg.webp",
-          "thumb": "/media/mw3pyotl6e4wg-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pypomvyqse.webp",
-          "thumb": "/media/mw3pypomvyqse-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyqmk0xj9e.webp",
-          "thumb": "/media/mw3pyqmk0xj9e-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyreuved4y.webp",
-          "thumb": "/media/mw3pyreuved4y-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pysbjik9vm.webp",
-          "thumb": "/media/mw3pysbjik9vm-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyt81abl56.webp",
-          "thumb": "/media/mw3pyt81abl56-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyu3v4fs9j.webp",
-          "thumb": "/media/mw3pyu3v4fs9j-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyv8oytqht.webp",
-          "thumb": "/media/mw3pyv8oytqht-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pywc6jzg8t.webp",
-          "thumb": "/media/mw3pywc6jzg8t-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyx800jist.webp",
-          "thumb": "/media/mw3pyx800jist-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyy4bt902y.webp",
-          "thumb": "/media/mw3pyy4bt902y-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyyo3aocjt.webp",
-          "thumb": "/media/mw3pyyo3aocjt-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyz92tc3py.webp",
-          "thumb": "/media/mw3pyz92tc3py-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pyzztjvwhv.webp",
-          "thumb": "/media/mw3pyzztjvwhv-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz0kf50wgc.webp",
-          "thumb": "/media/mw3pz0kf50wgc-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz15vqshzh.webp",
-          "thumb": "/media/mw3pz15vqshzh-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz1rf7m67p.webp",
-          "thumb": "/media/mw3pz1rf7m67p-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz2b6864yj.webp",
-          "thumb": "/media/mw3pz2b6864yj-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz2tkkyx6r.webp",
-          "thumb": "/media/mw3pz2tkkyx6r-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz3a7a5q6x.webp",
-          "thumb": "/media/mw3pz3a7a5q6x-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz3qvs79hv.webp",
-          "thumb": "/media/mw3pz3qvs79hv-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz47rwvxty.webp",
-          "thumb": "/media/mw3pz47rwvxty-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz5dbv5gn4.webp",
-          "thumb": "/media/mw3pz5dbv5gn4-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz5xdutz1j.webp",
-          "thumb": "/media/mw3pz5xdutz1j-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz6ezfbz6a.webp",
-          "thumb": "/media/mw3pz6ezfbz6a-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz6twbdb5v.webp",
-          "thumb": "/media/mw3pz6twbdb5v-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz7d9686y6.webp",
-          "thumb": "/media/mw3pz7d9686y6-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz7ykoop1q.webp",
-          "thumb": "/media/mw3pz7ykoop1q-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz8hhu55sm.webp",
-          "thumb": "/media/mw3pz8hhu55sm-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz8vfpd26x.webp",
-          "thumb": "/media/mw3pz8vfpd26x-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pz9fwu4xps.webp",
-          "thumb": "/media/mw3pz9fwu4xps-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pza1ea9fdq.webp",
-          "thumb": "/media/mw3pza1ea9fdq-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzapazjjef.webp",
-          "thumb": "/media/mw3pzapazjjef-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzbdy0ipvq.webp",
-          "thumb": "/media/mw3pzbdy0ipvq-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzbxijxmqe.webp",
-          "thumb": "/media/mw3pzbxijxmqe-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzcgpl3t9t.webp",
-          "thumb": "/media/mw3pzcgpl3t9t-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzczwpwcc8.webp",
-          "thumb": "/media/mw3pzczwpwcc8-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzdih7m42n.webp",
-          "thumb": "/media/mw3pzdih7m42n-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pze2zijmlf.webp",
-          "thumb": "/media/mw3pze2zijmlf-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzengg9erf.webp",
-          "thumb": "/media/mw3pzengg9erf-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzf8mf69s1.webp",
-          "thumb": "/media/mw3pzf8mf69s1-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzfral3tuq.webp",
-          "thumb": "/media/mw3pzfral3tuq-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzgbfd2j08.webp",
-          "thumb": "/media/mw3pzgbfd2j08-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pzgoq74888.webp",
-          "thumb": "/media/mw3pzgoq74888-sm.webp",
-          "w": 1437,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3px1ghxajv9.webp",
-          "thumb": "/media/mw3px1ghxajv9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxik88n0qt.webp",
-          "thumb": "/media/mw3pxik88n0qt-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3pxik88n0qt.webp",
-          "thumb": "/media/mw3pxik88n0qt-sm.webp",
-          "w": 2000,
-          "h": 1333,
           "alt": ""
         }
-      ],
-      "pro": true
+      ]
     },
     {
-      "description": "",
-      "slug": "lesptitsreveurs",
-      "title": "Les p'tits Rêveurs",
-      "context": "Photos professionnelles pour deux magiciens.",
-      "place": "",
-      "year": "2026",
-      "related": "",
-      "photos": [
-        {
-          "src": "/media/mw3q6q8wa8bx3.webp",
-          "thumb": "/media/mw3q6q8wa8bx3-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "",
-          "crop": {
-            "x": 54,
-            "y": 32.8,
-            "zoom": 1
-          }
-        },
-        {
-          "src": "/media/mw3q6num3dnf1.webp",
-          "thumb": "/media/mw3q6num3dnf1-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6o7deh2ab.webp",
-          "thumb": "/media/mw3q6o7deh2ab-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6oj38zb41.webp",
-          "thumb": "/media/mw3q6oj38zb41-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6ou311w7c.webp",
-          "thumb": "/media/mw3q6ou311w7c-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6p4rl7fac.webp",
-          "thumb": "/media/mw3q6p4rl7fac-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6perrdf8e.webp",
-          "thumb": "/media/mw3q6perrdf8e-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6pojbjnt6.webp",
-          "thumb": "/media/mw3q6pojbjnt6-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6pxrlnu7b.webp",
-          "thumb": "/media/mw3q6pxrlnu7b-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3q6qlbnuqnt.webp",
-          "thumb": "/media/mw3q6qlbnuqnt-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qh0hgqpblp.webp",
-          "thumb": "/media/mw3qh0hgqpblp-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qh0yt8i3lj.webp",
-          "thumb": "/media/mw3qh0yt8i3lj-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        }
-      ],
-      "pro": true
-    },
-    {
-      "description": "",
-      "slug": "thailande",
-      "title": "Thaïlande",
+      "description": "La ville où j'ai grandi et découvert la photo.",
+      "slug": "paris",
+      "title": "Paris",
       "context": "",
-      "place": "Thaïlande",
-      "year": "2026",
+      "place": "Paris",
+      "year": "2025",
       "related": "",
       "photos": [
         {
-          "src": "/media/mw3qacwq57f51.webp",
-          "thumb": "/media/mw3qacwq57f51-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "",
-          "crop": {
-            "x": 50,
-            "y": 37.2,
-            "zoom": 1
-          }
-        },
-        {
-          "src": "/media/mw3q9w9xydovb.webp",
-          "thumb": "/media/mw3q9w9xydovb-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-3a87bb73476e.webp",
+          "thumb": "/media/a-3a87bb73476e-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3q9wo23w5t0.webp",
-          "thumb": "/media/mw3q9wo23w5t0-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-21f1714232ea.webp",
+          "thumb": "/media/a-21f1714232ea-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3q9xzzdnyxr.webp",
-          "thumb": "/media/mw3q9xzzdnyxr-sm.webp",
+          "src": "/media/a-f9147d36978c.webp",
+          "thumb": "/media/a-f9147d36978c-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3q9zhemtso2.webp",
-          "thumb": "/media/mw3q9zhemtso2-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qa0c2lvm62.webp",
-          "thumb": "/media/mw3qa0c2lvm62-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qa10qwc71l.webp",
-          "thumb": "/media/mw3qa10qwc71l-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qa1h0aon27.webp",
-          "thumb": "/media/mw3qa1h0aon27-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qa3c52x5p9.webp",
-          "thumb": "/media/mw3qa3c52x5p9-sm.webp",
+          "src": "/media/a-771367d91720.webp",
+          "thumb": "/media/a-771367d91720-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3qa5jwx3zsf.webp",
-          "thumb": "/media/mw3qa5jwx3zsf-sm.webp",
+          "src": "/media/a-2fbae4d1c5bc.webp",
+          "thumb": "/media/a-2fbae4d1c5bc-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-b6ae9b42e26e.webp",
+          "thumb": "/media/a-b6ae9b42e26e-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-f15e6b74f22d.webp",
+          "thumb": "/media/a-f15e6b74f22d-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3qa7bvk2n9a.webp",
-          "thumb": "/media/mw3qa7bvk2n9a-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-2d62a5ae7c7c.webp",
+          "thumb": "/media/a-2d62a5ae7c7c-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3qa7qlgpz0s.webp",
-          "thumb": "/media/mw3qa7qlgpz0s-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qa850cz65e.webp",
-          "thumb": "/media/mw3qa850cz65e-sm.webp",
+          "src": "/media/a-7c8fda367de4.webp",
+          "thumb": "/media/a-7c8fda367de4-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3qa8o614sgv.webp",
-          "thumb": "/media/mw3qa8o614sgv-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-08bcee58640e.webp",
+          "thumb": "/media/a-08bcee58640e-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3qa94v3fwyg.webp",
-          "thumb": "/media/mw3qa94v3fwyg-sm.webp",
+          "src": "/media/a-36fde8ddf2c8.webp",
+          "thumb": "/media/a-36fde8ddf2c8-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3qa9mjd29aw.webp",
-          "thumb": "/media/mw3qa9mjd29aw-sm.webp",
+          "src": "/media/a-11e69dec561b.webp",
+          "thumb": "/media/a-11e69dec561b-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-665dfa928ecc.webp",
+          "thumb": "/media/a-665dfa928ecc-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3qaa5yd6ae9.webp",
-          "thumb": "/media/mw3qaa5yd6ae9-sm.webp",
+          "src": "/media/a-ae34b99f7060.webp",
+          "thumb": "/media/a-ae34b99f7060-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-f4f1456383d2.webp",
+          "thumb": "/media/a-f4f1456383d2-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-5fd51cf69c09.webp",
+          "thumb": "/media/a-5fd51cf69c09-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-140207cc7a5c.webp",
+          "thumb": "/media/a-140207cc7a5c-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-62ccd4f661d9.webp",
+          "thumb": "/media/a-62ccd4f661d9-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-16d94253666c.webp",
+          "thumb": "/media/a-16d94253666c-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-97c2e88da8ba.webp",
+          "thumb": "/media/a-97c2e88da8ba-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-d98e38150f22.webp",
+          "thumb": "/media/a-d98e38150f22-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-ea56e5840deb.webp",
+          "thumb": "/media/a-ea56e5840deb-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/mw3qaantjv2tj.webp",
-          "thumb": "/media/mw3qaantjv2tj-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-939e2355b28d.webp",
+          "thumb": "/media/a-939e2355b28d-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3qab2layi8z.webp",
-          "thumb": "/media/mw3qab2layi8z-sm.webp",
-          "w": 1333,
-          "h": 2000,
+          "src": "/media/a-69b5c08c435f.webp",
+          "thumb": "/media/a-69b5c08c435f-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3qabhkuo4uh.webp",
-          "thumb": "/media/mw3qabhkuo4uh-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-955322b15ab9.webp",
+          "thumb": "/media/a-955322b15ab9-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/mw3qadaw1v8sk.webp",
-          "thumb": "/media/mw3qadaw1v8sk-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qado6cczt9.webp",
-          "thumb": "/media/mw3qado6cczt9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qae3ooyigx.webp",
-          "thumb": "/media/mw3qae3ooyigx-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qaelce7hi0.webp",
-          "thumb": "/media/mw3qaelce7hi0-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qaf3hy36l2.webp",
-          "thumb": "/media/mw3qaf3hy36l2-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qag2rdv21n.webp",
-          "thumb": "/media/mw3qag2rdv21n-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qahn9vjx2a.webp",
-          "thumb": "/media/mw3qahn9vjx2a-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qajheecftm.webp",
-          "thumb": "/media/mw3qajheecftm-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qal2wtfnit.webp",
-          "thumb": "/media/mw3qal2wtfnit-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qaligjacbr.webp",
-          "thumb": "/media/mw3qaligjacbr-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qalyv8w7hq.webp",
-          "thumb": "/media/mw3qalyv8w7hq-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qan1bkz188.webp",
-          "thumb": "/media/mw3qan1bkz188-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qaoo9rbr3h.webp",
-          "thumb": "/media/mw3qaoo9rbr3h-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qaqez9y3ut.webp",
-          "thumb": "/media/mw3qaqez9y3ut-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qarjq4ldpp.webp",
-          "thumb": "/media/mw3qarjq4ldpp-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qasdg2smpy.webp",
-          "thumb": "/media/mw3qasdg2smpy-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qat3o07diw.webp",
-          "thumb": "/media/mw3qat3o07diw-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qau6ioq45z.webp",
-          "thumb": "/media/mw3qau6ioq45z-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qav9092dgn.webp",
-          "thumb": "/media/mw3qav9092dgn-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qawkm423g0.webp",
-          "thumb": "/media/mw3qawkm423g0-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qayi2zlktw.webp",
-          "thumb": "/media/mw3qayi2zlktw-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qaz7dqdf1k.webp",
-          "thumb": "/media/mw3qaz7dqdf1k-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qazmfmxbe9.webp",
-          "thumb": "/media/mw3qazmfmxbe9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qb03iv1y7w.webp",
-          "thumb": "/media/mw3qb03iv1y7w-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qb0fxsfgmq.webp",
-          "thumb": "/media/mw3qb0fxsfgmq-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qb0vnknukp.webp",
-          "thumb": "/media/mw3qb0vnknukp-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qb1e59cfug.webp",
-          "thumb": "/media/mw3qb1e59cfug-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/mw3qb1ypnx783.webp",
-          "thumb": "/media/mw3qb1ypnx783-sm.webp",
-          "w": 1333,
-          "h": 2000,
+          "src": "/media/a-9a8c9ba96e1d.webp",
+          "thumb": "/media/a-9a8c9ba96e1d-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         }
       ],
-      "pro": false
-    },
-    {
-      "description": "Une journée entière consacrée au learning, réunissant jusqu'à 120 personnes au cœur du 2e arrondissement. J'ai assuré la couverture photo de l'événement, pour en restituer l'ambiance, les échanges et les moments forts.",
-      "slug": "festivalvivalearn",
-      "title": "Festival Viva Learn",
-      "context": "Festival VIVA LEARN",
-      "place": "",
-      "year": "2026",
-      "related": "",
-      "photos": [
+      "pro": false,
+      "service": "",
+      "color": "#b9c6cf",
+      "preview": [
         {
-          "src": "/media/my0cmgfte0vj0.webp",
-          "thumb": "/media/my0cmgfte0vj0-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-2fbae4d1c5bc.webp",
+          "thumb": "/media/a-2fbae4d1c5bc-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/my0cmg7dys5en.webp",
-          "thumb": "/media/my0cmg7dys5en-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmfzzub5eh.webp",
-          "thumb": "/media/my0cmfzzub5eh-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmhpgei7jp.webp",
-          "thumb": "/media/my0cmhpgei7jp-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmhdbvt05n.webp",
-          "thumb": "/media/my0cmhdbvt05n-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmisbxey0u.webp",
-          "thumb": "/media/my0cmisbxey0u-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmikuo5maf.webp",
-          "thumb": "/media/my0cmikuo5maf-sm.webp",
+          "src": "/media/a-7c8fda367de4.webp",
+          "thumb": "/media/a-7c8fda367de4-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/my0cmjkkw1ph8.webp",
-          "thumb": "/media/my0cmjkkw1ph8-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-21f1714232ea.webp",
+          "thumb": "/media/a-21f1714232ea-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/my0cmjqjsj0v1.webp",
-          "thumb": "/media/my0cmjqjsj0v1-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-b6ae9b42e26e.webp",
+          "thumb": "/media/a-b6ae9b42e26e-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         },
         {
-          "src": "/media/my0cmkd0rydeq.webp",
-          "thumb": "/media/my0cmkd0rydeq-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmkl712yi4.webp",
-          "thumb": "/media/my0cmkl712yi4-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cml40pxeqm.webp",
-          "thumb": "/media/my0cml40pxeqm-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cml88qbsqv.webp",
-          "thumb": "/media/my0cml88qbsqv-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmlki8zj8h.webp",
-          "thumb": "/media/my0cmlki8zj8h-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmm04aznm2.webp",
-          "thumb": "/media/my0cmm04aznm2-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmm5fblude.webp",
-          "thumb": "/media/my0cmm5fblude-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmmt74p0a9.webp",
-          "thumb": "/media/my0cmmt74p0a9-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmn2swo4eg.webp",
-          "thumb": "/media/my0cmn2swo4eg-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cmnbiglp0a.webp",
-          "thumb": "/media/my0cmnbiglp0a-sm.webp",
+          "src": "/media/a-771367d91720.webp",
+          "thumb": "/media/a-771367d91720-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
         },
         {
-          "src": "/media/my0cmntgyioxw.webp",
-          "thumb": "/media/my0cmntgyioxw-sm.webp",
-          "w": 2000,
-          "h": 1333,
+          "src": "/media/a-3a87bb73476e.webp",
+          "thumb": "/media/a-3a87bb73476e-sm.webp",
+          "w": 1920,
+          "h": 1280,
           "alt": ""
         }
-      ],
-      "pro": true,
-      "cover": "/media/my0cmisbxey0u.webp"
-    },
-    {
-      "description": "Shooting photo pour DJ Julo",
-      "slug": "djjulo",
-      "title": "Shooting DJ Julo",
-      "context": "DJ Julo",
-      "place": "",
-      "year": "2026",
-      "related": "",
-      "photos": [
-        {
-          "src": "/media/my0cphemhhvmu.webp",
-          "thumb": "/media/my0cphemhhvmu-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cphjei9abv.webp",
-          "thumb": "/media/my0cphjei9abv-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cpgc2hox6p.webp",
-          "thumb": "/media/my0cpgc2hox6p-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cphyucos4x.webp",
-          "thumb": "/media/my0cphyucos4x-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cpi3ma37vi.webp",
-          "thumb": "/media/my0cpi3ma37vi-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cpigu8deh9.webp",
-          "thumb": "/media/my0cpigu8deh9-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cping0fjpo.webp",
-          "thumb": "/media/my0cping0fjpo-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cpj0f9ady0.webp",
-          "thumb": "/media/my0cpj0f9ady0-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/my0cpj6902lj3.webp",
-          "thumb": "/media/my0cpj6902lj3-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "",
-          "crop": {
-            "x": 57.8,
-            "y": 46.6,
-            "zoom": 1
-          }
-        }
-      ],
-      "pro": true,
-      "cover": "/media/my0cpj6902lj3.webp"
-    },
-    {
-      "slug": "galerie-ts3q",
-      "title": "Nouvelle galerie",
-      "context": "",
-      "place": "",
-      "year": "2026",
-      "description": "",
-      "related": "",
-      "photos": [],
-      "pro": true
+      ]
     }
   ],
   "creations": [
@@ -5725,115 +6272,68 @@
       ],
       "moreLabel": "Plus de photos du Pérou",
       "moreLink": "/photo/perou",
-      "pro": false
+      "pro": false,
+      "color": "#d9b88c",
+      "service": ""
     }
   ],
-  "pageBgs": {
-    "photo": {
-      "src": "/media/a-c16de481e5ce.webp",
-      "thumb": "/media/a-c16de481e5ce-sm.webp",
-      "w": 2000,
-      "h": 1333,
-      "alt": ""
-    },
-    "video": {
-      "src": "/media/a-8b0e9833b30f.webp",
-      "thumb": "/media/a-8b0e9833b30f-sm.webp",
-      "w": 2000,
-      "h": 1333,
-      "alt": ""
-    },
-    "creations": {
-      "src": "/media/a-eada0fcdf199.webp",
-      "thumb": "/media/a-eada0fcdf199-sm.webp",
-      "w": 575,
-      "h": 2000,
-      "alt": ""
-    },
-    "contact": {
-      "src": "/media/a-21f1714232ea.webp",
-      "thumb": "/media/a-21f1714232ea-sm.webp",
-      "w": 1920,
-      "h": 1280,
-      "alt": ""
-    }
-  },
   "services": {
-    "intro": "Photo et vidéo pour les entreprises, les associations, les marques et les particuliers. De la prise de vue au montage, je m'occupe de tout.",
     "items": [
       {
-        "photo": {
-          "src": "/media/a-781f85487574.webp",
-          "thumb": "/media/a-781f85487574-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        "youtube": "",
-        "link": "/photo/conference-marco-landi",
+        "id": "evenements",
         "title": "Séminaires et événements d'entreprise",
-        "text": "Conférences, soirées, lancements : je couvre votre événement pour votre communication interne et vos réseaux."
+        "short": "Événements",
+        "text": "Conférences, soirées, lancements, pour votre communication interne et vos réseaux.",
+        "color": "#cdc5df"
       },
       {
-        "photo": {
-          "src": "/media/a-4cd2b9425b3f.webp",
-          "thumb": "/media/a-4cd2b9425b3f-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        "youtube": "",
-        "link": "/photo/afterworks",
+        "id": "reportage",
         "title": "Reportage photo",
-        "text": "Un reportage complet de votre événement, retouché et livré en galerie en ligne, prêt à partager."
+        "short": "",
+        "text": "Votre événement complet, retouché et livré en galerie en ligne.",
+        "color": "#1d1838"
       },
       {
-        "photo": null,
-        "youtube": "PMtkMxTR3Ys",
-        "link": "/video#interviews",
+        "id": "interviews",
         "title": "Interviews",
-        "text": "Interviews filmées pour présenter votre entreprise, votre projet ou vos équipes : cadrage, son, lumière et montage."
+        "short": "",
+        "text": "Vos équipes ou votre projet face caméra : cadrage, son, lumière et montage.",
+        "color": "#c3d0b1"
       },
       {
-        "photo": null,
-        "youtube": "",
-        "link": "",
-        "title": "Captation",
-        "text": "Concerts, conférences, spectacles : une captation vidéo propre, pour diffuser ou garder une trace."
-      },
-      {
-        "photo": null,
-        "youtube": "7njct8RJ4WA",
-        "link": "/video#aftermovies",
+        "id": "aftermovies",
         "title": "Aftermovies",
-        "text": "Un film court et rythmé qui résume votre événement, pensé pour les réseaux sociaux et votre site."
+        "short": "",
+        "text": "Un film court et rythmé pour vos réseaux et votre site.",
+        "color": "#e9b592"
       },
       {
-        "photo": {
-          "src": "/media/mw3pxik88n0qt.webp",
-          "thumb": "/media/mw3pxik88n0qt-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        "youtube": "",
-        "link": "/photo/acidlactic",
+        "id": "plans-commerciaux",
         "title": "Plans commerciaux",
-        "text": "Photos et vidéos de vos produits, de vos lieux et de vos équipes, pour votre site, vos réseaux et vos campagnes."
+        "short": "",
+        "text": "Vos produits, vos lieux et vos équipes, en photo et en vidéo.",
+        "color": "#6f2818"
+      },
+      {
+        "id": "captation",
+        "title": "Captation",
+        "short": "",
+        "text": "Concerts, conférences et spectacles filmés, pour diffuser ou garder une trace.",
+        "color": "#d8dadc"
       }
     ],
     "steps": [
       {
         "title": "Vous me présentez votre projet",
-        "text": "Par le formulaire ou par e-mail : la date, le lieu et ce dont vous avez besoin."
+        "text": "La date, le lieu et ce dont vous avez besoin."
       },
       {
         "title": "Je vous envoie un devis",
-        "text": "Un devis clair et détaillé, adapté à votre projet. Les déplacements sont compris."
+        "text": "Clair, détaillé, adapté à votre projet. Les déplacements sont compris."
       },
       {
         "title": "Tournage et livraison",
-        "text": "Prise de vue, montage et retouche, puis livraison de vos fichiers en ligne."
+        "text": "Prise de vue, montage et retouche, puis vos fichiers en ligne."
       }
     ],
     "note": "Tarifs sur devis, déplacements compris."
@@ -5941,5 +6441,21 @@
     "siret": "100 698 323 00019",
     "address": "5 rue Olivier Noyer, 75014 Paris",
     "host": "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
-  }
+  },
+  "archive": [
+    {
+      "src": "/media/mvgs75gpbx1u2.webp",
+      "thumb": "/media/mvgs75gpbx1u2-sm.webp",
+      "w": 2000,
+      "h": 1333,
+      "alt": ""
+    },
+    {
+      "src": "/media/creations-cover-v3.webp",
+      "thumb": "/media/creations-cover-v3-sm.webp",
+      "w": 1600,
+      "h": 2000,
+      "alt": "Créations visuelles : NEVERA, EXALTE, BAIANA"
+    }
+  ]
 }

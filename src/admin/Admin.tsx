@@ -1,283 +1,84 @@
+// Back-office : connexion, menu, barre du haut, annulation, recherche et publication.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Content } from '../lib/types';
-import {
-  verify, loadContent, publish, deployStatus, tokenStore, TOKEN_URL, SITE_URL, OWNER, REPO, LOCAL,
-  type DeployState, type PublishProgress,
-} from './github';
-import { StoreCtx, addFiles, imgUrl, pending, photoPaths, validate, onCompressing, whenIdle, type Store } from './store';
-import { PANELS } from './panels';
+import { verify, loadContent, publish, deployStatus, siteInfo, tokenStore, SITE_URL, LOCAL, type PublishProgress } from './github';
+import { StoreCtx, useStore, addFiles, pending, onCompressing, whenIdle, type Store, type ToastAction } from './store';
+import { changes, isPro, issues, normalize, pages, photoPaths, plural, validate, videoRefs } from './model';
+import { Login, Logo, type User } from './login';
+import { busyPhase, Pct, PublishDock, TopProgress, type Job } from './dock';
+import { Bureau } from './desk';
+import { Accueil, APropos, Clients, Descriptions, Devis, Perso, Prestations, Reglages } from './panels';
+import { CreationPage, GalleryPage, ProjectPage, VideoSheet } from './editors';
+import { Confirm } from './ui';
 import { Icon } from './icons';
-import { LOGO_PATH } from '../lib/logo';
-
-function Logo({ big }: { big?: boolean }) {
-  return <svg class={big ? 'logo big' : 'logo'} viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d={LOGO_PATH} /></svg>;
-}
-import { OAUTH_ENABLED, startLogin, finishLogin, freshToken, clearOAuth } from './auth';
+import { OAUTH_ENABLED, finishLogin, freshToken, clearOAuth } from './auth';
 import './admin.css';
-import '../styles/photo-grid.css';
 
-type User = { login: string; avatar: string };
-
-/* ---------- Connexion ---------- */
-
-function Login({ onLogin, initialError = '' }: { onLogin: (token: string, user: User) => void; initialError?: string }) {
-  const [token, setToken] = useState('');
-  const [remember, setRemember] = useState(true);
-  const [err, setErr] = useState(initialError);
-  const [busy, setBusy] = useState(false);
-
-  const github = async () => {
-    setBusy(true); setErr('');
-    try { await startLogin(); } catch (e: any) { setErr(e.message); setBusy(false); }
-  };
-
-  const submit = async (e: Event) => {
-    e.preventDefault();
-    setBusy(true); setErr('');
-    try {
-      const t = token.trim();
-      const user = await verify(t);
-      tokenStore.set(t, remember);
-      onLogin(t, user);
-    } catch (e: any) {
-      setErr(e.message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const tokenFields = (
-    <>
-      <label class="field">
-        <span class="label">Jeton GitHub</span>
-        <input type="password" value={token} onInput={(e) => setToken(e.currentTarget.value)} placeholder="github_pat_…" autoComplete="current-password" required />
-      </label>
-      <label class="check">
-        <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.currentTarget.checked)} />
-        Rester connecté sur cet appareil
-      </label>
-    </>
-  );
-
-  if (OAUTH_ENABLED) {
-    return (
-      <div class="login">
-        <div class="login-box">
-          <Logo big />
-          <div>
-            <h1>Back-office</h1>
-            <p class="muted">Accès réservé au propriétaire du compte GitHub <b>{OWNER}</b>.</p>
-          </div>
-          {err && <p class="error">{err}</p>}
-          <button type="button" class="btn primary block" disabled={busy} onClick={github}>
-            {busy ? 'Connexion…' : 'Se connecter avec GitHub'}
-          </button>
-          <details class="help">
-            <summary>Secours : se connecter avec un jeton</summary>
-            <form onSubmit={submit} style="display:grid;gap:12px;margin-top:12px">
-              {tokenFields}
-              <button class="btn block" disabled={busy}>{busy ? 'Vérification…' : 'Se connecter avec le jeton'}</button>
-            </form>
-          </details>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div class="login">
-      <form class="login-box" onSubmit={submit}>
-        <Logo big />
-        <div>
-          <h1>Back-office</h1>
-          <p class="muted">Accès réservé au propriétaire du compte GitHub <b>{OWNER}</b>.</p>
-        </div>
-        {tokenFields}
-        {err && <p class="error">{err}</p>}
-        <button class="btn primary block" disabled={busy}>{busy ? 'Vérification…' : 'Se connecter'}</button>
-
-        <details class="help">
-          <summary>Première connexion : créer mon jeton</summary>
-          <ol>
-            <li>Ouvre <a href={TOKEN_URL} target="_blank" rel="noopener">la page de création de jeton GitHub</a> (connecté avec <b>{OWNER}</b>).</li>
-            <li><b>Repository access</b> : « Only select repositories » → <b>{REPO}</b>.</li>
-            <li><b>Permissions</b> : <i>Contents</i> → Read and write, et <i>Actions</i> → Read-only.</li>
-            <li>Clique sur <b>Generate token</b>, copie-le et colle-le ci-dessus.</li>
-          </ol>
-          <p class="muted">Garde ce jeton pour toi : il fonctionne comme un mot de passe. Tu peux le révoquer à tout moment sur GitHub.</p>
-        </details>
-      </form>
-    </div>
-  );
-}
-
-/* ---------- Publication ---------- */
-
-type Phase = 'wait' | 'check' | 'upload' | 'commit' | 'deploy' | 'live' | 'error';
-type Job = {
-  phase: Phase;
-  started: number;
-  photos: number;         // nombre de photos envoyées dans cette publication
-  removed: number;
-  done?: number; total?: number; bytesDone?: number; bytesTotal?: number; uploadStart?: number;
-  deploy?: DeployState;
-  deployStart?: number;
-  error?: string;
-  errors?: string[];      // problèmes à corriger avant de publier
+const SCREENS: Record<string, { label: string; icon: string; C?: () => any }> = {
+  bureau: { label: 'Bureau', icon: 'desk' },
+  prestations: { label: 'Prestations', icon: 'services', C: Prestations },
+  perso: { label: 'Projets perso', icon: 'perso', C: Perso },
+  accueil: { label: 'Accueil', icon: 'home', C: Accueil },
+  clients: { label: 'Logos clients', icon: 'clients', C: Clients },
+  apropos: { label: 'À propos', icon: 'about', C: APropos },
+  devis: { label: 'Devis et questions', icon: 'devis', C: Devis },
+  reglages: { label: 'Réglages', icon: 'general', C: Reglages },
+  descriptions: { label: 'Descriptions', icon: 'text', C: Descriptions },
 };
+const MENU = [['bureau', 'prestations', 'perso'], ['accueil', 'clients', 'apropos', 'devis'], ['reglages']];
+const PAGES = MENU[1];
+const readRoute = () => decodeURIComponent(location.hash.slice(1)) || 'bureau';
 
-const STEPS: { id: Phase; label: string }[] = [
-  { id: 'upload', label: 'Envoi des photos' },
-  { id: 'commit', label: 'Enregistrement' },
-  { id: 'deploy', label: 'Mise à jour du site' },
-  { id: 'live', label: 'En ligne' },
-];
-const ORDER: Phase[] = ['wait', 'check', 'upload', 'commit', 'deploy', 'live'];
-const busyPhase = (p?: Phase) => !!p && ['wait', 'check', 'upload', 'commit'].includes(p);
+/* ---------- Recherche ---------- */
 
-const mo = (b: number) => (b / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: b < 10485760 ? 1 : 0 });
-const dur = (s: number) => (s < 50 ? `${Math.max(5, Math.round(s / 5) * 5)} s` : `${Math.round(s / 60)} min`);
-
-/** Avancement global estimé (0 à 100). */
-function percent(j: Job, now: number) {
-  switch (j.phase) {
-    case 'wait': case 'check': return 2;
-    case 'upload': return 3 + 72 * (j.bytesTotal ? j.bytesDone! / j.bytesTotal : 1);
-    case 'commit': return 78;
-    case 'deploy': {
-      // le site met environ 1 min à se reconstruire
-      const t = (now - (j.deployStart ?? now)) / 1000;
-      return Math.min(98, 82 + 16 * (1 - Math.exp(-t / 35)));
-    }
-    case 'live': return 100;
-    default: return 0;
-  }
-}
-
-function timeLeft(j: Job, now: number) {
-  if (j.phase === 'upload' && j.bytesDone && j.uploadStart && now - j.uploadStart > 2500) {
-    const rate = j.bytesDone / (now - j.uploadStart);
-    return (j.bytesTotal! - j.bytesDone) / rate / 1000 + 70;
-  }
-  if (j.phase === 'commit') return 70;
-  if (j.phase === 'deploy') return Math.max(10, 70 - (now - (j.deployStart ?? now)) / 1000);
-  return null;
-}
-
-/** Heure courante rafraîchie toutes les 0,5 s, pour faire avancer les barres sans redessiner toute la page. */
-function useNow() {
-  const [now, setNow] = useState(Date.now());
+function Search({ go, openVideo }: { go: (r: string) => void; openVideo: (at: { c: number; v: number }) => void }) {
+  const { content: c } = useStore();
+  const [q, setQ] = useState('');
+  const [at, setAt] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 500);
-    return () => clearInterval(t);
+    const h = (e: KeyboardEvent) => { if (e.key === 'k' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); input.current?.focus(); } };
+    addEventListener('keydown', h);
+    return () => removeEventListener('keydown', h);
   }, []);
-  return now;
-}
-const Pct = ({ job }: { job: Job }) => <>{Math.round(percent(job, useNow()))} %</>;
-const TopProgress = ({ job }: { job: Job }) => <div class="top-progress"><span style={{ width: `${percent(job, useNow())}%` }} /></div>;
-
-function PublishDock({ job, dirty, queued, onClose, onRetry }: { job: Job; dirty: boolean; queued: boolean; onClose: () => void; onRetry: () => void }) {
-  const now = useNow();
-  const [small, setSmall] = useState(false);
-  // une fois en ligne, le panneau se range tout seul
-  useEffect(() => {
-    if (job.phase !== 'live' || queued) return;
-    const t = setTimeout(onClose, 9000);
-    return () => clearTimeout(t);
-  }, [job.phase, queued]);
-
-  if (job.errors) {
-    return (
-      <div class="dock error">
-        <div class="dock-head">
-          <span class="dock-ico err"><Icon name="alert" /></span>
-          <b>À corriger avant de publier</b>
-          <button type="button" class="icon" onClick={onClose} title="Fermer"><Icon name="close" size={16} /></button>
-        </div>
-        <ul class="dock-list">{job.errors.map((e) => <li>{e}</li>)}</ul>
-      </div>
-    );
-  }
-
-  const pct = percent(job, now);
-  const left = timeLeft(job, now);
-  const idx = ORDER.indexOf(job.phase === 'error' ? 'upload' : job.phase);
-  const title =
-    job.phase === 'error' ? 'La publication a échoué'
-    : job.phase === 'live' ? 'En ligne'
-    : job.phase === 'deploy' ? (job.deploy === 'failure' ? 'La mise à jour du site a échoué' : 'Mise à jour du site…')
-    : job.phase === 'wait' ? 'Préparation des photos…'
-    : 'Publication en cours…';
-
+  const flat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const need = flat(q.trim());
+  const found = !need ? [] : [
+    ...c.galleries.map((g, i) => ({ label: g.title, kind: plural(g.photos.length, 'photo'), run: () => go(`galerie/${i}`) })),
+    ...c.projects.map((p, i) => ({ label: p.title, kind: 'Grand projet', run: () => go(`projet/${i}`) })),
+    ...c.creations.map((p, i) => ({ label: p.title, kind: 'Campagne', run: () => go(`campagne/${i}`) })),
+    ...videoRefs(c, () => true).map((r) => ({ label: r.video.title, kind: 'Vidéo', run: () => openVideo(r) })),
+    ...c.services.items.map((s) => ({ label: s.title, kind: 'Prestation', run: () => go('prestations') })),
+    ...Object.entries(SCREENS).map(([id, s]) => ({ label: s.label, kind: 'Page', run: () => go(id) })),
+  ].filter((x) => flat(x.label).includes(need)).slice(0, 8);
+  const pick = (x?: (typeof found)[number]) => { if (!x) return; setQ(''); input.current?.blur(); x.run(); };
   return (
-    <div class={`dock ${job.phase}${small ? ' small' : ''}`} role="status" aria-live="polite">
-      <div class="dock-head">
-        <span class={`dock-ico ${job.phase === 'live' ? 'ok' : job.phase === 'error' || job.deploy === 'failure' ? 'err' : 'busy'}`}>
-          {job.phase === 'live' ? <Icon name="check" /> : job.phase === 'error' || job.deploy === 'failure' ? <Icon name="alert" /> : <span class="spin" />}
-        </span>
-        <span class="dock-title">
-          <b>{title}</b>
-          {job.phase !== 'error' && job.phase !== 'live' && <small>{Math.round(pct)} %{left != null && ` · encore ≈ ${dur(left)}`}</small>}
-          {job.phase === 'live' && <small>Tes modifications sont visibles sur le site.</small>}
-        </span>
-        {job.phase !== 'live' && job.phase !== 'error' && (
-          <button type="button" class="icon" onClick={() => setSmall(!small)} title={small ? 'Agrandir' : 'Réduire'}>
-            <Icon name={small ? 'up' : 'down'} size={16} />
-          </button>
-        )}
-        {!busyPhase(job.phase) && <button type="button" class="icon" onClick={onClose} title="Fermer"><Icon name="close" size={16} /></button>}
-      </div>
-
-      <div class="bar"><span style={{ width: `${pct}%` }} /></div>
-
-      {!small && (
-        <>
-          {job.phase === 'error' ? (
-            <div class="dock-body">
-              <p class="dock-err">{job.error}</p>
-              <p class="hint">Rien n'est perdu : tes modifications sont toujours là. Les photos déjà envoyées ne repartiront pas.</p>
-              <button type="button" class="btn primary small" onClick={onRetry}>Réessayer</button>
-            </div>
-          ) : (
-            <div class="dock-body">
-              {job.phase === 'upload' && job.total! > 0 && (
-                <p class="dock-meta">
-                  <b>{Math.floor(job.done! / 2)}</b> / {job.total! / 2} photo{job.total! > 2 ? 's' : ''}
-                  <span>{mo(job.bytesDone!)} / {mo(job.bytesTotal!)} Mo</span>
-                </p>
-              )}
-              <ol class="steps">
-                {STEPS.map((s) => {
-                  const i = ORDER.indexOf(s.id);
-                  const state = job.phase === 'live' || i < idx ? 'done' : i === idx ? 'now' : 'todo';
-                  const skip = s.id === 'upload' && job.photos === 0;
-                  return (
-                    <li class={`${state}${skip ? ' skip' : ''}`}>
-                      <span class="st-dot">{state === 'done' ? <Icon name="check" size={12} /> : null}</span>
-                      {skip ? 'Aucune photo à envoyer' : s.label}
-                    </li>
-                  );
-                })}
-              </ol>
-              {job.phase === 'deploy' && job.deploy === 'unknown' && <p class="hint">Suivi impossible (permission « Actions » absente du jeton) : le site sera à jour d'ici 1 à 2 minutes.</p>}
-              {job.phase === 'deploy' && job.deploy === 'failure' && <p class="hint">GitHub n'a pas réussi à reconstruire le site. Tes données sont bien enregistrées : republie plus tard ou relance le déploiement depuis GitHub.</p>}
-              {busyPhase(job.phase) && (
-                <p class="hint">
-                  {queued ? 'Tes nouvelles modifications partiront juste après celle-ci.'
-                    : dirty ? 'Tes nouvelles modifications ne font pas partie de cet envoi : clique sur « Publier ensuite » pour les ajouter à la suite.'
-                    : 'Tu peux continuer à travailler pendant l’envoi.'}
-                </p>
-              )}
-              {job.phase === 'live' && <a class="btn small" href={SITE_URL} target="_blank" rel="noopener">Voir le site <Icon name="external" size={14} /></a>}
-            </div>
-          )}
-        </>
+    <div class="search">
+      <Icon name="search" size={16} />
+      <input
+        ref={input} type="search" placeholder="Chercher" aria-label="Chercher une galerie, une vidéo, une page" value={q}
+        role="combobox" aria-expanded={found.length > 0} aria-controls="resultats" aria-activedescendant={found.length ? `r-${at}` : undefined}
+        onInput={(e) => { setQ(e.currentTarget.value); setAt(0); }} onBlur={() => setTimeout(() => setQ(''), 180)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') pick(found[at]);
+          if (e.key === 'Escape') setQ('');
+          if (e.key === 'ArrowDown') { e.preventDefault(); setAt((a) => Math.min(found.length - 1, a + 1)); }
+          if (e.key === 'ArrowUp') { e.preventDefault(); setAt((a) => Math.max(0, a - 1)); }
+        }}
+      />
+      {need && (
+        <ul id="resultats" role="listbox">
+          {found.map((x, i) => <li id={`r-${i}`} role="option" aria-selected={i === at} onPointerEnter={() => setAt(i)} onPointerDown={(e) => { e.preventDefault(); pick(x); }}><b>{x.label}</b><small>{x.kind}</small></li>)}
+          {!found.length && <li class="none">Rien à ce nom</li>}
+        </ul>
       )}
     </div>
   );
 }
 
 /* ---------- Application ---------- */
+
+type Toast = { id: number; msg: string; kind: string; action?: ToastAction };
 
 function Editor({ token, user, onLogout }: { token: string; user: User; onLogout: () => void }) {
   const tok = useRef(token); // jeton toujours à jour (renouvelé toutes les 8 h avec la connexion GitHub)
@@ -286,20 +87,23 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
   const [originalJson, setOriginalJson] = useState('');
   const [sendingJson, setSendingJson] = useState(''); // version en cours d'envoi
   const [error, setError] = useState('');
-  const [tab, setTab] = useState(() => location.hash.slice(1) || 'general');
+  const [route, setRoute] = useState(readRoute);
   const [job, setJob] = useState<Job | null>(null);
   const [queued, setQueued] = useState(false);
-  const [menu, setMenu] = useState(false);
+  const [sheet, setSheet] = useState(false);       // menu « Pages » du téléphone
+  const [diff, setDiff] = useState(false);         // liste des changements
+  const [reset, setReset] = useState(false);
+  const [video, setVideo] = useState<{ c: number; v: number } | null>(null);
   const [compressing, setCompressing] = useState(0);
-  const [toasts, setToasts] = useState<{ id: number; msg: string; kind: string }[]>([]);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [info, setInfo] = useState<{ bytes: number; files: number; last: string } | null>(null);
+  const [steps, setSteps] = useState(0);           // nombre d'annulations possibles
 
   // Références toujours à jour (la publication dure longtemps : elle ne doit pas travailler sur des valeurs périmées)
   const contentRef = useRef<Content | null>(null);
-  contentRef.current = content;
   const originalRef = useRef<Content | null>(null);
+  const history = useRef<{ content: Content; tag?: string; at: number }[]>([]);
   const shaRef = useRef('');
-  const jobRef = useRef<Job | null>(null);
-  jobRef.current = job;
   const queuedRef = useRef(false);
   queuedRef.current = queued;
   const poll = useRef<number>();
@@ -307,48 +111,38 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
   const busy = busyPhase(job?.phase);
   // pendant un envoi, « modifié » = différent de ce qui est en train de partir
   const dirty = useMemo(() => !!content && JSON.stringify(content) !== (busy && sendingJson ? sendingJson : originalJson), [content, originalJson, sendingJson, busy]);
-
   /** Nombre de photos ajoutées (encore sur cet appareil). */
   const newPhotos = useMemo(() => {
-    if (!content) return 0;
     let n = 0;
-    for (const p of photoPaths(content)) if (pending.has(`public${p}`)) n++;
-    return n / 2;
+    if (content) for (const p of photoPaths(content)) if (pending.has(`public${p}`)) n++;
+    return Math.round(n / 2);
   }, [content, job?.phase]);
 
-  const reload = () => {
+  const put = (c: Content) => { contentRef.current = c; setContent(c); if (LOCAL) (window as any).contenu = c; };
+  const forget = () => { history.current = []; setSteps(0); };
+
+  const load = () => {
     setError('');
     loadContent(tok.current)
       .then(({ data, sha }) => {
-        // Valeurs par défaut pour les champs ajoutés après coup
-        data.home = { heroCaption: '', heroSide: 'left', heroOpacity: 55, worksBg: null, ...data.home };
-        data.pageBgs = { photo: null, video: null, creations: null, contact: null, ...data.pageBgs };
-        data.galleries = data.galleries.map((g: any) => ({ description: '', ...g }));
-        data.home.cards = { photo: null, video: null, creations: null, ...data.home.cards };
-        // Accueil 2026-12-08 : photos qui défilent, mosaïque, showreel, chiffres, avis, questions
-        data.home.heroSlides = data.home.heroSlides ?? (data.home.heroPhoto ? [{ photo: data.home.heroPhoto, caption: data.home.heroCaption ?? '' }] : []);
-        data.home.showcase = { text: '', photos: [], ...data.home.showcase };
-        data.home.showreel = { youtube: '', title: '', text: '', ...data.home.showreel };
-        data.home.stats = data.home.stats ?? [];
-        data.home.reviews = data.home.reviews ?? [];
-        data.home.faq = data.home.faq ?? [];
-        data.settings = { zone: '', ...data.settings };
-        data.services = { intro: '', items: [], steps: [], note: '', ...data.services };
-        data.services.items = data.services.items.map((s: any) => ({ photo: null, youtube: '', link: '', ...s }));
-        data.clients = data.clients ?? [];
-        data.about = { title: '', text: '', photo: null, ...data.about };
-        data.legal = { name: '', status: '', siret: '', address: '', host: '', ...data.legal };
-        setContent(data);
-        originalRef.current = structuredClone(data);
-        setOriginalJson(JSON.stringify(data));
+        const c = normalize(data);
+        originalRef.current = structuredClone(c);
+        setOriginalJson(JSON.stringify(c));
         shaRef.current = sha;
+        forget();
+        put(c);
       })
       .catch((e) => setError(`Impossible de charger le contenu : ${e.message}`));
   };
-  useEffect(reload, []); // pas de rechargement quand le jeton est renouvelé : on garderait sinon les modifs en cours
-  useEffect(() => { location.hash = tab; }, [tab]);
+  const about = () => siteInfo(tok.current).then(setInfo);
+  useEffect(() => { load(); about(); }, []); // pas de rechargement quand le jeton est renouvelé : on perdrait les changements en cours
   useEffect(() => onCompressing(setCompressing), []);
   useEffect(() => () => clearInterval(poll.current), []);
+  useEffect(() => {
+    const h = () => { setRoute(readRoute()); setSheet(false); setDiff(false); scrollTo(0, 0); };
+    addEventListener('hashchange', h);
+    return () => removeEventListener('hashchange', h);
+  }, []);
 
   // Avertit avant de quitter si quelque chose n'est pas fini
   useEffect(() => {
@@ -357,19 +151,40 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
     return () => removeEventListener('beforeunload', h);
   }, [dirty, busy, compressing]);
 
-  const toast = (msg: string, kind = 'ok') => {
-    const id = Date.now() + Math.random();
-    setToasts((t) => [...t, { id, msg, kind }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5000);
-  };
+  const actions = useMemo(() => {
+    const toast: Store['toast'] = (msg, kind = 'ok', action) => {
+      const id = Date.now() + Math.random();
+      setToasts((t) => [...t.slice(-2), { id, msg, kind, action }]);
+      setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), action ? 8000 : 5000);
+    };
+    const set: Store['set'] = (fn, tag) => {
+      const prev = contentRef.current!, next = structuredClone(prev), h = history.current, last = h[h.length - 1], at = Date.now();
+      fn(next);
+      // une frappe continue, ou un même lot de photos, s'annule d'un coup
+      if (last && last.tag === tag && (tag || at - last.at < 900)) last.at = at;
+      else { h.push({ content: prev, tag, at }); if (h.length > 50) h.shift(); setSteps(h.length); }
+      put(next);
+    };
+    const undo = () => { const h = history.current.pop(); if (h) { put(h.content); setSteps(history.current.length); setToasts([]); } };
+    const go = (r: string) => { if (r === readRoute()) scrollTo(0, 0); else location.hash = r; };
+    return {
+      toast, set, undo, go,
+      published: (path: string) => !!originalRef.current && pages(originalRef.current).some((p) => p.path === path),
+      addFiles: (files: File[], onPhoto: any) => addFiles(files, onPhoto, (name) => toast(`Impossible de lire « ${name} ». Essaie en JPG ou en PNG.`, 'err')),
+    };
+  }, []);
+  const { set, undo, go } = actions;
 
-  const store = useMemo<Store | null>(() => content && {
-    content,
-    set: (fn) => setContent((prev) => { const next = structuredClone(prev!); fn(next); return next; }),
-    addFiles: (files, onPhoto) => addFiles(files, onPhoto, (name) => toast(`Impossible de lire « ${name} » (format non pris en charge ?)`, 'err')),
-    imgUrl,
-    toast,
-  }, [content]);
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName);
+      if (e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !typing) { e.preventDefault(); undo(); }
+    };
+    addEventListener('keydown', h);
+    return () => removeEventListener('keydown', h);
+  }, []);
+
+  const store = useMemo<Store | null>(() => content && { content, ...actions }, [content]);
 
   const watchDeploy = (commit: string) => {
     clearInterval(poll.current);
@@ -377,6 +192,7 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
     poll.current = window.setInterval(async () => {
       const s = await deployStatus(tok.current, commit);
       setJob((j) => (j && j.phase === 'deploy' ? { ...j, deploy: s, phase: s === 'success' ? 'live' : 'deploy' } : j));
+      if (s === 'success') about();
       if (s === 'success' || s === 'failure' || s === 'unknown' || Date.now() - started > 6 * 60_000) clearInterval(poll.current);
     }, 4000);
   };
@@ -384,6 +200,7 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
   const run = async (): Promise<void> => {
     clearInterval(poll.current);
     setQueued(false);
+    setDiff(false);
     const t0 = Date.now();
     setSendingJson('');
     setJob({ phase: 'wait', started: t0, photos: 0, removed: 0 });
@@ -401,8 +218,8 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
     const added = uploads.size / 2, removed = deletes.length / 2;
 
     const parts = [];
-    if (added) parts.push(`${added} photo(s) ajoutée(s)`);
-    if (removed) parts.push(`${removed} photo(s) supprimée(s)`);
+    if (added) parts.push(plural(added, 'photo ajoutée', 'photos ajoutées'));
+    if (removed) parts.push(plural(Math.round(removed), 'photo supprimée', 'photos supprimées'));
     const message = `Back-office : mise à jour du contenu${parts.length ? ` (${parts.join(', ')})` : ''}`;
 
     setSendingJson(JSON.stringify(snap));
@@ -422,6 +239,7 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
       shaRef.current = res.contentSha;
       originalRef.current = structuredClone(snap);
       setOriginalJson(JSON.stringify(snap));
+      forget(); // revenir plus loin ferait réapparaître des photos effacées de GitHub
       setJob((j) => j && { ...j, phase: 'deploy', deploy: 'pending', deployStart: Date.now() });
 
       // Des modifications en attente ? On enchaîne.
@@ -433,79 +251,85 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
       setJob((j) => ({ ...(j ?? { started: t0, photos: added, removed }), phase: 'error', error: e.message || String(e) }));
     }
   };
+  const onPublish = () => { if (busy) setQueued(true); else run(); };
 
-  const onPublish = () => {
-    if (busy) { setQueued(true); return; }
-    run();
-  };
-
-  if (error) return <div class="center"><p class="error">{error}</p><div><button class="btn" onClick={reload}>Réessayer</button> <button class="btn ghost" onClick={onLogout}>Se déconnecter</button></div></div>;
+  if (error) return <div class="center"><p class="error">{error}</p><div class="acts"><button type="button" class="btn" onClick={load}>Réessayer</button><button type="button" class="btn l" onClick={onLogout}>Se déconnecter</button></div></div>;
   if (!content || !store) return <div class="center muted"><span class="spin dark" />Chargement du contenu…</div>;
 
-  const current = PANELS.find((p) => p.id === tab) ?? PANELS[0];
-  const Current = current.C;
-
-  let status: { dot: string; text: string };
-  if (busy) status = { dot: 'busy', text: job!.phase === 'upload' ? 'Envoi en cours…' : 'Publication en cours…' };
-  else if (compressing) status = { dot: 'busy', text: `Préparation de ${compressing} photo${compressing > 1 ? 's' : ''}…` };
-  else if (dirty) status = { dot: 'warn', text: newPhotos ? `Non publié · ${newPhotos} photo${newPhotos > 1 ? 's' : ''} à envoyer` : 'Modifications non publiées' };
-  else if (job?.phase === 'deploy') status = { dot: job.deploy === 'failure' ? 'err' : 'busy', text: job.deploy === 'failure' ? 'Échec de la mise à jour du site' : 'Mise à jour du site…' };
-  else if (job?.phase === 'error') status = { dot: 'err', text: 'La publication a échoué' };
-  else status = { dot: 'ok', text: 'Tout est publié' };
-
+  // « galerie/3 » : écran et numéro
+  const [name, arg] = route.split('/'), i = Number(arg);
+  const item = { galerie: content.galleries[i], projet: content.projects[i], campagne: content.creations[i] }[name];
+  const active = item ? (isPro(item) ? 'prestations' : 'perso') : SCREENS[name] ? name : 'bureau';
+  const Screen = SCREENS[name]?.C;
+  const todo = issues(content).length;
+  const counts: Record<string, number> = {
+    prestations: content.services.items.length,
+    perso: content.galleries.filter((g) => !isPro(g)).length + content.projects.filter((p) => !isPro(p)).length + content.creations.filter((p) => !isPro(p)).length,
+    clients: content.clients.length,
+  };
+  const deployFailed = job?.phase === 'deploy' && job.deploy === 'failure';
+  const status = busy ? { dot: 'busy', text: job!.phase === 'upload' ? 'Envoi en cours' : 'Publication en cours' }
+    : compressing ? { dot: 'busy', text: `Préparation de ${plural(compressing, 'photo')}` }
+    : dirty ? { dot: 'warn', text: newPhotos ? `Non publié, ${plural(newPhotos, 'photo')} à envoyer` : 'Changements non publiés' }
+    : deployFailed ? { dot: 'err', text: 'Le site ne s’est pas mis à jour' }
+    : job?.phase === 'deploy' ? { dot: 'busy', text: 'Mise à jour du site' }
+    : job?.phase === 'error' ? { dot: 'err', text: 'La publication a échoué' }
+    : { dot: 'ok', text: 'Tout est publié' };
+  const last = info && new Date(info.last).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  const leave = () => { if (!(dirty || busy) || confirm('Des changements ne sont pas publiés. Se déconnecter quand même ?')) onLogout(); };
+  const link = (id: string) => (
+    <button type="button" key={id} class={active === id ? 'on' : ''} aria-current={active === id ? 'page' : undefined} onClick={() => { setSheet(false); go(id); }}>
+      <Icon name={SCREENS[id].icon} />{SCREENS[id].label}{id === 'bureau' ? todo > 0 && <em>{todo}</em> : counts[id] > 0 && <span>{counts[id]}</span>}
+    </button>
+  );
+  const tab = (id: string, label: string) => <button type="button" class={active === id ? 'on' : ''} onClick={() => { setSheet(false); go(id); }}><Icon name={SCREENS[id].icon} size={20} />{label}</button>;
 
   return (
     <StoreCtx.Provider value={store}>
-      <div class={`app${menu ? ' menu-open' : ''}`}>
+      <div class="app">
         <aside class="side">
-          <div class="side-head">
-            <Logo />
-            <span><b>Back-office</b><small>{content.settings.name}</small></span>
-          </div>
-          <nav>
-            {PANELS.map((p) => (
-              <button type="button" class={tab === p.id ? 'active' : ''} onClick={() => { setTab(p.id); setMenu(false); scrollTo(0, 0); }}>
-                <Icon name={p.id} />{p.label}
-              </button>
-            ))}
-          </nav>
+          <a class="brand" href={SITE_URL} target="_blank" rel="noopener" title="Voir le site"><Logo /><span>{content.settings.name.trim().split(/\s+/).map((w) => <b>{w}</b>)}</span></a>
+          {MENU.map((g, k) => <nav key={k} aria-label={['Contenu', 'Pages', 'Réglages'][k]}>{g.map(link)}</nav>)}
           <div class="side-foot">
-            <a href={SITE_URL} target="_blank" rel="noopener" class="side-link"><Icon name="globe" />Voir le site<Icon name="external" size={14} /></a>
-            <div class="user">
-              {user.avatar ? <img src={user.avatar} alt="" /> : <span class="avatar" />}
-              <span>{user.login}</span>
-              <button type="button" class="icon" title="Se déconnecter" onClick={() => { if (!(dirty || busy) || confirm('Des modifications ne sont pas publiées. Se déconnecter quand même ?')) onLogout(); }}>
-                <Icon name="logout" size={16} />
-              </button>
-            </div>
+            {last && <p>Dernière publication<br />{last}</p>}
+            <a href={SITE_URL} target="_blank" rel="noopener"><Icon name="globe" />Voir le site</a>
+            <button type="button" title={`Compte ${user.login}`} onClick={leave}><Icon name="logout" />Se déconnecter</button>
           </div>
         </aside>
-        <div class="scrim" onClick={() => setMenu(false)} />
 
         <div class="main">
           <header class="topbar">
-            <button type="button" class="icon burger" onClick={() => setMenu(!menu)} aria-label="Menu"><Icon name="menu" /></button>
-            <span class="crumb">{current.label}</span>
-            <div class="status"><span class={`dot ${status.dot}`} /><span class="status-text">{status.text}</span></div>
-            <div class="top-actions">
-              {dirty && !busy && (
-                <button type="button" class="btn ghost" title="Annuler toutes les modifications non publiées" onClick={() => { if (confirm('Annuler toutes les modifications non publiées ?')) reload(); }}>
-                  <Icon name="undo" size={16} /><span class="hide-sm">Annuler</span>
-                </button>
-              )}
-              <button type="button" class={`btn primary${busy ? ' working' : ''}`} disabled={busy ? !dirty || queued : !dirty} onClick={onPublish}>
-                {busy ? (queued ? <>Prévu ensuite <Icon name="check" size={15} /></> : dirty ? 'Publier ensuite' : <><span class="spin" /><Pct job={job!} /></>) : <><Icon name="upload" size={16} />Publier</>}
-              </button>
-            </div>
+            <Search go={go} openVideo={setVideo} />
+            <button type="button" class="status" disabled={!dirty} aria-expanded={diff} title={dirty ? 'Voir ce qui change' : undefined} onClick={() => setDiff(!diff)}><i class={status.dot} /><span>{status.text}</span>{dirty && <Icon name="down" size={14} />}</button>
+            <button type="button" class="btn l undo" disabled={!steps} title="Annuler le dernier changement (Ctrl+Z)" aria-label="Annuler le dernier changement" onClick={undo}><Icon name="undo" /></button>
+            <button type="button" class="btn" disabled={busy ? !dirty || queued : !dirty} onClick={onPublish}>
+              {busy ? (queued ? 'Prévu ensuite' : dirty ? 'Publier ensuite' : <><span class="spin" /><Pct job={job!} /></>) : 'Publier'}
+            </button>
             {job && job.phase !== 'live' && job.phase !== 'error' && <TopProgress job={job} />}
+            {diff && dirty && (
+              <div class="diff">
+                <b>Ce qui va changer sur le site</b>
+                <ul>{changes(originalRef.current!, content).map((x) => <li>{x}</li>)}</ul>
+                <button type="button" class="btn small l red" disabled={busy} onClick={() => setReset(true)}>Tout annuler</button>
+              </div>
+            )}
           </header>
-          <div class="content">
-            <Current />
-          </div>
+          <main key={item ? route : active}>
+            {name === 'galerie' ? <GalleryPage i={i} /> : name === 'projet' ? <ProjectPage i={i} /> : name === 'campagne' ? <CreationPage i={i} /> : Screen ? <Screen /> : <Bureau info={info} clean={!dirty} />}
+          </main>
         </div>
 
+        <nav class="tabs" aria-label="Menu">
+          {tab('bureau', 'Bureau')}{tab('prestations', 'Prestations')}{tab('perso', 'Perso')}
+          <button type="button" class={sheet || PAGES.includes(active) ? 'on' : ''} aria-expanded={sheet} onClick={() => setSheet(!sheet)}><Icon name="menu" size={20} />Pages</button>
+          {tab('reglages', 'Réglages')}
+        </nav>
+        {sheet && <><div class="scrim" onClick={() => setSheet(false)} /><nav class="sheet-menu">{PAGES.map(link)}<a href={SITE_URL} target="_blank" rel="noopener"><Icon name="globe" />Voir le site</a><button type="button" onClick={leave}><Icon name="logout" />Se déconnecter</button></nav></>}
+
+        {video && <VideoSheet at={video} onClose={() => setVideo(null)} />}
+        {reset && <Confirm title="Tout annuler ?" text="Tu reviens à la version en ligne. Les photos ajoutées depuis la dernière publication sont perdues." label="Tout annuler" onClose={() => setReset(false)} onYes={() => { setDiff(false); load(); }} />}
         {job && <PublishDock job={job} dirty={dirty} queued={queued} onClose={() => { clearInterval(poll.current); setJob(null); }} onRetry={run} />}
-        <div class="toasts">{toasts.map((t) => <div class={`toast ${t.kind}`}>{t.msg}</div>)}</div>
+        <div class="toasts" role="status">{toasts.map((t) => <div key={t.id} class={`toast ${t.kind}`}>{t.msg}{t.action && <button type="button" onClick={() => { t.action!.run(); setToasts((l) => l.filter((x) => x.id !== t.id)); }}>{t.action.label}</button>}</div>)}</div>
       </div>
     </StoreCtx.Provider>
   );

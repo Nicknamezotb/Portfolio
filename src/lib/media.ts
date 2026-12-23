@@ -1,8 +1,13 @@
 import data from '../data/content.json';
-import type { Content, Photo } from './types';
+import type { Content, Creation, Gallery, Photo, Project, Service, Video } from './types';
+import { inkOn } from './color';
+import { TEXTS } from './texts';
 
 export const content = data as Content;
 export type { Photo };
+
+/** Petites phrases des pages : celles du back-office, sinon celles d'origine. */
+export const texts = Object.fromEntries(Object.entries(TEXTS).map(([k, v]) => [k, content.texts?.[k as keyof typeof TEXTS]?.trim() || v])) as typeof TEXTS;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -10,77 +15,135 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path: string) =>
   !path || /^(https?:|mailto:|#)/.test(path) ? path : `${base}${path.startsWith('/') ? path : '/' + path}`;
 
-const resolve = (p: Photo): Photo => ({ ...p, src: url(p.src), thumb: url(p.thumb) });
-
-// Ratios variés pour que les photos de démo ressemblent à une vraie planche
-const RATIOS: [number, number][] = [[3, 2], [2, 3], [3, 2], [4, 5], [16, 9], [3, 2], [2, 3], [1, 1]];
-
-/** Photos de démonstration (picsum.photos), stables pour une même graine. */
-export function demoPhotos(seed: string, count: number, offset = 0): Photo[] {
-  return Array.from({ length: count }, (_, k) => {
-    const i = k + offset;
-    const [rw, rh] = RATIOS[i % RATIOS.length];
-    const w = rw * 600, h = rh * 600;
-    const s = encodeURIComponent(`${seed}-${i}`);
-    return {
-      src: `https://picsum.photos/seed/${s}/${w}/${h}`,
-      thumb: `https://picsum.photos/seed/${s}/${Math.round(w / 2)}/${Math.round(h / 2)}`,
-      w, h, alt: 'Photo de démonstration',
-    };
-  });
-}
-
-/** Photos réelles d'une liste ; si elle est vide et que la démo est activée, des photos de démo. */
-export function photos(list: Photo[] | undefined, seed: string, demoCount = 12): Photo[] {
-  if (list?.length) return list.map(resolve);
-  return content.settings.demoPhotos ? demoPhotos(seed, demoCount) : [];
-}
-
-/** Une seule image de couverture (vignette), éventuellement recadrée en paysage pour la démo. */
-export function cover(list: Photo[] | undefined, seed: string): Photo | null {
-  if (list?.length) return resolve(list[0]);
-  if (!content.settings.demoPhotos) return null;
-  const s = encodeURIComponent(`${seed}-cover`);
-  return { src: `https://picsum.photos/seed/${s}/1800/1200`, thumb: `https://picsum.photos/seed/${s}/1200/800`, w: 1200, h: 800 };
-}
-
-/** Photo de couverture choisie pour une galerie (sinon la 1re). */
-export const galleryCover = (g: { photos: Photo[]; cover?: string; slug: string }) =>
-  cover([g.photos.find((p) => p.src === g.cover) ?? g.photos[0]].filter(Boolean), g.slug);
-
-export const single = (p: Photo | null) => (p ? resolve(p) : null);
-
-// maxresdefault : 16/9 sans bandes noires (hqdefault est en 4/3 avec bandes)
-export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-
-/** Style CSS du cadrage choisi dans l'admin (pour les images en object-fit: cover). Utilise la propriété scale, compatible avec les transform de parallaxe. */
-export function cropStyle(p?: { crop?: { x: number; y: number; zoom: number } } | null) {
-  const c = p?.crop;
-  if (!c) return undefined;
-  return `object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;scale:${c.zoom}`;
-}
+export const ratio = (p: { w: number; h: number }) => (p.w && p.h ? +(p.w / p.h).toFixed(4) : 1.5);
 
 /** Prestation pro (par défaut) ou projet personnel (pro: false). */
 export const isPro = (x: { pro?: boolean }) => x.pro !== false;
 
-/** Ancre d'URL lisible (« Événements d'entreprise » → evenements-d-entreprise). */
+/** Adresse courte lisible (« Événements d'entreprise » → evenements-d-entreprise). */
 export const anchor = (s: string) =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-/** Vidéos d'un côté (pro ou perso), en gardant les catégories non vides. */
-export const videosBy = (pro: boolean) =>
-  content.videos.map((c) => ({ ...c, items: c.items.filter((v) => isPro(v) === pro) })).filter((c) => c.items.length);
-
-/** Y a-t-il des projets personnels à montrer ? */
-export const hasPerso = () =>
-  content.galleries.some((g) => !isPro(g) && g.photos.length) || content.videos.some((c) => c.items.some((v) => !isPro(v))) ||
-  content.creations.some((x) => !isPro(x)) || content.projects.some((p) => !isPro(p));
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** Paragraphes d'un texte (séparés par une ligne vide). */
 export const paragraphs = (text: string) => (text ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 
+/** Espace insécable avant : ; ? ! et dans les grands nombres : la ponctuation ne passe jamais seule à la ligne. */
+export const typo = (s: string) => (s ?? '').replace(/ ([:?!;»])/g, '\u00a0$1').replace(/(\d) (?=\d{3})/g, '$1\u00a0').replace(/« /g, '«\u00a0');
+
 /** Texte enrichi minimal : **mot** → gras. Le reste est échappé (aucun HTML injecté). */
 export function rich(text: string) {
-  const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = typo(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
+export const plain = (text: string) => (text ?? '').replace(/\*\*/g, '');
+
+/** Description d'une photo pour les lecteurs d'écran et Google : la sienne, sinon celle de sa série. */
+export const altOf = (p: Photo, name: string, i: number) => p.alt?.trim() || `${name}, photo ${i + 1}`;
+
+// ---------- Galeries ----------
+
+export const PAPER = content.settings.theme.bg;
+export const SAND = '#d9b88c';
+
+/** Galeries affichables : au moins une photo. */
+export const galleries = content.galleries.filter((g) => g.photos.length);
+
+/** Photos d'une bande : celles choisies dans le back-office, sinon un choix réparti dans la galerie. */
+export function previewOf(g: Pick<Gallery, 'photos' | 'preview'>, max = 12): Photo[] {
+  if (g.preview?.length) return g.preview.slice(0, max);
+  const n = Math.min(max, g.photos.length), step = g.photos.length / n;
+  return Array.from({ length: n }, (_, i) => g.photos[Math.floor(i * step)]);
+}
+
+export const count = (n: number, one: string, many = one + 's') => `${n} ${n > 1 ? many : one}`;
+
+/** Projet lié à une galerie (ex. la galerie Pérou et le Projet Machu Picchu). */
+export const projectOf = (g: Gallery) => content.projects.find((p) => g.related === `/projets/${p.slug}`);
+export const galleryOf = (p: Project) => galleries.find((g) => g.related === `/projets/${p.slug}`);
+
+// ---------- Prestations ----------
+
+export type Work =
+  | { kind: 'gallery'; title: string; meta: string; href: string; photos: Photo[] }
+  | { kind: 'video'; title: string; meta: string; href: string; video: Video };
+
+export const services = content.services.items;
+const known = new Set(services.map((s) => s.id));
+
+const galleryWork = (g: Gallery): Work => ({ kind: 'gallery', title: g.title, meta: count(g.photos.length, 'photo'), href: `/photo/${g.slug}`, photos: previewOf(g) });
+const videoWork = (v: Video): Work => ({ kind: 'video', title: v.title, meta: '', href: watch(v.youtube), video: v });
+const projectWork = (p: Project): Work => ({ kind: 'gallery', title: p.title, meta: p.date, href: `/projets/${p.slug}`, photos: projectPhotos(p) });
+const creationWork = (c: Creation): Work => ({ kind: 'gallery', title: c.title, meta: c.org, href: `/creations/${c.slug}`, photos: c.sections.flatMap((s) => s.photos).slice(0, 4) });
+
+/** Ce qui a été fait pour une prestation : galeries, grands projets, puis vidéos. */
+export const worksOf = (id: string): Work[] => [
+  ...galleries.filter((g) => isPro(g) && g.service === id).map(galleryWork),
+  ...content.projects.filter((p) => isPro(p) && p.service === id).map(projectWork).filter((w) => w.kind === 'gallery' && w.photos.length),
+  ...content.videos.flatMap((c) => c.items).filter((v) => isPro(v) && v.youtube && v.service === id).map(videoWork),
+];
+
+/** Travaux pro rangés dans aucune prestation : montrés à part, pour que rien ne disparaisse du site. */
+export const looseWorks = (): Work[] => [
+  ...galleries.filter((g) => isPro(g) && !known.has(g.service ?? '')).map(galleryWork),
+  ...content.projects.filter((p) => isPro(p) && !known.has(p.service ?? '')).map(projectWork),
+  ...content.creations.filter(isPro).map(creationWork),
+  ...content.videos.flatMap((c) => c.items).filter((v) => isPro(v) && v.youtube && !known.has(v.service ?? '')).map(videoWork),
+].filter((w) => w.kind === 'video' || w.photos.length);
+
+export const serviceOf = (x: { service?: string }): Service | undefined => services.find((s) => s.id === x.service);
+
+/** Couleur de la page d'une galerie : celle de sa prestation, ou la sienne si c'est un voyage. */
+export const colorOf = (x: { pro?: boolean; service?: string; color?: string }) => (isPro(x) ? serviceOf(x)?.color : x.color) || (isPro(x) ? '#d8dadc' : SAND);
+
+// ---------- Projets perso ----------
+
+export const projectPhotos = (p: Project): Photo[] => {
+  const g = galleryOf(p);
+  if (g?.preview?.length) return g.preview;
+  return [...(p.cover ? [p.cover] : []), ...p.sections.flatMap((s) => s.photos)].slice(0, 12);
+};
+
+export type Trip = { slug: string; title: string; meta: string; text: string; color: string; href: string; photos: Photo[]; film: boolean };
+
+/** Une bande par voyage : la galerie, ou le grand projet auquel elle est liée. La première est celle mise en avant. */
+export function trips(): Trip[] {
+  const list: Trip[] = galleries.filter((g) => !isPro(g)).map((g) => {
+    const p = projectOf(g);
+    return {
+      slug: g.slug, title: g.title, text: g.description, color: colorOf(g), photos: previewOf(g),
+      meta: [count(g.photos.length, 'photo'), g.year].filter(Boolean).join(', '),
+      href: p ? `/projets/${p.slug}` : `/photo/${g.slug}`, film: !!p?.youtube,
+    };
+  });
+  for (const p of content.projects.filter((x) => !isPro(x) && !galleryOf(x))) {
+    const photos = projectPhotos(p);
+    if (photos.length) list.push({ slug: p.slug, title: p.title, text: plain(paragraphs(p.intro)[0] ?? ''), color: p.color || SAND, photos, meta: p.date, href: `/projets/${p.slug}`, film: !!p.youtube });
+  }
+  const i = list.findIndex((t) => t.slug === content.home.featured);
+  if (i > 0) list.unshift(...list.splice(i, 1));
+  return list;
+}
+
+/** Vidéos perso par catégorie. Un clip déjà présent sur la page d'une campagne n'est pas répété. */
+export function personalFilms() {
+  const inCreation = new Set(content.creations.map((c) => c.video?.youtube).filter(Boolean));
+  return content.videos
+    .map((c) => ({ ...c, items: c.items.filter((v) => !isPro(v) && v.youtube && !inCreation.has(v.youtube)) }))
+    .filter((c) => c.items.length);
+}
+
+// ---------- Vidéos ----------
+
+export const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+/** Miniature YouTube. La grande n'existe pas pour toutes les vidéos : on vérifie à la construction du site. */
+const thumbs = new Map<string, Promise<string>>();
+export function ytThumb(id: string): Promise<string> {
+  const big = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  if (!thumbs.has(id)) {
+    thumbs.set(id, fetch(big, { method: 'HEAD', signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? big : small)).catch(() => small));
+  }
+  return thumbs.get(id)!;
+}
+
+export { inkOn };

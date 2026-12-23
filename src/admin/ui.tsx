@@ -1,38 +1,41 @@
+// Briques communes du back-office : champs, fenêtres, listes, tuiles.
 import type { ComponentChildren } from 'preact';
-import { useState, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Photo } from '../lib/types';
-import { useStore, youtubeId, photoLibrary, isPending } from './store';
-import { GRID, GRID_GAP, ASPECT, SITE_WIDTH, rowHeight, ratio } from '../lib/layout';
+import { inkOn, isHex, PALETTE } from '../lib/color';
+import { useStore, imgUrl, ytThumb, type Edit } from './store';
+import { freeSlug, moveLinks, pages, slugify, youtubeId } from './model';
+import { photoColor } from './images';
+import { SITE_URL } from './github';
 import { Icon } from './icons';
 
 /* ---------- Champs ---------- */
 
 type FieldProps = {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  hint?: ComponentChildren;
-  placeholder?: string;
-  type?: string;
-  wide?: boolean;
+  label: string; value: string | undefined; onChange: (v: string) => void;
+  hint?: ComponentChildren; placeholder?: string; type?: string; wide?: boolean; max?: number;
 };
 
-export function Field({ label, value, onChange, hint, placeholder, type = 'text', wide }: FieldProps) {
+const Hint = ({ children }: { children?: ComponentChildren }) => (children ? <span class="hint">{children}</span> : null);
+/** Rappel de longueur, seulement quand on dépasse. */
+const Long = ({ value, max }: { value?: string; max?: number }) => (max && (value?.length ?? 0) > max ? <span class="hint warn">{value!.length} caractères : au-delà de {max}, le texte sera coupé ou trop long à lire.</span> : null);
+
+export function Field({ label, value, onChange, hint, placeholder, type = 'text', wide, max }: FieldProps) {
   return (
     <label class={`field${wide ? ' wide' : ''}`}>
       <span class="label">{label}</span>
       <input type={type} value={value ?? ''} placeholder={placeholder} onInput={(e) => onChange(e.currentTarget.value)} />
-      {hint && <span class="hint">{hint}</span>}
+      <Hint>{hint}</Hint><Long value={value} max={max} />
     </label>
   );
 }
 
-export function Area({ label, value, onChange, hint, placeholder, rows = 4 }: FieldProps & { rows?: number }) {
+export function Area({ label, value, onChange, hint, placeholder, rows = 4, max }: FieldProps & { rows?: number }) {
   return (
     <label class="field wide">
       <span class="label">{label}</span>
       <textarea rows={rows} value={value ?? ''} placeholder={placeholder} onInput={(e) => onChange(e.currentTarget.value)} />
-      {hint && <span class="hint">{hint}</span>}
+      <Hint>{hint}</Hint><Long value={value} max={max} />
     </label>
   );
 }
@@ -42,33 +45,67 @@ export function Toggle({ label, checked, onChange, hint }: { label: string; chec
     <label class="toggle wide">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.currentTarget.checked)} />
       <span class="switch" />
-      <span>
-        <span class="label">{label}</span>
-        {hint && <span class="hint">{hint}</span>}
-      </span>
+      <span><span class="label">{label}</span><Hint>{hint}</Hint></span>
     </label>
   );
 }
 
-export function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+export type Option = { value: string; label: string; group?: string };
+export function Select({ label, value, onChange, options, hint, wide }: { label: string; value: string; onChange: (v: string) => void; options: Option[]; hint?: ComponentChildren; wide?: boolean }) {
+  const groups = [...new Set(options.map((o) => o.group ?? ''))];
+  const known = options.some((o) => o.value === value);
+  const list = (g: string) => options.filter((o) => (o.group ?? '') === g).map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>);
   return (
-    <label class="field color">
+    <label class={`field${wide ? ' wide' : ''}`}>
       <span class="label">{label}</span>
-      <span class="color-row">
-        <input type="color" value={value} onInput={(e) => onChange(e.currentTarget.value)} />
-        <input type="text" value={value} onInput={(e) => /^#[0-9a-f]{6}$/i.test(e.currentTarget.value) && onChange(e.currentTarget.value)} />
-      </span>
+      <select value={value} onChange={(e) => onChange(e.currentTarget.value)}>
+        {!known && <option value={value} selected>{value || 'À choisir'}</option>}
+        {groups.map((g) => (g ? <optgroup label={g}>{list(g)}</optgroup> : list(g)))}
+      </select>
+      <Hint>{hint}</Hint>
     </label>
   );
 }
 
+/** Choix d'une page du site. */
+export function LinkField({ label, value, onChange, hint, none = 'Aucun' }: { label: string; value: string; onChange: (v: string) => void; hint?: string; none?: string }) {
+  const { content } = useStore();
+  return <Select label={label} value={value} onChange={onChange} hint={hint} options={[{ value: '', label: none }, ...pages(content).map((p) => ({ value: p.path, label: p.label, group: p.group }))]} />;
+}
+
+/** Couleur d'une bande : les teintes du site, une couleur libre, ou celle d'une photo. */
+export function ColorField({ label, value, onChange, hint, sample, from, plain }: { label: string; value: string | undefined; onChange: (v: string) => void; hint?: string; sample?: string; from?: Photo | null; plain?: boolean }) {
+  const { toast } = useStore();
+  const v = value && isHex(value) ? value : '#d8dadc';
+  const pick = async () => {
+    try { onChange(await photoColor(imgUrl(from!))); } catch { toast('Impossible de lire la couleur de cette photo.', 'err'); }
+  };
+  return (
+    <div class={`field${plain && !from ? '' : ' wide'}`}>
+      <span class="label">{label}</span>
+      <div class="colors">
+        {!plain && PALETTE.map((c) => <button type="button" class={c === v ? 'on' : ''} style={{ background: c, color: inkOn(c) }} onClick={() => onChange(c)} aria-label={`Couleur ${c}`} aria-pressed={c === v}>{c === v && <Icon name="check" size={15} />}</button>)}
+        <label class="free" title="Une autre couleur"><input type="color" value={v} onInput={(e) => onChange(e.currentTarget.value)} aria-label={`${label}, une autre couleur`} /><span>{v}</span></label>
+        {from && <button type="button" class="btn small l" onClick={pick}>Prendre celle de la photo</button>}
+      </div>
+      {sample && <span class="sample" style={{ background: v, color: inkOn(v) }}>{sample}</span>}
+      <Hint>{hint}</Hint>
+    </div>
+  );
+}
+
+/** Adresse d'une page. Les liens du site vers cette page suivent le changement. */
 export function SlugField({ value, onChange, prefix }: { value: string; onChange: (v: string) => void; prefix: string }) {
+  const { content, set, published } = useStore();
+  const first = useRef(value);
   return (
     <Field
-      label="Adresse de la page"
+      wide label="Adresse de la page"
       value={value}
-      onChange={(v) => onChange(v.toLowerCase().replace(/[^a-z0-9-]/g, '-'))}
-      hint={<>{prefix}<b>{value || '…'}</b> · lettres minuscules, chiffres et tirets</>}
+      onChange={(v) => { const to = v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]/g, '-'); if (pages(content).filter((p) => p.path === prefix + value).length === 1) set((d) => moveLinks(d, prefix + value, prefix + to), 'slug'); onChange(to); }}
+      hint={value !== first.current && published(prefix + first.current)
+        ? <b class="warn">Les liens déjà partagés vers l'ancienne adresse ne marcheront plus.</b>
+        : <>{SITE_URL.replace(/^https?:\/\//, '')}{prefix}<b>{value || '…'}</b></>}
     />
   );
 }
@@ -76,43 +113,70 @@ export function SlugField({ value, onChange, prefix }: { value: string; onChange
 export function YouTubeField({ label = 'Vidéo YouTube', value, onChange }: { label?: string; value: string; onChange: (v: string) => void }) {
   return (
     <div class="field wide yt-field">
-      <label class="field">
-        <span class="label">{label}</span>
-        <input
-          value={value}
-          placeholder="Colle le lien YouTube (ou l'identifiant)"
-          onInput={(e) => onChange(youtubeId(e.currentTarget.value))}
-        />
-        <span class="hint">Identifiant : <b>{value || '—'}</b></span>
-      </label>
-      {value && <img src={`https://i.ytimg.com/vi/${value}/mqdefault.jpg`} alt="" />}
+      <Field label={label} value={value} placeholder="Colle le lien YouTube" onChange={(v) => onChange(youtubeId(v))}
+        hint={value && value.length !== 11 ? <b class="warn">Ce lien n'a pas l'air d'une vidéo YouTube.</b> : undefined} />
+      {value.length === 11 && <img src={ytThumb(value)} alt="Miniature de la vidéo" />}
     </div>
   );
 }
 
 /* ---------- Mise en page ---------- */
 
-export function Panel({ title, intro, actions, children }: { title: string; intro?: ComponentChildren; actions?: ComponentChildren; children: ComponentChildren }) {
+export function Head({ title, back, actions, children }: { title: ComponentChildren; back?: { to: string; label: string }; actions?: ComponentChildren; children?: ComponentChildren }) {
+  const { go } = useStore();
   return (
-    <section class="panel">
-      <header class="panel-head">
-        <div>
-          <h1>{title}</h1>
-          {intro && <p class="intro">{intro}</p>}
-        </div>
-        {actions}
-      </header>
-      {children}
+    <header class="head">
+      <div>
+        {back && <button type="button" class="back" onClick={() => go(back.to)}><Icon name="left" size={16} />{back.label}</button>}
+        <h1>{title}</h1>
+        {children && <p class="intro">{children}</p>}
+      </div>
+      {actions && <div class="acts">{actions}</div>}
+    </header>
+  );
+}
+
+export function Card({ title, hint, side, children, id }: { title?: string; hint?: ComponentChildren; side?: ComponentChildren; children: ComponentChildren; id?: string }) {
+  return (
+    <section class="card" id={id}>
+      {(title || side) && <div class="card-head"><h2>{title}</h2>{side}</div>}
+      {hint && <p class="hint">{hint}</p>}
+      <div class="grid">{children}</div>
     </section>
   );
 }
 
-export function Card({ title, children }: { title?: string; children: ComponentChildren }) {
+/** Fenêtre par-dessus la page (Échap ou un clic à côté la ferme). */
+export function Modal({ title, hint, onClose, footer, size = '', children }: { title: string; hint?: ComponentChildren; onClose: () => void; footer?: ComponentChildren; size?: '' | 'big' | 'small'; children: ComponentChildren }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const outside = useRef(false);
+  useEffect(() => {
+    const d = ref.current!, from = document.activeElement as HTMLElement | null;
+    d.showModal();
+    return () => { d.close(); from?.focus?.(); };
+  }, []);
   return (
-    <div class="card">
-      {title && <h2>{title}</h2>}
-      <div class="grid">{children}</div>
-    </div>
+    <dialog
+      ref={ref} class={`modal ${size}`} aria-label={title}
+      onCancel={(e) => { if (e.target === ref.current) { e.preventDefault(); onClose(); } }}
+      onPointerDown={(e) => { outside.current = e.target === ref.current; }}
+      onClick={(e) => { if (outside.current && e.target === ref.current) onClose(); }}
+    >
+      <div class="modal-in" tabIndex={-1} autofocus>
+        <header><div><h2>{title}</h2>{hint && <p class="hint">{hint}</p>}</div><button type="button" class="icon" onClick={onClose} aria-label="Fermer"><Icon name="close" /></button></header>
+        <div class="modal-body">{children}</div>
+        {footer && <footer>{footer}</footer>}
+      </div>
+    </dialog>
+  );
+}
+
+/** Demande de confirmation. */
+export function Confirm({ title, text, label, onYes, onClose }: { title: string; text: ComponentChildren; label: string; onYes: () => void; onClose: () => void }) {
+  return (
+    <Modal title={title} size="small" onClose={onClose} footer={<><button type="button" class="btn l" onClick={onClose}>Garder</button><button type="button" class="btn red" onClick={() => { onClose(); onYes(); }}>{label}</button></>}>
+      <p>{text}</p>
+    </Modal>
   );
 }
 
@@ -120,420 +184,84 @@ export function Card({ title, children }: { title?: string; children: ComponentC
 
 type ListProps<T> = {
   items: T[];
-  onChange: (items: T[]) => void;
+  edit: Edit<T[]>;
   title: (item: T, i: number) => ComponentChildren;
-  meta?: (item: T) => ComponentChildren;
+  meta?: (item: T, i: number) => ComponentChildren;
   thumb?: (item: T) => string | undefined;
-  render: (item: T, update: (fn: (x: T) => void) => void, i: number) => ComponentChildren;
+  contain?: boolean;
+  render: (item: T, up: Edit<T>, i: number) => ComponentChildren;
   create: () => T;
   addLabel: string;
-  confirmDelete?: (item: T) => string;
-  startOpen?: number | null;
+  /** nom de l'élément dans les messages : « Avis supprimé » */ name: string;
+  empty?: string;
 };
 
-/** Liste d'éléments repliables, réordonnables (flèches) et supprimables. */
-export function ItemList<T>({ items, onChange, title, meta, thumb, render, create, addLabel, confirmDelete, startOpen = null }: ListProps<T>) {
-  const [open, setOpen] = useState<number | null>(startOpen);
-
+/** Liste d'éléments repliables, à réordonner avec les flèches. Une suppression s'annule. */
+export function ItemList<T>({ items, edit, title, meta, thumb, contain, render, create, addLabel, name, empty }: ListProps<T>) {
+  const { toast, undo } = useStore();
+  const [open, setOpen] = useState<number | null>(null);
   const move = (i: number, d: number) => {
     const j = i + d;
-    if (j < 0 || j >= items.length) return;
-    const next = items.slice();
-    [next[i], next[j]] = [next[j], next[i]];
-    onChange(next);
+    edit((l) => { [l[i], l[j]] = [l[j], l[i]]; });
     if (open === i) setOpen(j); else if (open === j) setOpen(i);
   };
   const remove = (i: number) => {
-    const msg = confirmDelete?.(items[i]) ?? 'Supprimer cet élément ?';
-    if (!confirm(msg)) return;
-    onChange(items.filter((_, k) => k !== i));
+    edit((l) => { l.splice(i, 1); }, `suppr-${Date.now()}`);
     setOpen(null);
+    toast(`${name} : supprimé`, 'ok', { label: 'Annuler', run: undo });
   };
-  const update = (i: number) => (fn: (x: T) => void) => {
-    const next = structuredClone(items);
-    fn(next[i]);
-    onChange(next);
-  };
-
   return (
     <div class="list">
+      {!items.length && empty && <p class="hint none">{empty}</p>}
       {items.map((item, i) => {
-        const t = thumb?.(item);
+        const t = thumb?.(item), on = open === i;
         return (
-          <div class={`list-item${open === i ? ' open' : ''}`} key={i}>
-            <div class="list-row">
-              <button type="button" class="list-toggle" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
+          <div class={`item${on ? ' open' : ''}`} key={i}>
+            <div class="item-row">
+              <button type="button" class="item-toggle" onClick={() => setOpen(on ? null : i)} aria-expanded={on}>
                 <span class="chev"><Icon name="chevron" size={16} /></span>
-                {thumb && <span class="list-thumb">{t && <img src={t} alt="" />}</span>}
-                <span class="list-title">{title(item, i)}</span>
-                {meta && <span class="list-meta">{meta(item)}</span>}
+                {thumb && <span class={`item-thumb${contain ? ' contain' : ''}`}>{t && <img src={t} alt="" loading="lazy" />}</span>}
+                <span class="item-title">{title(item, i)}</span>
+                {meta && <span class="item-meta">{meta(item, i)}</span>}
               </button>
-              <div class="list-actions">
-                <button type="button" class="icon" title="Monter" disabled={i === 0} onClick={() => move(i, -1)}><Icon name="up" size={15} /></button>
-                <button type="button" class="icon" title="Descendre" disabled={i === items.length - 1} onClick={() => move(i, 1)}><Icon name="down" size={15} /></button>
-                <button type="button" class="icon danger" title="Supprimer" onClick={() => remove(i)}><Icon name="trash" size={15} /></button>
-              </div>
+              <Moves i={i} n={items.length} move={(d) => move(i, d)} />
+              <button type="button" class="icon danger" title="Supprimer" aria-label="Supprimer" onClick={() => remove(i)}><Icon name="trash" size={16} /></button>
             </div>
-            {open === i && <div class="list-body">{render(item, update(i), i)}</div>}
+            {on && <div class="item-body">{render(item, (fn, tag) => edit((l) => { if (l[i]) fn(l[i]); }, tag), i)}</div>}
           </div>
         );
       })}
-      <button type="button" class="btn ghost add" onClick={() => { onChange([...items, create()]); setOpen(items.length); }}>
-        <Icon name="plus" size={16} />{addLabel}
+      <button type="button" class="btn add" onClick={() => { edit((l) => { l.push(create()); }); setOpen(items.length); }}><Icon name="plus" size={16} />{addLabel}</button>
+    </div>
+  );
+}
+
+export const Moves = ({ i, n, move, side }: { i: number; n: number; move: (d: number) => void; side?: boolean }) => (
+  <span class="moves">
+    <button type="button" class="icon" title={side ? 'Avancer' : 'Monter'} aria-label={side ? 'Avancer' : 'Monter'} disabled={i === 0} onClick={(e) => { e.stopPropagation(); move(-1); }}><Icon name={side ? 'left' : 'up'} size={16} /></button>
+    <button type="button" class="icon" title={side ? 'Reculer' : 'Descendre'} aria-label={side ? 'Reculer' : 'Descendre'} disabled={i === n - 1} onClick={(e) => { e.stopPropagation(); move(1); }}><Icon name={side ? 'chevron' : 'down'} size={16} /></button>
+  </span>
+);
+
+/** Vignette cliquable d'une galerie, d'une vidéo, d'un projet. La photo est montrée en entier. */
+export function Tile({ img, title, meta, badge, onOpen, i = 0, n = 1, move, film }: { img?: string; title: string; meta?: ComponentChildren; badge?: string; onOpen: () => void; i?: number; n?: number; move?: (d: number) => void; film?: boolean }) {
+  return (
+    <div class="tile">
+      <button type="button" class="tile-open" onClick={onOpen}>
+        <span class={`tile-img${film ? ' film' : ''}`}>{img ? <img src={img} alt="" loading="lazy" /> : <Icon name={film ? 'videos' : 'galleries'} size={22} />}{badge && <em>{badge}</em>}</span>
+        <b>{title}</b>
+        {meta && <small>{meta}</small>}
       </button>
+      {move && n > 1 && <Moves side i={i} n={n} move={move} />}
     </div>
   );
 }
+export const AddTile = ({ label, onClick }: { label: string; onClick: () => void }) => (
+  <div class="tile new"><button type="button" class="tile-open" onClick={onClick}><span class="tile-img"><Icon name="plus" size={22} /></span><b>{label}</b></button></div>
+);
 
-/* ---------- Photos ---------- */
-
-/**
- * aspect : format du cadre sur le site (photo unique, ou couverture = 1re photo d'une liste), utilisé par l'aperçu et le recadrage.
- * columns : pour une liste, réglage de la grille de la page (GRID dans lib/layout.ts) : l'aperçu reproduit exactement le site.
- */
-type PhotosProps = {
-  label?: string; photos: Photo[]; onChange: (p: Photo[]) => void; single?: boolean; hint?: string; aspect?: number; columns?: number;
-  /** Photo unique : aperçu en pleine largeur, boutons dessous (pour les cartes côte à côte). */
-  compact?: boolean;
-  /** Liste dont on choisit la couverture (galeries) : src de la photo choisie, sinon la 1re. */
-  coverSrc?: string;
-  onCover?: (src: string) => void;
-};
-
-/** Glisser-déposer de photos, réordonnables par glisser, avec compression automatique. */
-export function PhotoManager({ label = 'Photos', photos, onChange, single, hint, aspect, columns = GRID.gallery, compact, coverSrc, onCover }: PhotosProps) {
-  const { addFiles, imgUrl } = useStore();
-  const [picking, setPicking] = useState(false);
-  const [cropping, setCropping] = useState(false);
-  // Recadrage : la photo unique (couverture/fond), ou la 1re d'une liste (couverture de la galerie)
-  const coverIdx = Math.max(0, onCover ? photos.findIndex((p) => p.src === coverSrc) : 0);
-  const cropTarget = photos[coverIdx];
-  const cropAspect = aspect ?? (single ? ASPECT.pageBg : ASPECT.card);
-  const [waiting, setWaiting] = useState(0); // photos en cours de compression
-  const [over, setOver] = useState(false);
-  const [drag, setDrag] = useState<number | null>(null);
-  const input = useRef<HTMLInputElement>(null);
-
-  // Toujours la dernière version : les photos arrivent une à une pendant que tu continues à travailler
-  const latest = useRef({ photos, onChange });
-  latest.current = { photos, onChange };
-  const buffer = useRef<Photo[]>([]);
-  const flushTimer = useRef<number>();
-
-  const add = async (files: FileList | File[] | null) => {
-    if (!files?.length) return;
-    const list = Array.from(files).slice(0, single ? 1 : undefined);
-    setWaiting((n) => n + list.length);
-    let delivered = 0;
-    await addFiles(list, (p) => {
-      delivered++;
-      setWaiting((n) => Math.max(0, n - 1));
-      if (single) { latest.current.onChange([p]); return; }
-      // regroupe les photos prêtes au même moment, puis les ajoute à la liste la plus récente
-      buffer.current.push(p);
-      clearTimeout(flushTimer.current);
-      flushTimer.current = window.setTimeout(() => {
-        const add = buffer.current.splice(0);
-        const known = new Set(latest.current.photos.map((x) => x.src));
-        latest.current.onChange([...latest.current.photos, ...add.filter((x) => !known.has(x.src))]);
-      }, 30);
-    });
-    // fichiers illisibles (déjà signalés) : on retire leurs emplacements
-    setWaiting((n) => Math.max(0, n - (list.length - delivered)));
-  };
-
-  const reorder = (to: number) => {
-    if (drag === null || drag === to) return;
-    const next = photos.slice();
-    const [m] = next.splice(drag, 1);
-    next.splice(to, 0, m);
-    onChange(next);
-    setDrag(to);
-  };
-
-  const remove = (i: number) => onChange(photos.filter((_, k) => k !== i));
-
-  const tools = (p: Photo, i: number) => (
-    <>
-      {isPending(p) && <span class="pend" title="Ajoutée sur cet appareil, pas encore publiée">Non publiée</span>}
-      {i === coverIdx && !single && <span class="badge">Couverture</span>}
-      <span class="tile-tools">
-        {onCover && i !== coverIdx && <button type="button" class="tool" title="Choisir comme couverture" onClick={() => onCover(p.src)}><Icon name="creations" size={14} /></button>}
-        {i === coverIdx && <button type="button" class="tool" title={single ? 'Recadrer' : 'Recadrer la couverture'} onClick={() => setCropping(true)}><Icon name="crop" size={14} /></button>}
-        <button type="button" class="tool danger" title="Retirer" onClick={() => remove(i)}><Icon name="trash" size={14} /></button>
-      </span>
-    </>
-  );
-
-  const drop = (
-    <div
-      class={`drop${over ? ' over' : ''}`}
-      onClick={() => input.current?.click()}
-      onDragOver={(e) => { if (drag === null) { e.preventDefault(); setOver(true); } }}
-      onDragLeave={() => setOver(false)}
-      onDrop={(e) => { e.preventDefault(); setOver(false); if (drag === null) add(e.dataTransfer?.files ?? null); }}
-    >
-      <Icon name="upload" size={18} />
-      {waiting > 0
-        ? <span>Préparation de {waiting} photo{waiting > 1 ? 's' : ''}…{!single && ' tu peux en ajouter d’autres'}</span>
-        : <span>{single ? (photos.length ? 'Remplacer' : 'Ajouter une photo') : 'Glisse tes photos ici'} <u>ou parcourir</u></span>}
-      <input ref={input} type="file" accept="image/*" multiple={!single} hidden onChange={(e) => { add(e.currentTarget.files); e.currentTarget.value = ''; }} />
-    </div>
-  );
-  const library = <button type="button" class="btn ghost small lib-btn" onClick={() => setPicking(true)}><Icon name="library" size={14} />Photos du site</button>;
-  const modals = (
-    <>
-      {cropping && cropTarget && (
-        <Cropper
-          photo={cropTarget}
-          aspect={cropAspect}
-          onClose={() => setCropping(false)}
-          onSave={(crop) => {
-            const next = photos.slice();
-            next[coverIdx] = { ...cropTarget, crop };
-            if (!crop) delete next[coverIdx].crop;
-            onChange(next);
-            setCropping(false);
-          }}
-        />
-      )}
-      {picking && (
-        <PhotoPicker
-          single={single}
-          exclude={photos}
-          onClose={() => setPicking(false)}
-          onPick={(picked) => { onChange(single ? picked.slice(0, 1) : [...photos, ...picked]); setPicking(false); }}
-        />
-      )}
-    </>
-  );
-
-  // Photo unique : aperçu au format réel du cadre sur le site, boutons à côté (ou dessous en mode compact)
-  if (single) {
-    const p = photos[0];
-    return (
-      <div class={`field photos single-mgr${compact ? ' compact' : ' wide'}`}>
-        <span class="label">{label}</span>
-        <div class="single-row">
-          <figure
-            class={`single-photo${waiting ? ' loading' : ''}${!p && !waiting ? ' empty' : ''}`}
-            style={{ '--ar': String(cropAspect) } as any}
-            onClick={!p && !waiting ? () => input.current?.click() : undefined}
-          >
-            {p && !waiting && <img src={imgUrl(p)} alt="" style={cropCss(p.crop)} />}
-            {p && !waiting && tools(p, 0)}
-            {!p && !waiting && <Icon name="galleries" size={24} />}
-          </figure>
-          <div class="single-side">
-            {drop}
-            {library}
-            {hint && <span class="hint">{hint}</span>}
-          </div>
-        </div>
-        {modals}
-      </div>
-    );
-  }
-
-  return (
-    <div class="field wide photos">
-      <div class="photos-head">
-        <span class="label">{label} <em>{photos.length}</em></span>
-        {library}
-      </div>
-      {(photos.length > 0 || waiting > 0) && (
-        // même grille que le site (styles/photo-grid.css), mise à l'échelle de la largeur disponible
-        <div class="pgrid-scale" style={{ '--site-w': SITE_WIDTH, '--gap-n': GRID_GAP } as any}>
-          <div class="pgrid" style={{ '--rh-n': rowHeight(columns) } as any}>
-            {photos.map((p, i) => (
-              <figure
-                key={p.src}
-                draggable
-                class={`ptile${drag === i ? ' dragging' : ''}`}
-                style={{ '--r': ratio(p).toFixed(4) } as any}
-                onDragStart={(e) => { setDrag(i); e.dataTransfer!.effectAllowed = 'move'; }}
-                onDragEnter={() => reorder(i)}
-                onDragOver={(e) => e.preventDefault()}
-                onDragEnd={() => setDrag(null)}
-              >
-                <img src={imgUrl(p)} alt="" loading="lazy" draggable={false} />
-                {tools(p, i)}
-              </figure>
-            ))}
-            {Array.from({ length: waiting }, (_, i) => <figure key={`w${i}`} class="ptile loading" style={{ '--r': 1.5 } as any} />)}
-          </div>
-        </div>
-      )}
-      {drop}
-      {modals}
-      <span class="hint">
-        {hint ?? `Aperçu identique à la page du site. Glisse les vignettes pour changer l’ordre${onCover ? ' ; l’étoile choisit la couverture' : ' ; la première sert de couverture'}. `}
-        Photos compressées automatiquement (WebP, 2000 px max, sans données GPS).
-      </span>
-    </div>
-  );
-}
-
-/** Sections (titre + légende + photos) : utilisées par les créations et les projets. */
-export function SectionsEditor({ sections, onChange, columns, coverAspect }: { sections: { title: string; caption: string; photos: Photo[] }[]; onChange: (s: any[]) => void; columns: number; coverAspect?: number }) {
-  const { imgUrl } = useStore();
-  return (
-    <div class="field wide">
-      <span class="label">Sections de photos</span>
-      <ItemList
-        items={sections}
-        onChange={onChange}
-        title={(s) => s.title || 'Section sans titre'}
-        meta={(s) => `${s.photos.length} photo${s.photos.length > 1 ? 's' : ''}`}
-        thumb={(s) => (s.photos[0] ? imgUrl(s.photos[0]) : undefined)}
-        create={() => ({ title: 'Nouvelle section', caption: '', photos: [] })}
-        addLabel="Ajouter une section"
-        confirmDelete={(s) => `Supprimer la section « ${s.title} » et ses ${s.photos.length} photos ?`}
-        render={(s, up) => (
-          <div class="grid">
-            <Field label="Titre" value={s.title} onChange={(v) => up((x) => (x.title = v))} />
-            <Field label="Légende (optionnelle)" value={s.caption} onChange={(v) => up((x) => (x.caption = v))} />
-            <PhotoManager photos={s.photos} columns={columns} aspect={coverAspect} onChange={(p) => up((x) => (x.photos = p))} />
-          </div>
-        )}
-      />
-    </div>
-  );
-}
-
-/** Fenêtre de choix parmi les photos déjà présentes sur le site (galeries, projets, créations…). */
-function PhotoPicker({ single, exclude, onPick, onClose }: { single?: boolean; exclude: Photo[]; onPick: (p: Photo[]) => void; onClose: () => void }) {
-  const { content, imgUrl } = useStore();
-  const groups = photoLibrary(content);
-  const [group, setGroup] = useState<string>('');
-  const [q, setQ] = useState('');
-  const [sel, setSel] = useState<Photo[]>([]);
-  const taken = new Set(exclude.map((p) => p.src));
-
-  const shown = groups.filter((g) => (!group || g.label === group) && g.label.toLowerCase().includes(q.trim().toLowerCase()));
-  const total = shown.reduce((n, g) => n + g.photos.length, 0);
-  const isSel = (p: Photo) => sel.some((x) => x.src === p.src);
-  const click = (p: Photo) => {
-    if (single) return onPick([p]);
-    setSel(isSel(p) ? sel.filter((x) => x.src !== p.src) : [...sel, p]);
-  };
-
-  return (
-    <div class="picker-overlay" onClick={(e) => e.target === e.currentTarget && onClose()} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
-      <div class="picker" role="dialog" aria-label="Choisir une photo">
-        <header class="picker-head">
-          <div>
-            <h2>{single ? 'Choisir une photo' : 'Ajouter des photos du site'}</h2>
-            <p class="hint">{total} photo{total > 1 ? 's' : ''}{single ? ' · clique sur une photo pour la choisir' : ' · clique pour sélectionner'}</p>
-          </div>
-          <button type="button" class="icon" title="Fermer" onClick={onClose}><Icon name="close" size={16} /></button>
-        </header>
-        <div class="picker-filters">
-          <input type="search" placeholder="Rechercher une galerie, un projet…" value={q} onInput={(e) => setQ(e.currentTarget.value)} autoFocus />
-          <select value={group} onChange={(e) => setGroup(e.currentTarget.value)}>
-            <option value="">Toutes les provenances</option>
-            {groups.map((g) => <option value={g.label}>{g.label} ({g.photos.length})</option>)}
-          </select>
-        </div>
-        <div class="picker-body">
-          {shown.map((g) => (
-            <section>
-              <h3>{g.label} <em>{g.photos.length}</em></h3>
-              <div class="picker-grid">
-                {g.photos.map((p) => (
-                  <button type="button" class={`pick${isSel(p) ? ' on' : ''}${taken.has(p.src) ? ' taken' : ''}`} onClick={() => click(p)} title={taken.has(p.src) ? 'Déjà utilisée ici' : ''}>
-                    <img src={imgUrl(p)} alt="" loading="lazy" />
-                    {isSel(p) && <span class="check">✓</span>}
-                  </button>
-                ))}
-              </div>
-            </section>
-          ))}
-          {!shown.length && <p class="hint">Aucune photo ne correspond.</p>}
-        </div>
-        {!single && (
-          <footer class="picker-foot">
-            <button type="button" class="btn ghost" onClick={onClose}>Annuler</button>
-            <button type="button" class="btn primary" disabled={!sel.length} onClick={() => onPick(sel)}>Ajouter {sel.length || ''} photo{sel.length > 1 ? 's' : ''}</button>
-          </footer>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* ---------- Recadrage ---------- */
-
-type CropValue = { x: number; y: number; zoom: number };
-
-/** Même rendu que sur le site (cropStyle dans lib/media.ts). */
-export const cropCss = (c?: CropValue) =>
-  c ? { objectPosition: `${c.x}% ${c.y}%`, transformOrigin: `${c.x}% ${c.y}%`, scale: String(c.zoom) } : undefined;
-
-/** Recadrage non destructif : on choisit la zone visible (glisser) et le zoom ; l'original n'est pas modifié. */
-export function Cropper({ photo, aspect, onSave, onClose }: { photo: Photo; aspect: number; onSave: (c: CropValue | undefined) => void; onClose: () => void }) {
-  const { imgUrl } = useStore();
-  const [c, setC] = useState<CropValue>(photo.crop ?? { x: 50, y: 50, zoom: 1 });
-  const frame = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
-  const clamp = (v: number) => Math.min(100, Math.max(0, v));
-
-  const down = (e: PointerEvent) => {
-    try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch {}
-    drag.current = { px: e.clientX, py: e.clientY, x: c.x, y: c.y };
-  };
-  const move = (e: PointerEvent) => {
-    const d = drag.current, f = frame.current;
-    if (!d || !f) return;
-    const r = f.getBoundingClientRect();
-    // glisser l'image vers la droite montre davantage sa partie gauche
-    const k = 1.6 / c.zoom;
-    setC({ ...c, x: clamp(d.x - ((e.clientX - d.px) / r.width) * 100 * k), y: clamp(d.y - ((e.clientY - d.py) / r.height) * 100 * k) });
-  };
-  const up = () => (drag.current = null);
-
-  return (
-    <div class="picker-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div class="picker cropper" role="dialog" aria-label="Recadrer la photo">
-        <header class="picker-head">
-          <div>
-            <h2>Recadrer</h2>
-            <p class="hint">Fais glisser l'image pour choisir ce qui est visible, puis règle le zoom. La photo d'origine n'est pas modifiée.</p>
-          </div>
-          <button type="button" class="icon" title="Fermer" onClick={onClose}><Icon name="close" size={16} /></button>
-        </header>
-        <div class="crop-stage">
-          <div
-            ref={frame}
-            class="crop-frame"
-            // largeur calculée à partir de la hauteur max : le cadre garde exactement le format du site
-            style={{ aspectRatio: String(aspect), width: `min(100%, calc(62vh * ${aspect}))` }}
-            onPointerDown={down as any}
-            onPointerMove={move as any}
-            onPointerUp={up}
-            onPointerCancel={up}
-          >
-            <img src={imgUrl(photo, false)} alt="" draggable={false} style={cropCss(c)} />
-            <span class="crop-grid" aria-hidden="true" />
-          </div>
-        </div>
-        <footer class="picker-foot crop-foot">
-          <label class="crop-zoom">
-            <span>Zoom</span>
-            <input type="range" min="1" max="3" step="0.01" value={c.zoom} onInput={(e) => setC({ ...c, zoom: Number(e.currentTarget.value) })} />
-            <b>{Math.round(c.zoom * 100)} %</b>
-          </label>
-          <button type="button" class="btn ghost" onClick={() => setC({ x: 50, y: 50, zoom: 1 })}>Réinitialiser</button>
-          <button type="button" class="btn ghost" onClick={onClose}>Annuler</button>
-          <button
-            type="button"
-            class="btn primary"
-            onClick={() => onSave(c.x === 50 && c.y === 50 && c.zoom === 1 ? undefined : { x: Math.round(c.x * 10) / 10, y: Math.round(c.y * 10) / 10, zoom: Math.round(c.zoom * 100) / 100 })}
-          >
-            Valider le cadrage
-          </button>
-        </footer>
-      </div>
-    </div>
-  );
+/** Titre d'une page. Tant qu'elle n'est pas en ligne, son adresse suit le titre. */
+export function rename(x: { title: string; slug: string }, title: string, others: string[], published: boolean) {
+  if (!published && (x.slug.startsWith('nouve') || x.slug.replace(/-\d+$/, '') === slugify(x.title).replace(/-\d+$/, ''))) x.slug = freeSlug(others, title, 'nouvelle-page');
+  x.title = title;
 }

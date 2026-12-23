@@ -1,0 +1,13 @@
+---
+// Miniature d'un film : un clic l'ouvre sur le site (lib/film.ts), rien n'est chargé depuis YouTube avant.
+import { watch, ytThumb } from '../lib/media';
+interface Props { id: string; title: string; info?: string; caption?: string; n?: number; link?: boolean }
+const { id, title, info = '', caption, n = 0 } = Astro.props;
+---
+<a class="it gp" style="--r:1.778" href={watch(id)} target="_blank" rel="noopener" data-yt={id} data-title={title} data-info={info} aria-label={`Voir le film : ${title}`}>
+  <span><span class="ph yt" style={`--r:1.778;--p:#2b2d31;--n:${n}`}>
+    <img src={await ytThumb(id)} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    <svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor" /></svg>
+  </span></span>
+  {caption && <span class="cap"><b>{caption}</b></span>}
+</a>

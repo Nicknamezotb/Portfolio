@@ -1,135 +1,168 @@
 ---
+// Demander un devis : le formulaire, comment ça se passe, les questions fréquentes.
 import Base from '../layouts/Base.astro';
-import Backdrop from '../components/Backdrop.astro';
-import { content, single, url } from '../lib/media';
+import { content, plain, rich, services, texts, typo, url } from '../lib/media';
 import { encodeEmail } from '../lib/email';
-const { settings, services } = content;
+const { settings, home } = content;
+const { steps, note } = content.services;
 const action = settings.formspreeId ? `https://formspree.io/f/${settings.formspreeId}` : '';
-const offers = (services?.items ?? []).map((s) => s.title);
+const code = encodeEmail(settings.email);
+const faq = home.faq.filter((f) => f.q.trim() && f.a.trim());
+const jsonLd = faq.length ? [{
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+}] : [];
 ---
-<Base title="Demander un devis" description={`Demander un devis à ${settings.name}, ${settings.role.toLowerCase()} : événements, entreprises, interviews, aftermovies.`}>
-  <Backdrop photo={single(content.pageBgs?.contact ?? null)} />
-  <div class="wrap">
-    <header class="page-head">
-      <h1 class="display">Parlons de votre projet</h1>
-      <span class="mono">Devis gratuit</span>
-    </header>
-
-    <div class="layout">
-      <!-- Sur téléphone : texte, puis formulaire, puis e-mail et réseaux (le formulaire arrive vite) -->
-      <div class="intro">
-        <p class="lede">Décrivez-moi votre projet en quelques lignes : je vous réponds rapidement avec un devis adapté.</p>
-        <p class="mono facts">{[services?.note, settings.zone].filter(Boolean).join(' · ')}</p>
-      </div>
-      <aside class="more">
-        <span class="mono">Ou directement</span>
-        <button type="button" class="email" data-copy-email data-e={encodeEmail(settings.email)}><span class="ce-label">Copier mon adresse e-mail</span></button>
-        <ul>
-          {settings.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener" class="link-arrow">{s.label} <span>↗</span></a></li>)}
-        </ul>
-      </aside>
-
-      <form id="contact" action={action} method="POST" data-e={encodeEmail(settings.email)}>
-        <div class="row">
-          <label><span class="mono">Nom</span><input name="name" autocomplete="name" required /></label>
-          <label><span class="mono">Entreprise <i>(facultatif)</i></span><input name="company" autocomplete="organization" /></label>
-        </div>
-        <div class="row stack">
-          <label><span class="mono">E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label><span class="mono">Téléphone <i>(facultatif)</i></span><input name="phone" type="tel" autocomplete="tel" /></label>
-        </div>
-        {offers.length > 0 && (
-          <label><span class="mono">Prestation</span>
-            <select name="service" required>
-              <option value="" disabled selected>Choisir…</option>
-              {offers.map((o) => <option value={o}>{o}</option>)}
-              <option value="Autre">Autre</option>
-            </select>
-          </label>
-        )}
-        <div class="row">
-          <label><span class="mono">Date <i>(facultatif)</i></span><input name="date" placeholder="ex. 14 mars 2027" /></label>
-          <label><span class="mono">Lieu <i>(facultatif)</i></span><input name="place" placeholder="ex. Paris 11e" /></label>
-        </div>
-        <label><span class="mono">Votre projet</span><textarea name="message" rows="5" required placeholder="Type d'événement, nombre de personnes, durée, ce que vous attendez…"></textarea></label>
-        <input type="hidden" name="_subject" value="Demande de devis depuis le portfolio" />
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-        <button type="submit" class="btn send">Envoyer la demande <span aria-hidden="true">→</span></button>
-        <p class="status" role="status" aria-live="polite"></p>
-        <p class="privacy">Vos informations servent uniquement à répondre à votre demande. <a href={url('/mentions-legales')}>En savoir plus</a></p>
-      </form>
+<Base title="Demander un devis" bareFooter jsonLd={jsonLd} description="Demander un devis à Quentin Girard, photographe et vidéaste à Paris : événements d'entreprise, reportages, interviews, aftermovies. Réponse par e-mail.">
+  <section class="hd dv" data-nav>
+    <div>
+      <h1 class="big">Demander un devis</h1>
+      <p class="lead">{typo(texts.devis)}</p>
+      {note && <p class="mt">{typo(note)}</p>}
+      <button type="button" class="lk" data-copy-email data-e={code}><span class="ce-label">Copier mon e-mail</span></button>
     </div>
-  </div>
+    <form id="devis" action={action || undefined} method="POST" data-e={code}>
+      <fieldset>
+        <legend>Vous cherchez</legend>
+        <div class="ch">
+          {services.map((s) => <label><input type="checkbox" name="service" value={s.title} data-id={s.id} /><span>{typo(s.short || s.title)}</span></label>)}
+          <label><input type="checkbox" name="service" value="Autre" /><span>Autre chose</span></label>
+        </div>
+      </fieldset>
+      <div class="duo">
+        <label><span>Quand&nbsp;?</span><input class="f" name="date" placeholder="14 mars" /></label>
+        <label><span>Où&nbsp;?</span><input class="f" name="place" placeholder="Paris, Lyon" /></label>
+      </div>
+      <label><span>Votre projet</span><textarea class="f" name="message" required placeholder="Nombre d'invités, durée, usage des images"></textarea></label>
+      <div class="duo s">
+        <label><span>Votre nom</span><input class="f" name="name" autocomplete="name" required /></label>
+        <label><span>Votre e-mail</span><input class="f" name="email" type="email" inputmode="email" autocomplete="email" required /></label>
+        <label><span>Téléphone <small>facultatif</small></span><input class="f" name="phone" type="tel" autocomplete="tel" /></label>
+        <label><span>Entreprise <small>facultatif</small></span><input class="f" name="company" autocomplete="organization" /></label>
+      </div>
+      <input type="hidden" name="_subject" value="Demande de devis depuis le portfolio" />
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true" />
+      <p class="ctas"><button class="btn">Envoyer la demande</button><span class="mt">Vos informations servent uniquement à vous répondre. <a class="u" href={url('/mentions-legales')}>En savoir plus</a></span></p>
+      <p class="er" id="etat" role="alert"></p>
+    </form>
+  </section>
+
+  {steps.length > 0 && (
+    <section class="sec st" data-nav>
+      <h2 class="mid">Comment ça se passe</h2>
+      <ol>{steps.map((s, i) => <li class="rv" style={`transition-delay:${i * 90}ms`}><h3 class="sub">{typo(s.title)}</h3><p>{typo(s.text)}</p></li>)}</ol>
+    </section>
+  )}
+
+  {faq.length > 0 && (
+    <section class="sec faq" data-nav id="questions">
+      <h2 class="mid">Questions fréquentes</h2>
+      <div>
+        {faq.map((f) => (
+          <details>
+            <summary class="sub">{typo(f.q)}<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg></summary>
+            <p set:html={rich(f.a)} />
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
-  .layout {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: 'intro form' 'more form'; grid-template-rows: auto 1fr;
-    gap: 0 clamp(40px, 7vw, 112px);
-  }
-  .intro { grid-area: intro; }
-  .more { grid-area: more; }
-  form { grid-area: form; }
-  .lede { margin-top: 0; }
-  .facts { margin: 0 0 20px; }
-  .more > .mono { display: block; margin-bottom: 4px; }
-  .email {
-    display: inline-block; font: inherit; font-size: clamp(16px, 1.4vw, 18px); color: inherit; background: none; cursor: pointer;
-    border: 0; border-bottom: 1px solid var(--line); padding: 0 0 4px; margin: 4px 0 28px; transition: color .3s, border-color .3s;
-  }
-  .email:hover { color: var(--accent); border-color: var(--accent); }
-  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 20px; }
-  form { display: grid; gap: 24px; }
-  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  label { display: grid; gap: 8px; min-width: 0; }
-  input, textarea, select { width: 100%; min-width: 0; }
-  label i { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--dim); }
-  input, textarea, select {
-    font: inherit; font-size: 16px; /* 16 px : l'iPhone ne zoome pas en touchant un champ */ color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line);
-    padding: 6px 0 10px; border-radius: 0; resize: vertical; transition: border-color .3s;
-  }
-  select { appearance: none; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center; }
-  select:invalid { color: var(--dim); }
-  option { color: initial; }
-  input::placeholder, textarea::placeholder { color: var(--dim); }
-  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
-  .hp { position: absolute; left: -9999px; }
-  .send { justify-self: start; }
-  .send:disabled { opacity: .5; cursor: wait; }
-  .status { margin: 0; min-height: 1.5em; font-size: 14px; color: var(--muted); }
-  .privacy { margin: -12px 0 0; font-size: 12px; color: var(--dim); }
-  .privacy a { text-decoration: underline; text-underline-offset: 2px; }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'form' 'more'; grid-template-rows: auto; }
-    .more { margin-top: 48px; }
-  }
-  @media (max-width: 560px) {
-    .page-head h1 { font-size: 44px; }
-    .lede { font-size: 15px; margin-bottom: 8px; }
+  .dv { padding-bottom: var(--y); grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
+  .dv > div:first-child { display: grid; gap: 12px; justify-items: start; }
+  form { display: grid; gap: 22px; max-width: 980px; color-scheme: light; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend, label > span { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 8px; display: block; }
+  small { font-size: 14px; font-weight: 400; opacity: .76; margin-left: 4px; }
+  .ch { display: flex; flex-wrap: wrap; gap: 7px; }
+  .ch label { position: relative; }
+  .ch input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .ch span { display: grid; place-items: center; min-height: 42px; padding: 0 14px; margin: 0; font-size: 15.5px; font-weight: 500; background: #fff; color: #131417; box-shadow: inset 0 0 0 1px #d3d4d2; border-radius: 3px; transition: background .2s, color .2s, box-shadow .2s; }
+  .ch label:hover span { box-shadow: inset 0 0 0 1px #131417; }
+  .ch :checked + span { background: var(--blue); color: var(--on-blue, #fff); box-shadow: none; }
+  .ch :focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 14px; }
+  /* 16 px : l'iPhone ne zoome pas quand on touche un champ */
+  .f { width: 100%; min-height: 48px; border: 0; box-shadow: inset 0 0 0 1px #d3d4d2; border-radius: 3px; background: #fff; color: #131417; font: 400 16px/1.45 'Archivo Variable', sans-serif; padding: 11px 14px; transition: box-shadow .2s; }
+  .f::placeholder { color: #6b6e74; opacity: 1; }
+  .f:hover { box-shadow: inset 0 0 0 1px #131417; }
+  .f:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--blue); }
+  textarea.f { min-height: 112px; resize: vertical; field-sizing: content; display: block; }
+  form :global(.er) { font-size: 14.5px; font-weight: 500; color: #a8261b; }
+  form :global(label .er) { display: block; margin-top: 6px; }
+  .er:empty { display: none; }
+  form :global(.bad .f) { box-shadow: inset 0 0 0 2px #a8261b; }
+  .btn[aria-busy='true'] { opacity: .7; pointer-events: none; }
+  .u { text-decoration: underline; text-underline-offset: 3px; }
+  .dv :global(.ok) { display: grid; gap: 10px; background: #fff; color: #131417; padding: clamp(20px, 2.4vw, 34px); border-radius: 3px; max-width: 980px; outline: 0; }
+  .st { background: color-mix(in srgb, var(--pap) 95%, #000); display: grid; gap: clamp(18px, 2vw, 30px); }
+  .st ol { counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 48px); }
+  .st li { counter-increment: s; }
+  .st h3::before { content: counter(s) '. '; }
+  .st li p { margin-top: 4px; font-size: 15.5px; opacity: .8; }
+  .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 14px clamp(24px, 3.4vw, 60px); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; }
+  .faq details:first-child summary { padding-top: 2px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { flex: none; margin-top: 2px; transition: transform .35s var(--ease); }
+  .faq [open] summary svg { transform: rotate(45deg); }
+  .faq details p { padding: 0 48px 14px 0; max-width: 46em; font-size: 15.5px; }
+  @media (max-width: 700px) {
+    .st ol, .faq { grid-template-columns: minmax(0, 1fr); }
+    .st ol { gap: 14px; }
+    .st li p { font-size: 15px; }
+    .faq details p { padding-right: 0; }
+    .dv { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     form { gap: 18px; }
-    .row { gap: 14px; }
-    .row.stack { grid-template-columns: 1fr; gap: 18px; }
-    .email { margin-bottom: 20px; }
+    .duo { gap: 18px 10px; }
+    .duo.s { grid-template-columns: minmax(0, 1fr); }
+    form .btn { width: 100%; }
+    .dv > div:first-child .lk { display: none; }
   }
 </style>
 
 <script>
-  import { decodeEmail, initCopyEmail } from '../lib/email';
-  initCopyEmail();
-  const form = document.getElementById('contact') as HTMLFormElement;
-  const status = form.querySelector('.status')!;
-  const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  import { $, $$ } from '../lib/dom';
+  import { decodeEmail } from '../lib/email';
+  const form = $<HTMLFormElement>('#devis')!, state = $('#etat')!, button = $<HTMLButtonElement>('.btn', form)!;
   const email = decodeEmail(form.dataset.e!);
+  form.noValidate = true; // les messages ci-dessous remplacent ceux du navigateur
 
-  // Lien « Demander un devis » d'une offre (page Services) : prestation déjà choisie
+  // « Demander un devis » depuis une prestation : elle est déjà cochée
   const wanted = new URLSearchParams(location.search).get('service');
-  const select = form.querySelector<HTMLSelectElement>('select[name=service]');
-  if (wanted && select && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+  const box = $$<HTMLInputElement>('input[name=service]', form).find((i) => wanted && (i.dataset.id === wanted || i.value === wanted));
+  if (box) box.checked = true;
 
-  const LABELS: Record<string, string> = { company: 'Entreprise', phone: 'Téléphone', service: 'Prestation', date: 'Date', place: 'Lieu' };
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const MISSING: Record<string, string> = { message: 'Quelques mots sur votre projet, et je peux vous répondre.', name: 'Il manque votre nom.', email: "J'ai besoin de votre e-mail pour vous répondre." };
+  const problem = (f: Field) => (!f.value.trim() ? MISSING[f.name] : f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()) ? 'Il manque quelque chose dans cette adresse.' : '');
+  const check = (f: Field) => {
+    const label = f.closest('label')!, text = problem(f), id = `er-${f.name}`;
+    let note = $(`#${id}`);
+    if (!note) { note = document.createElement('span'); note.className = 'er'; note.id = id; label.append(note); f.setAttribute('aria-describedby', id); }
+    note.textContent = text;
+    note.hidden = !text;
+    label.classList.toggle('bad', !!text);
+    f.setAttribute('aria-invalid', String(!!text));
+    return !text;
+  };
+  const required = $$<HTMLInputElement>('[required]', form);
+  required.forEach((f) => {
+    f.addEventListener('blur', () => { if (f.value) check(f); });
+    f.addEventListener('input', () => { if (f.closest('.bad')) check(f); });
+  });
+
+  const LABELS: Record<string, string> = { service: 'Prestation', date: 'Date', place: 'Lieu', company: 'Entreprise', phone: 'Téléphone' };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const wrong = required.filter((f) => !check(f));
+    if (wrong.length) { wrong[0].focus(); return; }
     const data = new FormData(form);
+    const picked = data.getAll('service').join(', ');
+    data.delete('service');
+    if (picked) data.set('service', picked);
     // Pas de Formspree configuré : on ouvre la messagerie avec la demande préremplie.
     if (!form.getAttribute('action')) {
       const details = Object.entries(LABELS).map(([k, l]) => (data.get(k) ? `${l} : ${data.get(k)}` : '')).filter(Boolean).join('\n');
@@ -138,17 +171,24 @@ const offers = (services?.items ?? []).map((s) => s.title);
       location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       return;
     }
-    btn.disabled = true;
-    status.textContent = 'Envoi…';
+    button.setAttribute('aria-busy', 'true');
+    button.textContent = 'Envoi en cours';
+    state.textContent = '';
     try {
       const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error();
-      form.reset();
-      status.textContent = 'Merci, votre demande est bien envoyée. Je vous réponds rapidement.';
+      if (!res.ok) throw new Error(String(res.status));
+      const done = document.createElement('div');
+      done.className = 'ok';
+      done.tabIndex = -1;
+      done.setAttribute('role', 'status');
+      done.innerHTML = '<h2 class="mid">Merci, votre demande est arrivée</h2><p>Je vous réponds par e-mail.</p>';
+      form.replaceWith(done);
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ block: 'center' });
     } catch {
-      status.textContent = `L'envoi a échoué. Vous pouvez m'écrire directement à ${email}.`;
-    } finally {
-      btn.disabled = false;
+      state.textContent = `L'envoi n'a pas marché. Votre texte est toujours là : réessayez, ou écrivez-moi à ${email}.`;
+      button.removeAttribute('aria-busy');
+      button.textContent = 'Envoyer la demande';
     }
   });
 </script>

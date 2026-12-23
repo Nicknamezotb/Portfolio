@@ -1,0 +1,12 @@
+---
+import { content, url } from '../lib/media';
+interface Props { sizes: string; now?: boolean }
+const { sizes, now = false } = Astro.props;
+const p = content.about.photo;
+---
+{p && (
+  <span class:list={['ph', { rv: !now }]} style={`--r:${(p.w / p.h).toFixed(4)};--p:#262628`}>
+    <img class:list={{ now }} src={url(p.thumb)} srcset={`${url(p.thumb)} ${Math.round(720 * p.w / p.h)}w, ${url(p.src)} ${p.w}w`} sizes={sizes}
+      alt={p.alt || `${content.settings.name} en train de photographier`} width={p.w} height={p.h} loading={now ? 'eager' : 'lazy'} decoding="async" />
+  </span>
+)}

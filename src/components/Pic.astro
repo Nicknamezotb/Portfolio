@@ -1,0 +1,27 @@
+---
+// Une photo entière, jamais coupée. Avec « open », un clic l'ouvre en grand (le parent porte data-vw="nom").
+import type { Photo } from '../lib/types';
+import { ratio, url } from '../lib/media';
+import { tone } from '../lib/tone';
+interface Props {
+  photo: Photo; alt?: string; open?: boolean; label?: string;
+  /** place dans la rangée : les photos se dévoilent dans l'ordre */ n?: number;
+  /** visible dès l'arrivée sur la page */ now?: boolean;
+  /** grande photo, même sur téléphone */ big?: boolean;
+  /** place prise sur ordinateur, pour choisir la bonne taille de fichier */ sizes?: string;
+  class?: string;
+}
+const { photo, alt = '', open = false, label, n = 0, now = false, big = false, sizes, class: cls } = Astro.props;
+const r = ratio(photo), thumb = Math.round(720 * Math.min(1, r));
+const Tag = open ? 'a' : 'span';
+// Téléphone : la vignette suffit (720 px, deux fois la place prise) ; la grande est chargée quand on ouvre la photo
+const phone = `(max-width: 760px) ${Math.floor(239 * Math.min(1, r))}px`;
+const place = (big ? '' : `${phone}, `) + (sizes ?? `clamp(${Math.round(r * 190)}px, ${(r * 17.2).toFixed(1)}vw, ${Math.round(r * 290)}px)`);
+---
+<Tag
+  class:list={['ph', cls]} style={`--r:${r};--p:${await tone(photo)};--n:${n}`} data-l={url(photo.src)}
+  href={open ? url(photo.src) : undefined} aria-label={open ? label ?? `Ouvrir la photo ${n + 1}` : undefined}
+><img
+  class:list={{ now }} src={url(photo.thumb)} srcset={`${url(photo.thumb)} ${thumb}w, ${url(photo.src)} ${photo.w}w`} sizes={place}
+  alt={alt} width={photo.w} height={photo.h} loading={now ? 'eager' : 'lazy'} fetchpriority={now ? 'high' : undefined} decoding="async"
+/></Tag>

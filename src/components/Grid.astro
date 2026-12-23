@@ -1,0 +1,16 @@
+---
+// Galerie complète. Le petit script juste après les photos range les rangées avant le premier affichage : rien ne saute.
+import type { Photo } from '../lib/types';
+import { altOf } from '../lib/media';
+import { layGallery } from '../lib/grid-layout';
+import Pic from './Pic.astro';
+interface Props { photos: Photo[]; name: string; first?: boolean }
+const { photos, name, first = false } = Astro.props;
+const lay = `(${layGallery.toString()})(document.currentScript.previousElementSibling,innerWidth<760?0:1)`;
+---
+<div class="gal" data-vw={name}>
+  {photos.map((p, i) => (
+    <Pic class="gf" photo={p} open now={first && i < 3} n={i} alt={altOf(p, name, i)} label={`Ouvrir la photo ${i + 1}`} sizes="440px" />
+  ))}
+</div>
+<script is:inline set:html={lay}></script>

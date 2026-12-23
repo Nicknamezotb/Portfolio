@@ -1,80 +1,57 @@
 ---
+// Une campagne ou une création visuelle : texte, images, clip. Page sombre : beaucoup de logos sont blancs sur fond transparent.
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
-import PhotoGrid from '../../components/PhotoGrid.astro';
-import { GRID } from '../../lib/layout';
-import VideoEmbed from '../../components/VideoEmbed.astro';
-import { content, url, photos, cover, isPro } from '../../lib/media';
+import Band from '../../components/Band.astro';
+import Grid from '../../components/Grid.astro';
+import Strip from '../../components/Strip.astro';
+import { content, isPro, rich, typo, url } from '../../lib/media';
 
 export function getStaticPaths() {
   return content.creations.map((c) => {
-    const same = content.creations.filter((x) => isPro(x) === isPro(c));
-    const i = same.indexOf(c);
+    const same = content.creations.filter((x) => isPro(x) === isPro(c)), i = same.indexOf(c);
     return { params: { slug: c.slug }, props: { c, next: same[(i + 1) % same.length] } };
   });
 }
 const { c, next } = Astro.props;
-const backdrop = cover(c.sections.flatMap((s) => s.photos), c.slug);
-// Retour : la page Créations si elle liste des créations pro, sinon les projets personnels
-const back = isPro(c) || !content.creations.some(isPro) ? { href: '/creations', label: 'Créations' } : { href: '/perso', label: 'Projets personnels' };
+const pro = isPro(c);
+const back = pro ? { href: '/#autres', label: 'Prestations' } : { href: '/perso#campagnes', label: 'Projets perso' };
+const sections = c.sections.filter((s) => s.photos.length);
+const org = c.org.replace(/\s+—\s+/g, ', ');
 ---
-<Base back={back.href} title={c.title} description={`${c.title}, ${c.org} ${c.year} : ${c.work}.`}>
-  <Backdrop photo={backdrop} />
-  <div class="wrap">
-    <header class="page-head">
-      <a href={url(back.href)} class="mono back">← {back.label}</a>
-      <h1 class="display">{c.title}</h1>
-    </header>
-
-    <div class="intro">
-      <dl class="specs">
-        {c.org && <div><dt class="mono">Structure</dt><dd>{c.org}</dd></div>}
-        {c.year && <div><dt class="mono">Année</dt><dd>{c.year}</dd></div>}
-        {c.work && <div><dt class="mono">Réalisations</dt><dd>{c.work}</dd></div>}
-      </dl>
-      <p class="lede">{c.text}</p>
+<Base title={c.title} section={pro ? 'Prestations' : 'Projets perso'} color="#20222b" image="perso" description={`${c.title}, ${org} ${c.year} : ${c.work}.`}>
+  <header class="hd" data-nav>
+    <div class="bar">
+      <div>
+        <a class="back" href={url(back.href)}>{back.label}</a>
+        <h1 class="big">{c.title}</h1>
+        <p class="lead" set:html={rich(c.text)} />
+      </div>
     </div>
-
-    {c.sections.map((s, i) => {
-      const list = photos(s.photos, `${c.slug}-${i}`, 4);
-      return list.length > 0 && (
-        <section class="section">
-          <div class="section-title">
-            <h2 class="display">{s.title}</h2>
-            {s.caption && <span class="mono">{s.caption}</span>}
-          </div>
-          <PhotoGrid photos={list} label={`${c.title}, ${s.title}`} columns={GRID.creation} />
-        </section>
-      );
-    })}
-
-    {c.video?.youtube && (
-      <section class="section">
-        <div class="section-title">
-          <h2 class="display">{c.video.title || 'Vidéo'}</h2>
-          {c.video.credit && <span class="mono">{c.video.credit}</span>}
-        </div>
-        <VideoEmbed id={c.video.youtube} title={c.video.title || c.title} />
-      </section>
-    )}
-
-    {next.slug !== c.slug && (
-      <a href={url(`/creations/${next.slug}`)} class="next">
-        <span class="mono">Projet suivant</span>
-        <span class="display">{next.title} →</span>
-      </a>
-    )}
-  </div>
+    <dl>
+      {[['Structure', org], ['Année', c.year], ['Réalisations', c.work]].filter(([, v]) => v).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </header>
+  {sections.map((s) => (
+    <section class="serie" data-nav>
+      <div class="bar"><h2 class="mid">{typo(s.title)}</h2>{s.caption && <p class="mt">{typo(s.caption)}</p>}</div>
+      <Grid photos={s.photos} name={`${c.title}, ${s.title}`} />
+    </section>
+  ))}
+  {c.video?.youtube && (
+    <Band class="clip" color="#16181f" title={typo(c.video.title.replace(/\s+—\s+/g, ', ') || 'Vidéo')} meta={c.video.credit}>
+      <Strip id="clip" name={c.title} photos={[]} film={{ id: c.video.youtube, title: c.video.title.replace(/\s+—\s+/g, ', ') || c.title, info: c.video.credit }} options={{ scale: 1.15 }} />
+    </Band>
+  )}
+  {next.slug !== c.slug && <p class="suite"><a class="lk" href={url(`/creations/${next.slug}`)}>{`À voir ensuite : ${next.title}`}</a></p>}
 </Base>
 
 <style>
-  .intro { display: grid; grid-template-columns: 1fr 1.8fr; gap: clamp(28px, 5vw, 80px); }
-  .specs { margin: 0; display: grid; gap: 16px; align-content: start; }
-  dt { margin-bottom: 2px; }
-  dd { margin: 0; }
-  .lede { margin: 0; }
-  .next { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-top: clamp(36px, 6vh, 80px); }
-  .next .display { font-size: clamp(32px, 4vw, 52px); transition: color .3s; }
-  .next:hover .display { color: var(--accent); }
-  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } }
+  dl { display: flex; flex-wrap: wrap; gap: 10px clamp(24px, 3vw, 44px); font-size: 15px; margin-top: 6px; }
+  dt { opacity: .76; font-size: 14px; }
+  dd { font-weight: 500; }
+  .serie { padding: clamp(14px, 1.4vw, 22px) 0; }
+  .serie .bar { padding: 0 var(--g) clamp(12px, 1.2vw, 18px); }
+  .serie :global(.gal) { --gg: clamp(14px, 1.6vw, 26px); }
+  :global(.clip) { margin-top: var(--y); }
+  .suite { padding: clamp(24px, 2.4vw, 36px) var(--g) var(--y); }
 </style>

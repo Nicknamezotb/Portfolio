@@ -2,17 +2,24 @@ import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 
 // URL finale : https://quentingirard.fr (domaine perso, fichier public/CNAME)
-// Avec un domaine perso (ex. quentingirard.fr) : site: 'https://quentingirard.fr' et base: '/'.
 export default defineConfig({
   site: 'https://quentingirard.fr',
   base: '/',
   trailingSlash: 'ignore',
   integrations: [preact()],
-  // Anciennes adresses Adobe Portfolio -> nouvelles pages
+  devToolbar: { enabled: false },
+  // Anciennes adresses → nouvelles pages (aucun lien partagé ne doit casser)
   redirects: {
-    '/projets-video-1': '/video',
-    '/work': '/photo',
-    '/autres': '/creations',
+    // site d'avant décembre 2026 : tout est maintenant sur l'accueil, par prestation
+    '/services': '/#prestations',
+    '/photo': '/#prestations',
+    '/video': '/#aftermovies',
+    '/creations': '/perso#campagnes',
+    '/projets': '/perso',
+    // Adobe Portfolio
+    '/projets-video-1': '/#aftermovies',
+    '/work': '/#prestations',
+    '/autres': '/perso#campagnes',
     '/projet-mp': '/projets/machu-picchu',
     '/machu-picchu': '/projets/machu-picchu',
     '/soirees-afterworks-isep': '/photo/afterworks',

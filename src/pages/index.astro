@@ -1,525 +1,236 @@
 ---
-// Accueil (structure inspirée de studio.benevolence.fr, 2026-12-08) :
-// photos qui défilent → prestations en cartes → photographie (mosaïque) → showreel → clients → avis
-// → projet à la une → à propos + chiffres → questions fréquentes. L'appel « Travaillons ensemble » est dans le pied de page.
+// Accueil : une photo plein écran avec le nom, qui je suis, les clients, puis une bande de couleur par prestation.
 import Base from '../layouts/Base.astro';
-import Clients from '../components/Clients.astro';
-import PhotoGrid from '../components/PhotoGrid.astro';
-import VideoEmbed from '../components/VideoEmbed.astro';
-import { content, url, cover, single, ytThumb, cropStyle, rich, isPro, anchor, paragraphs } from '../lib/media';
-import type { Photo } from '../lib/media';
+import Band from '../components/Band.astro';
+import Links, { type LinkItem } from '../components/Links.astro';
+import Numbers from '../components/Numbers.astro';
+import Portrait from '../components/Portrait.astro';
+import Works from '../components/Works.astro';
+import { content, looseWorks, personalFilms, ratio, SAND, services, texts, trips, typo, url, worksOf } from '../lib/media';
+import { focus, openings, openingSet } from '../lib/opening-images';
 
-const { settings, home, projects, services, about } = content;
-const side = home.heroSide === 'right' ? 'right' : 'left';
-// « Assombrissement » de la photo derrière le texte (réglage de l'admin, 0–100) : dégradé sombre, net, sans flou
-const shade = Math.min(100, Math.max(0, home.heroOpacity ?? 55)) / 100;
+const { settings, home, clients, legal } = content;
 const [first, ...rest] = settings.name.trim().split(/\s+/);
 
-// Photos qui défilent (sinon la photo d'accueil seule, sinon une photo de démo)
-const slides = (home.heroSlides ?? [])
-  .filter((s) => s.photo)
-  .map((s) => ({ pic: single(s.photo)!, caption: s.caption }));
-if (!slides.length) {
-  const pic = single(home.heroPhoto) ?? cover([], 'hero');
-  if (pic) slides.push({ pic, caption: home.heroCaption });
-}
+// Même condition que dans le style ci-dessous : écran en hauteur (téléphone, tablette debout)
+const TALL = '(max-width: 900px) and (max-aspect-ratio: 13/10), (max-aspect-ratio: 1/1)';
+const slides = openings.map((o) => {
+  const wide = o.wide ?? o.tall!, tall = o.tall ?? o.wide!;
+  return {
+    ...o, wide, tall, href: url(o.link), color: o.color || '#1b1c1f', wideSet: openingSet(wide, 'wide'), tallSet: openingSet(tall, 'tall'),
+    style: `--a:${focus(wide)};--b:${focus(tall)};--za:${wide.crop?.zoom ?? 1};--zb:${tall.crop?.zoom ?? 1}`,
+  };
+});
+// Taille réelle de la photo quand elle remplit l'écran : c'est souvent la hauteur qui commande
+const wideSizes = (r: number) => `max(100vw, ${Math.round(r * 100)}vh)`;
+const tallSizes = (r: number) => `calc(max(100vw, ${Math.round(r * 100)}vh) * .75)`;
 
-// Prestations : exemple en image seulement s'il existe (jamais de photo sans rapport)
-const offers = (services?.items ?? []).map((s) => ({
-  ...s,
-  pic: s.photo ? single(s.photo) : s.youtube ? ({ src: ytThumb(s.youtube) } as Photo) : null,
-}));
+const loose = looseWorks();
+const reviews = home.reviews.filter((r) => r.text.trim());
+const journeys = trips(), films = personalFilms().flatMap((c) => c.items).filter((v) => !v.link);
+const personal: LinkItem[] = [
+  ...journeys.map((t) => ({ title: t.title, href: t.href, photo: t.photos.find((p) => ratio(p) > 1.2) ?? t.photos[0] })),
+  ...films.map((v) => ({ title: v.title, film: v.youtube, info: v.subtitle })),
+];
 
-const showcase = (home.showcase?.photos ?? []).map((p) => single(p)!).filter(Boolean);
-const reel = home.showreel?.youtube ? home.showreel : null;
-const social = (re: RegExp) => settings.socials.find((s) => re.test(s.label))?.url;
-const instagram = social(/insta/i);
-const youtube = social(/youtube/i);
-
-const reviews = (home.reviews ?? []).filter((r) => r.text);
-const stats = (home.stats ?? []).filter((s) => s.value.trim());
-const faq = (home.faq ?? []).filter((f) => f.q && f.a);
-const aboutPic = single(about?.photo ?? null);
-const aboutText = paragraphs(about?.text ?? '').slice(0, 2);
-
-const featured = projects.find((p) => p.slug === home.featured) ?? projects[0];
-const featuredImg: { src?: string; thumb: string } | null | undefined =
-  featured && (single(featured.cover) ?? (featured.youtube ? { thumb: ytThumb(featured.youtube) } : cover([], featured.slug)));
-const featuredPro = featured ? isPro(featured) : true;
-
-// Numéros des sections (01, 02…) : seulement celles qui s'affichent, dans l'ordre de la page
-const pad = (n: number) => String(n).padStart(2, '0');
-const shown = { offers: offers.length > 0, photo: showcase.length > 0, reel: !!reel, reviews: reviews.length > 0, about: aboutText.length > 0, faq: faq.length > 0 };
-const order = (Object.keys(shown) as (keyof typeof shown)[]).filter((k) => shown[k]);
-const num = (k: keyof typeof shown) => pad(order.indexOf(k) + 1);
-
-// Questions fréquentes lisibles par Google (résultats enrichis)
-const faqLd = faq.length
-  ? JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    }).replace(/</g, '\\u003c')
-  : '';
+// Fiche « entreprise » lue par Google
+const address = legal.address.match(/^(.*?),\s*(\d{5})\s+(.+)$/);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ProfessionalService',
+  name: `${settings.name}, photographe et vidéaste`, url: Astro.site?.href, description: home.tagline,
+  image: new URL(url('/og/accueil.jpg'), Astro.site).href, logo: new URL(url('/logo.svg'), Astro.site).href, areaServed: 'FR', priceRange: 'Sur devis',
+  ...(address ? { address: { '@type': 'PostalAddress', streetAddress: address[1], postalCode: address[2], addressLocality: address[3], addressCountry: 'FR' } } : {}),
+  sameAs: settings.socials.map((s) => s.url),
+  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+}];
 ---
-<Base bodyClass="home">
-  <!-- ---------- Photos qui défilent en fondu, texte blanc sur dégradé sombre ---------- -->
-  <section class:list={['hero', `side-${side}`, { bare: !slides.length }]} style={`--shade:${shade}`} data-slides>
-    {slides.map((s, i) => (
-      <img
-        class:list={['hero-bg', { on: i === 0 }]} src={s.pic.src} style={cropStyle(s.pic)} alt=""
-        width={s.pic.w} height={s.pic.h} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async"
-      />
-    ))}
-    <div class="shade" aria-hidden="true"></div>
-
-    <div class="hero-inner wrap">
-      <div class="hero-text">
-        <p class="mono kicker a1">{settings.role}</p>
-        <h1 class="display a2">{first}{rest.length > 0 && <> {rest.join(' ')}</>}</h1>
-        {home.tagline && <p class="tagline a3">{home.tagline}</p>}
-        <div class="hero-actions a4">
-          <a href={url('/contact')} class="btn light">Demander un devis</a>
-          <a href="#prestations" class="hero-link">Découvrir <span>↓</span></a>
-        </div>
-      </div>
+<Base over={slides.length > 0} jsonLd={jsonLd}>
+  {slides.length > 0 && (
+    <Fragment slot="head">
+      <link rel="preload" as="image" media={TALL} imagesrcset={slides[0].tallSet} imagesizes={tallSizes(ratio(slides[0].tall))} fetchpriority="high" />
+      <link rel="preload" as="image" media="(min-width: 900.02px) and (min-aspect-ratio: 1001/1000), (min-aspect-ratio: 1301/1000)" imagesrcset={slides[0].wideSet} imagesizes={wideSizes(ratio(slides[0].wide))} fetchpriority="high" />
+    </Fragment>
+  )}
+  <section class:list={['he', { nue: !slides.length }]} id="ouverture" data-nav data-fond={slides[0]?.color} style={slides[0] && `--c:${slides[0].color}`} aria-label={settings.name}>
+    <div class="ra">
+      {slides.map((s, i) => (
+        <picture class="s" hidden={i > 0} style={s.style} data-fond={s.color} data-title={typo(s.title)} data-link={s.href}>
+          <source media={TALL} srcset={s.tallSet} sizes={tallSizes(ratio(s.tall))} width={s.tall.w} height={s.tall.h} />
+          <img src={url(s.wide.src)} srcset={s.wideSet} sizes={wideSizes(ratio(s.wide))} width={s.wide.w} height={s.wide.h} alt={s.wide.alt || s.title} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} decoding={i ? 'async' : 'sync'} />
+        </picture>
+      ))}
     </div>
-
-    <!-- Compteur façon viseur : 01 / 04, barre qui avance, légende en petites lettres -->
-    {(slides.length > 1 || slides[0]?.caption) && (
-      <div class="finder a4">
+    <div class="nm">
+      <p>{home.kicker}</p>
+      <h1 aria-label={settings.name}><span aria-hidden="true"><i>{first}</i></span>{rest.length > 0 && <span aria-hidden="true"><i>{rest.join(' ')}</i></span>}</h1>
+    </div>
+    {slides.length > 0 && (
+      <div class="co">
         {slides.length > 1 && (
-          <div class="finder-row">
-            <p class="count" aria-live="polite"><b>01</b><span> / {pad(slides.length)}</span></p>
-            <div class="arrows">
-              <button type="button" data-step="-1" aria-label="Photo précédente">←</button>
-              <button type="button" data-step="1" aria-label="Photo suivante">→</button>
-            </div>
-          </div>
+          <Fragment>
+            <button type="button" class="ar" aria-label="Mettre en pause"></button>
+            <div class="pt">{slides.map((s, i) => <button type="button" class:list={{ on: !i }} aria-label={`Voir la série ${s.title}`} aria-current={String(!i) as 'true' | 'false'}><i></i></button>)}</div>
+          </Fragment>
         )}
-        {slides.length > 1 && <div class="bar" aria-hidden="true"><span></span></div>}
-        <div class="caps">
-          {slides.map((s, i) => s.caption && <p class:list={['caption', { on: i === 0 }]} data-i={i}>{s.caption}</p>)}
-        </div>
+        <a href={slides[0].href}>{typo(slides[0].title)}</a>
       </div>
     )}
   </section>
 
-  <!-- ---------- Prestations ---------- -->
-  {offers.length > 0 && (
-    <section id="prestations" class="wrap block">
-      <div class="head reveal">
-        <p class="mono kick">{num('offers')} · Prestations</p>
-        <h2 class="display">Ce que je peux faire pour vous</h2>
-        {services.intro && <p class="lede">{services.intro}</p>}
-      </div>
-      <!-- Liste de grands titres ; la photo d'exemple (s'il y en a une) apparaît au survol -->
-      <ol class="rows">
-        {offers.map((s, i) => (
-          <li class="reveal" style={`--i:${i % 4}`}>
-            <a href={url(`/services#${anchor(s.title)}`)} class:list={['row', { 'has-pic': s.pic }]}>
-              <span class="mono num">{pad(i + 1)}</span>
-              <span class="display title">{s.title}</span>
-              <span class="row-text">{s.text}</span>
-              <span class="thumb">{s.pic && <img src={s.pic.src} style={cropStyle(s.pic)} alt="" loading="lazy" />}</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <div class="quote reveal">
+  <section class="sec pap qi" id="moi" data-nav>
+    <Portrait sizes="(max-width: 900px) 46vw, 20vw" />
+    <div class="tx">
+      <p class="mid rv" style="transition-delay:.1s">{typo(home.intro)}</p>
+      <a class="lk" href={url('/a-propos')}>En savoir plus sur moi</a>
+    </div>
+    <Numbers />
+  </section>
+
+  {clients.length > 0 && (
+    <section class="cf" data-nav>
+      <h2>Ils m'ont fait confiance</h2>
+      <div class="def">
         <div>
-          <p class="display">Un projet en tête ?</p>
-          {(services.note || settings.zone) && <p class="mono">{[services.note, settings.zone].filter(Boolean).join(' · ')}</p>}
-        </div>
-        <a href={url('/contact')} class="btn">Demander un devis</a>
-      </div>
-    </section>
-  )}
-
-  <!-- ---------- Photographie : mosaïque choisie dans l'admin ---------- -->
-  {showcase.length > 0 && (
-    <section class="wrap block">
-      <div class="head reveal">
-        <p class="mono kick">{num('photo')} · Photo</p>
-        <h2 class="display">Mes photos</h2>
-        {home.showcase.text && <p class="lede">{home.showcase.text}</p>}
-      </div>
-      <div class="reveal"><PhotoGrid photos={showcase} label="Photo de Quentin Girard" columns={4} /></div>
-      <div class="actions reveal">
-        <a href={url('/photo')} class="btn">Voir toutes les photos</a>
-        {instagram && <a href={instagram} target="_blank" rel="noopener" class="btn ghost"><span>Mon Instagram</span></a>}
-      </div>
-    </section>
-  )}
-
-  <!-- ---------- Showreel : bandeau sombre ---------- -->
-  {reel && (
-    <section class="reel-band">
-      <div class="wrap reel">
-        <div class="head reveal">
-          <p class="mono kick">{num('reel')} · Vidéo</p>
-          <h2 class="display">{reel.title || 'Showreel'}</h2>
-          {reel.text && <p class="lede">{reel.text}</p>}
-        </div>
-        <div class="reel-video reveal"><VideoEmbed id={reel.youtube} title={reel.title || 'Showreel'} /></div>
-        <div class="actions reveal">
-          <a href={url('/video')} class="btn light">Voir toutes les vidéos</a>
-          {youtube && <a href={youtube} target="_blank" rel="noopener" class="btn ghost"><span>Ma chaîne YouTube</span></a>}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <div class="wrap clients-wrap"><Clients /></div>
-
-  <!-- ---------- Avis (masqué tant qu'il n'y en a pas) ---------- -->
-  {reviews.length > 0 && (
-    <section class="wrap block">
-      <div class="head reveal">
-        <p class="mono kick">{num('reviews')} · Avis</p>
-        <h2 class="display">Ce qu'ils en disent</h2>
-      </div>
-      <div class="reviews">
-        {reviews.map((r, i) => (
-          <figure class="review reveal" style={`--i:${i % 3}`}>
-            <blockquote>{r.text}</blockquote>
-            <figcaption>
-              <strong>{r.name}</strong>
-              {r.role && <span>{r.role}</span>}
-              {r.service && <span class="mono">{r.service}</span>}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {featured && (
-    <section class="wrap featured">
-      <a href={url(`/projets/${featured.slug}`)} class="feat reveal">
-        {featuredImg && <img class="feat-img" src={featuredImg.src ?? featuredImg.thumb} style={cropStyle(featuredImg as any)} alt="" loading="lazy" />}
-        <div class="feat-text">
-          <p class="mono">{featuredPro ? 'À la une' : 'Projet personnel'}{featured.kicker && ` · ${featured.kicker}`}</p>
-          <h3 class="display">{featured.title}</h3>
-          <p class="feat-intro" set:html={rich(featured.intro.split(/\n\s*\n/)[0])} />
-          <span class="mono more">Voir le projet <span>→</span></span>
-        </div>
-        {(featured.place || featured.date) && <p class="mono feat-meta">{[featured.place, featured.date].filter(Boolean).join(' · ')}</p>}
-      </a>
-    </section>
-  )}
-
-  <!-- ---------- À propos + chiffres ---------- -->
-  {aboutText.length > 0 && (
-    <section class="wrap block about">
-      {aboutPic && <div class="about-pic reveal"><img src={aboutPic.src} style={cropStyle(aboutPic)} alt={aboutPic.alt || ''} loading="lazy" /></div>}
-      <div class="about-text reveal" style="--i:1">
-        <p class="mono kick">{num('about')} · À propos</p>
-        <h2 class="display">{about.title}</h2>
-        {aboutText.map((t) => <p set:html={rich(t)} />)}
-        <a href={url('/a-propos')} class="link-arrow">En savoir plus sur mon parcours <span>→</span></a>
-      </div>
-      {stats.length > 0 && (
-        <ul class="stats">
-          {stats.map((s, i) => (
-            <li class="reveal" style={`--i:${i}`}><span class="display">{s.value}</span><span class="mono">{s.label}</span></li>
+          {[0, 1, 2, 3].map((k) => (
+            <span aria-hidden={k ? 'true' : undefined}>
+              {clients.filter((c) => c.logo).map((c) => <img src={url(c.logo!.src)} alt={k ? '' : c.name} width={c.logo!.w} height={c.logo!.h} class:list={{ mono: c.mono }} loading="lazy" decoding="async" />)}
+            </span>
           ))}
-        </ul>
-      )}
+        </div>
+      </div>
     </section>
   )}
 
-  <!-- ---------- Questions fréquentes ---------- -->
-  {faq.length > 0 && (
-    <section class="wrap block faq">
-      <div class="head reveal">
-        <p class="mono kick">{num('faq')} · Questions</p>
-        <h2 class="display">Questions fréquentes</h2>
-        <p class="lede">Tarifs, déplacements, déroulement et livraison.</p>
-      </div>
-      <div class="faq-list reveal">
-        {faq.map((f) => (
-          <details>
-            <summary>{f.q}<span class="plus" aria-hidden="true"></span></summary>
-            <div class="answer"><p>{f.a}</p></div>
-          </details>
+  <section class="sec pt0 pap" id="prestations" data-nav>
+    <h2 class="big">Prestations</h2>
+    <nav aria-label="Prestations">{services.map((s) => <a href={`#${s.id}`}>{s.short || s.title}</a>)}</nav>
+  </section>
+  {services.map((s) => {
+    const works = worksOf(s.id), link = { href: `/contact?service=${s.id}`, label: 'Demander un devis', short: 'Devis' };
+    return works.length
+      ? <Band id={s.id} color={s.color} title={s.title} text={s.text} link={link}><Works id={`w-${s.id}`} works={works} /></Band>
+      : <Band id={s.id} color={s.color} title={s.title} text={s.text} link={link} />;
+  })}
+  {loose.length > 0 && <Band id="autres" color="#d8dadc" title="Autres travaux"><Works id="w-autres" works={loose} /></Band>}
+
+  {reviews.length > 0 && (
+    <section class="sec pap av" data-nav id="avis">
+      <h2 class="mid">Ce qu'ils en disent</h2>
+      <ul>
+        {reviews.map((r) => (
+          <li class="rv"><blockquote>{typo(r.text)}</blockquote><p><b>{r.name}</b>{(r.role || r.service) && <span class="mt">{[r.role, r.service].filter(Boolean).join(', ')}</span>}</p></li>
         ))}
-      </div>
-      <script type="application/ld+json" set:html={faqLd} />
+      </ul>
     </section>
+  )}
+
+  {personal.length > 0 && (
+    <Band id="perso" color={SAND} title="Et mes projets perso" text={texts.persoHome} link={{ href: '/perso', label: 'Tout voir' }}>
+      <Links id="w-perso" items={personal} options={{ min: Math.min(4, personal.length), phone: 5 }} />
+    </Band>
   )}
 </Base>
 
-<script>
-  // Défilement des photos d'accueil : fondu toutes les 6 s, compteur 01 / 04 et flèches, pause quand l'onglet est caché.
-  const hero = document.querySelector<HTMLElement>('[data-slides]');
-  const imgs = hero ? [...hero.querySelectorAll<HTMLElement>('.hero-bg')] : [];
-  if (hero && imgs.length > 1) {
-    const caps = [...hero.querySelectorAll<HTMLElement>('.caption')];
-    const count = hero.querySelector('.count b')!;
-    const bar = hero.querySelector<HTMLElement>('.bar span')!;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = 0;
-    let timer = 0;
-    const show = (n: number) => {
-      cur = (n + imgs.length) % imgs.length;
-      imgs.forEach((im, i) => im.classList.toggle('on', i === cur));
-      caps.forEach((c) => c.classList.toggle('on', Number(c.dataset.i) === cur));
-      count.textContent = String(cur + 1).padStart(2, '0');
-      // La barre repart de zéro à chaque photo
-      bar.classList.remove('run');
-      void bar.offsetWidth;
-      if (!still) {
-        bar.classList.add('run');
-        clearTimeout(timer);
-        timer = window.setTimeout(() => show(cur + 1), 6000);
-      }
-    };
-    hero.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.step))));
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) clearTimeout(timer);
-      else show(cur);
-    });
-    show(0);
-  }
-
-  // Questions fréquentes : une seule réponse ouverte à la fois
-  const items = [...document.querySelectorAll<HTMLDetailsElement>('.faq details')];
-  items.forEach((d) => d.addEventListener('toggle', () => { if (d.open) items.forEach((o) => o !== d && (o.open = false)); }));
-</script>
-
 <style>
-  /* Bleu éclairci, lisible sur photo et sur fond sombre */
-  .hero, .reel-band { --accent-light: color-mix(in srgb, var(--accent) 55%, #fff); }
+  /* ---------- Ouverture ---------- */
+  .he {
+    --nl: min(9vw, 17svh); /* taille du nom */
+    position: relative; height: 100svh; min-height: 330px; overflow: hidden;
+    display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; column-gap: 40px;
+    padding: calc(var(--nav) + 8px) var(--g) 26px; background: var(--c, #1b1c1f); color: #f3f3f1; transition: background 1.3s;
+  }
+  .ra { position: absolute; inset: 0; }
+  /* deux ombres, juste derrière le menu et derrière le nom : le texte se lit sur n'importe quelle photo */
+  .ra::after {
+    content: ''; position: absolute; inset: 0; z-index: 3;
+    background: linear-gradient(#000a, #0000 clamp(120px, 24%, 200px)), linear-gradient(0deg, #000a, #0000 max(46%, var(--nl) * 2.6 + 175px));
+  }
+  .s { position: absolute; inset: 0; }
+  .s[hidden] { display: none; }
+  .s img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--a); scale: var(--za); transform-origin: var(--a); }
+  .nm { position: relative; z-index: 4; align-self: end; display: grid; gap: calc(.06 * var(--nl)); margin-bottom: calc(-.13 * var(--nl)); }
+  .nm h1 { font: 640 var(--nl)/.98 'Inter Variable', sans-serif; letter-spacing: -.052em; margin-left: -.045em; display: flex; gap: .22em; }
+  .nm h1 span { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.02em; }
+  .nm h1 i { display: block; font-style: normal; animation: monte 1s var(--ease) .08s backwards; }
+  .nm h1 span + span i { animation-delay: .19s; }
+  @keyframes monte { from { transform: translateY(105%); } }
+  .nm p { font-size: clamp(17px, 1.5vw, 24px); font-weight: 500; }
+  .co { position: relative; z-index: 4; align-self: end; display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 500; margin-bottom: -8px; white-space: nowrap; }
+  .co a { padding: 8px 0; }
+  .co a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pt, .ar { display: none; }
+  :global(.js) .pt { display: flex; }
+  .pt button { padding: 12px 3px; }
+  .pt i { display: block; width: 20px; height: 3px; background: #fff6; position: relative; overflow: hidden; }
+  .pt i::after { content: ''; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+  .on i::after { transform: scaleX(1); animation: avance 6.5s linear; }
+  .he:global(.pa) .on i::after { animation: none; }
+  @keyframes avance { from { transform: scaleX(0); } }
+  :global(.js) .ar { width: 34px; height: 34px; display: grid; place-items: center; margin-left: -6px; }
+  .nue { background: var(--pap); color: var(--ink); }
+  .nue .ra::after { display: none; }
 
-  /* ---------- Accueil : photos plein écran sous la barre transparente ---------- */
-  .hero {
-    position: relative; height: 100svh; min-height: 600px; overflow: hidden;
-    display: flex; align-items: flex-end; background: #111; color: #fff;
+  /* Écran en hauteur : la photo en portrait, le nom en bas */
+  @media (max-width: 900px) and (max-aspect-ratio: 13/10), (max-aspect-ratio: 1/1) {
+    .he { --nl: min(14vw, 10svh); grid-template: none / minmax(0, 1fr); align-content: end; gap: 10px; padding: calc(var(--nav) + 6px) var(--g) 12px; }
+    .ra::after { background: linear-gradient(#000a, #0000 170px), linear-gradient(0deg, #000b, #0000 max(58%, 460px)); }
+    .s img { object-position: var(--b); scale: var(--zb); transform-origin: var(--b); }
+    .nm { gap: 8px; margin-bottom: 12px; }
+    .nm h1 { line-height: .9; }
+    .nm h1 span { padding-bottom: .17em; margin-bottom: -.1em; }
+    .nm p { order: 2; font-size: 17px; }
+    .co { margin: 0; }
   }
-  /* Arrivée : la photo s'ouvre comme un diaphragme (cercle qui s'agrandit sur fond noir), une fois au chargement */
-  .hero-bg, .shade { animation: iris 1.15s cubic-bezier(.7, 0, .25, 1) backwards; }
-  @keyframes iris { from { clip-path: circle(4% at 50% 48%); } to { clip-path: circle(75% at 50% 48%); } }
-  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s var(--ease-out); }
-  .hero-bg.on { opacity: 1; }
-  /* Dégradé sombre côté texte + bas de l'image + haut (sous la barre) : lisible, sans flou */
-  .shade {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(to bottom, rgb(0 0 0 / .42) 0, rgb(0 0 0 / 0) 150px),
-      linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)) 0%, rgb(0 0 0 / 0) 55%),
-      linear-gradient(to right, rgb(0 0 0 / calc(var(--shade) * .55)) 0%, rgb(0 0 0 / 0) 60%);
-  }
-  .side-right .shade {
-    background:
-      linear-gradient(to bottom, rgb(0 0 0 / .42) 0, rgb(0 0 0 / 0) 150px),
-      linear-gradient(to top, rgb(0 0 0 / calc(var(--shade) * .75)) 0%, rgb(0 0 0 / 0) 55%),
-      linear-gradient(to left, rgb(0 0 0 / calc(var(--shade) * .55)) 0%, rgb(0 0 0 / 0) 60%);
+  @media (max-width: 700px) and (max-aspect-ratio: 13/10) {
+    .he { --nl: min(21vw, 12.5svh); }
+    .nm h1 { flex-direction: column; gap: 0; }
   }
 
-  .hero-inner { position: relative; z-index: 2; display: flex; padding-bottom: clamp(44px, 9vh, 100px); }
-  .side-right .hero-inner { justify-content: flex-end; }
-  .hero-text { max-width: 620px; }
-  .side-right .hero-text { text-align: right; }
-  .kicker { margin: 0 0 18px; color: rgb(255 255 255 / .85); text-shadow: var(--photo-shadow); }
-  .hero h1 {
-    font-family: var(--name-font); font-weight: var(--name-weight); letter-spacing: var(--name-ls); font-size-adjust: none;
-    font-size: clamp(54px, 7.4vw, 112px); line-height: 1; margin-left: -0.04em; text-shadow: var(--photo-shadow);
-  }
-  .tagline { margin: 22px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; max-width: 34ch; color: rgb(255 255 255 / .92); text-shadow: var(--photo-shadow); }
-  .side-right .tagline { margin-left: auto; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
-  .side-right .hero-actions { justify-content: flex-end; }
-  .hero-link {
-    font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-    color: #fff; text-shadow: var(--photo-shadow); padding-bottom: 3px; border-bottom: 1px solid rgb(255 255 255 / .5); transition: border-color .3s;
-  }
-  .hero-link:hover { border-color: #fff; }
-  /* Entrée du texte : fondu avec une petite montée, en cascade, une fois le diaphragme ouvert */
-  .a1, .a2, .a3, .a4 { animation: rise .9s var(--ease-out) both; animation-delay: .55s; }
-  .a2 { animation-delay: .63s; } .a3 { animation-delay: .71s; } .a4 { animation-delay: .79s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+  /* ---------- Qui je suis ---------- */
+  .qi { display: grid; grid-template-columns: clamp(200px, 20vw, 340px) minmax(0, 1fr) auto; gap: 24px clamp(20px, 2.4vw, 44px); align-items: end; }
+  .tx { display: grid; gap: 14px; align-self: center; padding-right: clamp(0px, 5vw, 110px); }
+  .tx .mid { font-family: inherit; font-size: clamp(22px, 1.95vw, 30px); line-height: 1.3; font-stretch: 104%; font-weight: 500; letter-spacing: -.015em; max-width: 33em; text-wrap: pretty; }
 
-  /* Compteur façon viseur, en bas du côté opposé au texte */
-  .finder {
-    position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(44px, 9vh, 100px); width: 220px;
-    display: grid; gap: 10px; color: #fff; text-shadow: var(--photo-shadow);
-    font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em;
-  }
-  .side-right .finder { right: auto; left: var(--gutter); }
-  .finder-row { display: flex; align-items: center; justify-content: space-between; }
-  .count { margin: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .count b { font-weight: 600; font-size: 15px; }
-  .count span { color: rgb(255 255 255 / .6); }
-  .arrows { display: flex; gap: 4px; }
-  .arrows button {
-    width: 34px; height: 34px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; font-size: 15px; line-height: 1;
-    color: #fff; background: rgb(255 255 255 / .14); transition: background .3s, color .3s;
-  }
-  .arrows button:hover { background: #fff; color: #111; }
-  .bar { height: 2px; background: rgb(255 255 255 / .3); overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--accent-light); transform: scaleX(0); transform-origin: left; }
-  .bar span.run { animation: fill 6s linear forwards; }
-  @keyframes fill { to { transform: none; } }
-  .caps { display: grid; }
-  .caption {
-    grid-area: 1 / 1; margin: 0; font-size: 11px; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / .9);
-    opacity: 0; transform: translateY(6px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
-  }
-  .caption.on { opacity: 1; transform: none; transition-delay: .25s; }
-  .hero.bare { height: 70svh; background: var(--raised); color: var(--text); }
+  /* ---------- Clients ---------- */
+  .cf { background: #fff; color: #131417; display: flex; align-items: center; gap: clamp(20px, 2.4vw, 44px); padding: 20px 0 20px var(--g); }
+  .cf h2 { flex: none; font-weight: 600; font-size: 15px; }
+  .def { overflow: hidden; flex: 1; -webkit-mask: linear-gradient(90deg, #0000, #000 40px, #000 calc(100% - 40px), #0000); mask: linear-gradient(90deg, #0000, #000 40px, #000 calc(100% - 40px), #0000); }
+  .def > div { display: flex; width: max-content; animation: defile 46s linear infinite; }
+  .def:hover > div { animation-play-state: paused; }
+  .def span { display: flex; align-items: center; gap: clamp(44px, 5vw, 92px); padding-right: clamp(44px, 5vw, 92px); }
+  .def img { height: 28px; width: auto; max-width: none; }
+  .def .mono { filter: brightness(0); }
+  @keyframes defile { to { transform: translateX(-25%); } }
 
-  /* ---------- Blocs : surtitre numéroté en bleu, titre, texte ---------- */
-  .block { padding-top: clamp(72px, 12vh, 140px); scroll-margin-top: 40px; }
-  .head { max-width: 680px; margin-bottom: clamp(28px, 4vw, 48px); }
-  .kick { margin: 0 0 14px; color: var(--accent); font-weight: 600; }
-  .head h2 { font-size: clamp(38px, 4.2vw, 60px); }
-  .head .lede { margin: 18px 0 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 36px); }
-  .more span { display: inline-block; margin-left: 6px; transition: transform .4s var(--ease-out); }
-
-  /* ---------- Prestations : liste de grands titres, photo d'exemple au survol ---------- */
-  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .row {
-    display: grid; grid-template-columns: 44px minmax(0, 6fr) minmax(0, 5fr) 132px 28px; align-items: center; gap: 0 clamp(16px, 2.4vw, 36px);
-    min-height: 104px; padding: 14px clamp(14px, 1.6vw, 22px); border-radius: var(--radius);
-    transition: background .35s var(--ease-out);
-  }
-  .row .num { color: var(--accent); font-weight: 600; }
-  .row .title { font-size: clamp(26px, 2.6vw, 40px); transition: color .35s var(--ease-out); }
-  .row-text { font-size: 14.5px; line-height: 1.6; color: color-mix(in srgb, var(--text) 72%, var(--bg)); }
-  .thumb { aspect-ratio: 3 / 2; border-radius: 3px; overflow: hidden; opacity: 0; transform: translateX(-10px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .arrow { font-size: 18px; color: var(--accent); transition: transform .35s var(--ease-out); }
-  .row:hover { background: var(--raised); }
-  .row:hover .title { color: var(--accent); }
-  .row:hover .arrow { transform: translateX(5px); }
-  .row.has-pic:hover .thumb { opacity: 1; transform: none; }
-  /* Écran tactile (pas de survol) : les exemples sont toujours visibles */
-  @media (hover: none) { .thumb { opacity: 1; transform: none; } }
-  .quote {
-    margin-top: clamp(16px, 2vw, 24px);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
-    padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 40px);
-    border-radius: var(--radius); background: var(--accent); color: #fff;
-  }
-  .quote .display { font-size: clamp(28px, 2.6vw, 38px); }
-  .quote .mono { margin: 8px 0 0; color: rgb(255 255 255 / .78); }
-  .quote .btn { background: #fff; color: #111; }
-  .quote .btn:hover { background: var(--ink); color: var(--on-ink); }
-
-  /* ---------- Showreel : bandeau sombre ---------- */
-  .reel-band { margin-top: clamp(72px, 12vh, 140px); background: var(--ink); color: var(--on-ink); }
-  .reel { padding-block: clamp(64px, 11vh, 120px); }
-  .reel-band .mono { color: color-mix(in srgb, var(--on-ink) 62%, var(--ink)); }
-  .reel-band .kick { color: var(--accent-light); }
-  .reel-band .lede { color: color-mix(in srgb, var(--on-ink) 80%, var(--ink)); }
-  .reel-video { border-radius: var(--radius); overflow: hidden; }
-
-  /* ---------- Logos clients ---------- */
-  .clients-wrap { padding-block: clamp(64px, 10vh, 110px) 0; }
+  /* ---------- Prestations ---------- */
+  .pt0 { padding-block: clamp(34px, 3.4vw, 54px) clamp(20px, 2vw, 30px); display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; justify-content: space-between; }
+  .pt0 nav { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: 15.5px; font-weight: 500; }
+  .pt0 nav a { padding: 6px 0; }
+  .pt0 nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
   /* ---------- Avis ---------- */
-  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(16px, 2vw, 28px); }
-  .review { margin: 0; padding: 26px; border-radius: var(--radius); background: var(--raised); display: flex; flex-direction: column; gap: 20px; }
-  .review blockquote { margin: 0; font-size: 15px; line-height: 1.65; }
-  .review figcaption { margin-top: auto; display: grid; gap: 3px; font-size: 14px; }
-  .review figcaption span:not(.mono) { color: var(--muted); }
-  .review figcaption .mono { margin-top: 6px; font-size: 11px; color: var(--accent); }
+  .av { display: grid; gap: clamp(18px, 2vw, 30px); }
+  .av ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
+  .av li { display: grid; gap: 12px; align-content: start; max-width: 40em; }
+  .av blockquote { margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+  .av b { font-weight: 600; margin-right: 10px; }
 
-  /* ---------- À la une : photo nette, texte blanc sur dégradé sombre ---------- */
-  .featured { padding-top: clamp(72px, 12vh, 140px); }
-  .feat { position: relative; display: block; overflow: hidden; border-radius: var(--radius); height: min(64svh, 600px); min-height: 420px; background: #111; color: #fff; }
-  .feat-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .feat::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .2) 50%, transparent 75%), linear-gradient(to right, rgb(0 0 0 / .35), transparent 60%);
+  @media (max-width: 900px) {
+    .qi { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 18px 20px; }
+    .tx { padding: 0; grid-column: 1/-1; order: 2; }
+    .qi > :global(.nb) { order: 1; }
   }
-  .feat-text { position: absolute; z-index: 1; left: clamp(24px, 4vw, 56px); bottom: clamp(28px, 5vh, 56px); max-width: 520px; }
-  .feat-text .mono { margin: 0 0 14px; color: rgb(255 255 255 / .82); }
-  .feat-text h3 { font-size: clamp(40px, 4.4vw, 64px); }
-  .feat-intro { font-size: 14.5px; margin: 14px 0 22px; color: rgb(255 255 255 / .88); }
-  .feat-text .more { color: #fff; }
-  .feat:hover .more span { transform: translateX(5px); }
-  .feat-meta { position: absolute; z-index: 1; right: clamp(20px, 3vw, 40px); bottom: clamp(28px, 5vh, 56px); margin: 0; color: rgb(255 255 255 / .82); }
-
-  /* ---------- À propos + chiffres ---------- */
-  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
-  .about-pic { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--raised); }
-  .about-pic img { width: 100%; height: 100%; object-fit: cover; }
-  .about-text h2 { font-size: clamp(38px, 4.2vw, 60px); margin-bottom: 22px; }
-  .about-text p:not(.mono) { margin: 0 0 16px; line-height: 1.7; color: color-mix(in srgb, var(--text) 82%, var(--bg)); max-width: 60ch; }
-  .about-text .link-arrow { margin-top: 10px; }
-  .stats { grid-column: 1 / -1; list-style: none; margin: clamp(8px, 2vw, 24px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
-  .stats li { display: grid; gap: 8px; padding: 24px; border-radius: var(--radius); background: var(--raised); }
-  .stats .display { font-size: clamp(40px, 4vw, 56px); line-height: 1; color: var(--accent); }
-
-  /* ---------- Questions fréquentes ---------- */
-  .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-  .faq .head { margin-bottom: 0; }
-  .faq-list { display: grid; gap: 10px; }
-  .faq details { border-radius: var(--radius); background: var(--raised); }
-  .faq summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    padding: 20px 22px; font-weight: 550; font-size: 15.5px; transition: color .3s;
-  }
-  .faq summary:hover { color: var(--accent); }
-  .faq summary::-webkit-details-marker { display: none; }
-  .plus { position: relative; flex: none; width: 14px; height: 14px; color: var(--accent); }
-  .plus::before, .plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; transition: transform .4s var(--ease-out); }
-  .plus::after { transform: rotate(90deg); }
-  details[open] .plus::after { transform: rotate(0deg); }
-  .answer { padding: 0 22px 20px; }
-  .answer p { margin: 0; line-height: 1.7; color: color-mix(in srgb, var(--text) 78%, var(--bg)); max-width: 62ch; }
-  details[open] .answer { animation: open .5s var(--ease-out); }
-  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
-
-  @media (max-width: 960px) {
-    .row { grid-template-columns: 36px minmax(0, 1fr) 112px 24px; }
-    .row-text { grid-column: 2; grid-row: 2; padding-top: 6px; }
-    .thumb { grid-column: 3; grid-row: 1 / span 2; }
-    .arrow { grid-column: 4; grid-row: 1 / span 2; }
-    .faq { grid-template-columns: 1fr; gap: 24px; }
-  }
-  @media (max-width: 720px) {
-    .hero { height: 92svh; min-height: 560px; }
-    .finder { left: var(--gutter); right: var(--gutter); bottom: 16px; width: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
-    .side-right .finder { left: var(--gutter); }
-    .finder-row { gap: 12px; }
-    .arrows, .caps { display: none; }
-    .hero-inner { padding-bottom: 72px; }
-    .about { grid-template-columns: 1fr; }
-    .about-pic { max-width: 420px; }
-  }
-  @media (max-width: 560px) {
-    .hero h1 { font-size: clamp(40px, 13.4vw, 54px); }
-    .tagline { font-size: 16px; }
-    .hero-actions { gap: 14px 20px; margin-top: 24px; }
-    .block, .featured { padding-top: 64px; }
-    .head h2, .about-text h2 { font-size: 36px; }
-    /* Prestations : numéro + titre + texte, vignette de l'exemple à droite s'il y en a une */
-    .row { grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 14px; min-height: 0; padding: 16px 14px; background: var(--raised); }
-    .row .num { grid-column: 1; grid-row: 1; font-size: 11px; }
-    .row .title { grid-column: 1; grid-row: 2; font-size: 26px; }
-    .row-text { grid-column: 1 / -1; grid-row: 3; padding-top: 4px; font-size: 14px; }
-    .thumb { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
-    .arrow { display: none; }
-    .quote { flex-direction: column; align-items: flex-start; }
-    .actions .btn { flex: 1 1 100%; }
-    .reel-band { margin-top: 64px; }
-    .reel { padding-block: 56px; }
-    .reel-video { margin-inline: calc(var(--gutter) * -1); border-radius: 0; }
-    .clients-wrap { padding-top: 56px; }
-    .feat { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 74svh; }
-    .feat-intro { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .feat-meta { top: 18px; bottom: auto; }
-    .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stats li { padding: 18px; }
-    .faq summary { padding: 18px; font-size: 15px; }
-    .answer { padding: 0 18px 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-bg, .shade, .a1, .a2, .a3, .a4 { animation: none; }
-    .hero-bg { transition: none; }
+  @media (max-width: 700px) {
+    .tx .mid { font-size: 18px; line-height: 1.42; }
+    .cf { display: block; padding: 16px 0; }
+    .cf h2 { padding: 0 var(--g) 12px; }
+    .def img { height: 24px; }
+    .pt0 nav { display: none; }
+    .pt0 { padding-block: 30px 16px; }
   }
 </style>
+
+<script>
+  import { initOpening } from '../lib/opening';
+  initOpening();
+</script>

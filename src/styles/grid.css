@@ -1,0 +1,13 @@
+/* Galerie (lib/grid.ts) */
+.gal { --gg: clamp(6px, .8vw, 12px); display: flex; flex-wrap: wrap; gap: var(--gg); padding: 0 var(--g); }
+.gal > .gf { flex: var(--r) 1 calc(var(--r) * 220px); } /* sans JavaScript */
+.js .gal { display: grid; }
+.gr { display: flex; gap: var(--gg); width: 100%; }
+.gr > .gf { flex: calc(var(--r) * 100) 1 0; }
+.gf:focus-visible { outline-offset: -4px; outline-width: 3px; }
+.gal[data-lv="2"] { --gg: 6px; }
+@media (max-width: 700px) {
+  .gal { padding: 0 6px; --gg: 5px; }
+  .gal[data-lv="2"] { --gg: 3px; }
+}
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }

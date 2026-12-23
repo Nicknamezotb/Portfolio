@@ -1,107 +1,82 @@
 ---
+// Un grand projet : l'histoire, le film, puis les photos (ex. le voyage au Pérou).
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
-import PhotoGrid from '../../components/PhotoGrid.astro';
-import { GRID } from '../../lib/layout';
-import VideoEmbed from '../../components/VideoEmbed.astro';
-import { content, url, photos, cover, rich, cropStyle, isPro } from '../../lib/media';
+import Band from '../../components/Band.astro';
+import Grid from '../../components/Grid.astro';
+import Pic from '../../components/Pic.astro';
+import Strip from '../../components/Strip.astro';
+import { altOf, colorOf, content, count, galleries, galleryOf, isPro, paragraphs, plain, previewOf, projectOf, projectPhotos, ratio, rich, serviceOf, typo, url } from '../../lib/media';
 
-export function getStaticPaths() {
-  return content.projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
-}
+export const getStaticPaths = () => content.projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props;
-const paragraphs = p.intro.split(/\n\s*\n/).filter(Boolean);
-const meta = [p.kicker, p.place, p.date].filter(Boolean).join(' · ');
-const backdrop = p.cover ? cover([p.cover], p.slug) : cover(p.sections.flatMap((s) => s.photos), p.slug);
+const pro = isPro(p), gallery = galleryOf(p), service = serviceOf(p);
+const color = gallery ? colorOf(gallery) : colorOf(p);
+const story = paragraphs(p.intro);
+const cover = p.cover ?? projectPhotos(p).find((x) => ratio(x) > 1.2) ?? projectPhotos(p)[0];
+const sections = p.sections.filter((s) => s.photos.length);
+// Le film est montré avec la première série (ex. l'avant-première au cinéma), les autres séries en galerie
+const beside = p.youtube && sections.length > 1 ? sections[0] : null;
+const others = beside ? sections.slice(1) : sections;
+const back = pro ? { href: service ? `/#${service.id}` : '/#prestations', label: 'Prestations' } : { href: `/perso${gallery ? `#${gallery.slug}` : ''}`, label: 'Projets perso' };
+const same = galleries.filter((g) => isPro(g) === pro && g !== gallery), after = gallery ? galleries.slice(galleries.indexOf(gallery) + 1).find((g) => same.includes(g)) : undefined;
+const next = after ?? same[0], nextProject = next && projectOf(next);
 ---
-<Base back={isPro(p) ? '/' : '/perso'} title={p.title} description={paragraphs[0]?.replace(/\*\*/g, '').slice(0, 160)}>
-  <Backdrop photo={backdrop} />
-  <div class="wrap">
-    <!-- En-tête : grande photo de couverture, titre incrusté (même esprit que « À la une ») -->
-    <header class:list={['banner', { 'no-img': !backdrop }]}>
-      {backdrop && <img class="banner-img" src={backdrop.src ?? backdrop.thumb} style={cropStyle(backdrop)} alt="" fetchpriority="high" />}
-      <div class="banner-veil" aria-hidden="true"></div>
-      <div class="banner-text">
-        {meta && <span class="mono">{meta}</span>}
-        <h1 class="display">{p.title}</h1>
+<Base title={p.title} section={pro ? 'Prestations' : 'Projets perso'} color={color} image={`projet-${p.slug}`} service={service?.id} description={plain(story[0] ?? '').slice(0, 200)}>
+  <header class="hd ou" data-nav>
+    <div>
+      <a class="back" href={url(back.href)}>{back.label}</a>
+      <h1 class="big">{typo(p.title)}</h1>
+      <p class="mt">{[p.kicker, p.place, p.date].filter(Boolean).join(', ')}</p>
+      <div class="fold">
+        {story.map((t) => <p set:html={rich(t)} />)}
+        {story.length > 1 && <button type="button" class="lk more">Lire la suite</button>}
       </div>
-    </header>
-
-    <!-- Texte et vidéo côte à côte : pas de grand vide à gauche du texte -->
-    <div class:list={['intro', { 'has-video': p.youtube }]}>
-      <div class="text">
-        {paragraphs.map((t) => <p set:html={rich(t)} />)}
-      </div>
-
-      {p.youtube && (
-        <article class="film reveal">
-          <div class="frame"><VideoEmbed id={p.youtube} title={p.title} /></div>
-          <div class="caption">
-            <h3>{p.kicker || 'Vidéo'}</h3>
-            {(p.place || p.date) && <p class="mono">{[p.place, p.date].filter(Boolean).join(' · ')}</p>}
-          </div>
-        </article>
-      )}
     </div>
+    {cover && <div class="op" data-vw={p.title}><Pic photo={cover} open now big alt={altOf(cover, p.title, 0)} label="Ouvrir la photo" sizes="(max-width: 900px) 100vw, 56vw" /></div>}
+  </header>
 
-    {p.sections.map((s, i) => (
-      <section class="block">
-        <div class="block-head">
-          <h2 class="display">{s.title}</h2>
-          {s.caption && <span class="mono">{s.caption}</span>}
-        </div>
-        <PhotoGrid photos={photos(s.photos, `${p.slug}-${i}`, 10)} label={`${p.title}, ${s.title}`} columns={GRID.project} />
-      </section>
-    ))}
+  {p.youtube && (
+    <Band id="film" class="film" color="#160c0a" title="Le film" meta={beside ? [beside.title, beside.caption, count(beside.photos.length, 'photo')].filter(Boolean).join(', ') : undefined}>
+      <Strip id="cine" name={beside?.title ?? p.title} photos={beside?.photos ?? []} film={{ id: p.youtube, title: p.title, info: [p.kicker, p.date].filter(Boolean).join(', ') }} options={{ scale: 1.15, wide: true, min: beside ? 3 : 1 }} />
+    </Band>
+  )}
 
-    {p.moreLink && <a href={url(p.moreLink)} class="link-arrow more">{p.moreLabel || 'En voir plus'} <span>→</span></a>}
-  </div>
+  {others.map((s, i) => (
+    <section class="voy" data-nav>
+      <div class="bar"><h2 class="mid">{typo(s.title)}</h2><p class="mt">{[s.caption, count(s.photos.length, 'photo')].filter(Boolean).join(', ')}</p></div>
+      <Grid photos={s.photos} name={s.title} first={!i && !p.youtube} />
+    </section>
+  ))}
+  {p.moreLink && <p class="suite"><a class="btn" href={url(p.moreLink)}>{gallery ? `Voir les ${count(gallery.photos.length, 'photo')}` : p.moreLabel || 'En voir plus'}</a></p>}
+
+  {next && (
+    <Band class="nx" color={colorOf(next)} over={pro ? 'À voir ensuite' : 'Voyage suivant'} title={next.title} link={{ href: nextProject ? `/projets/${nextProject.slug}` : `/photo/${next.slug}`, label: pro ? 'Voir la galerie' : 'Voir le voyage', short: 'Voir' }}>
+      <Strip id="suite" photos={previewOf(next)} name={next.title} options={{ scale: .72, phone: 4 }} />
+    </Band>
+  )}
 </Base>
 
 <style>
-  /* ---------- En-tête ---------- */
-  .banner {
-    position: relative; overflow: hidden; border-radius: 8px; margin-top: 88px;
-    height: clamp(320px, 52vh, 560px); background: var(--raised);
-    box-shadow: 0 30px 60px -36px rgb(0 0 0 / .45);
+  .ou { padding-bottom: var(--y); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px clamp(24px, 3.4vw, 60px); align-items: start; }
+  .ou > div:first-child { display: grid; gap: 10px; align-content: start; }
+  .fold { margin-top: 10px; max-width: 38em; }
+  .fold p + p { margin-top: 12px; }
+  .op :global(.ph) { width: min(100%, calc(66svh * var(--r))); margin-left: auto; }
+  :global(.film.bd) { grid-template-columns: minmax(0, 1fr); }
+  :global(.film .bt) { flex-direction: row; align-items: baseline; justify-content: space-between; }
+  .voy { padding-top: var(--y); }
+  .voy .bar { padding: 0 var(--g) clamp(16px, 1.6vw, 26px); }
+  .suite { padding: clamp(24px, 2.4vw, 36px) var(--g) 0; }
+  :global(.nx) { margin-top: var(--y); }
+  @media (max-width: 900px) {
+    .ou { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .ou > div:first-child { display: contents; }
+    .op { order: 1; margin-top: 6px; }
+    .op :global(.ph) { width: 100%; }
+    .fold { order: 2; }
   }
-  .banner.no-img { height: auto; background: none; box-shadow: none; }
-  .banner-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: bnIn 1.4s var(--ease-out) both; }
-  @keyframes bnIn { from { opacity: 0; } }
-  .banner-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 11 14 / .62) 0%, rgb(10 11 14 / .18) 45%, transparent 70%); }
-  .no-img .banner-veil { display: none; }
-  .banner-text { position: absolute; left: clamp(20px, 3.5vw, 48px); right: 20px; bottom: clamp(20px, 3.5vw, 44px); color: #fff; display: grid; gap: 12px; justify-items: start; }
-  .no-img .banner-text { position: static; color: var(--text); padding-top: 24px; }
-  .banner-text .mono { color: rgb(255 255 255 / .85); margin: 0; }
-  .no-img .banner-text .mono { color: var(--muted); }
-  .banner-text h1 { font-size: clamp(44px, 6.5vw, 96px); margin: 0 0 0 -0.045em; line-height: .9; text-shadow: 0 2px 24px rgb(0 0 0 / .25); }
-
-  .intro { margin-top: clamp(32px, 5vh, 56px); display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
-  .intro.has-video { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .text p { margin: 0 0 1em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.75; color: color-mix(in srgb, var(--text) 82%, var(--bg)); max-width: 58ch; }
-  .text p:last-child { margin-bottom: 0; }
-  .text :global(strong) { color: var(--text); font-weight: 650; }
-
-  /* Même carte vidéo que sur la page Vidéo : cliquable, coins arrondis, se soulève au survol */
-  .frame {
-    border-radius: var(--radius); overflow: hidden; background: #1c1d22;
-    box-shadow: var(--shadow);
-    transition: box-shadow .9s var(--ease-out), transform .9s var(--ease-out);
-  }
-  .film:hover .frame { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 16px 40px -18px rgb(0 0 0 / .45); }
-  .caption { padding-top: 14px; }
-  .caption h3 { font-size: 16px; font-weight: 550; line-height: 1.4; margin: 0 0 4px; transition: color .4s; }
-  .film:hover h3 { color: var(--accent); }
-  .caption .mono { margin: 0; }
-
-  /* Sections de photos plus compactes */
-  .block { margin-top: clamp(40px, 6vh, 64px); }
-  .block-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
-  .block-head h2 { font-size: clamp(26px, 2.6vw, 34px); }
-  .more { margin-top: clamp(28px, 4vh, 44px); }
-
-  @media (max-width: 860px) {
-    .intro.has-video { grid-template-columns: 1fr; }
-    .banner { margin-top: 76px; height: 46vh; }
+  @media (max-width: 700px) {
+    :global(.film .bt) { grid-template-columns: minmax(0, 1fr); }
+    .suite .btn { width: 100%; }
   }
 </style>

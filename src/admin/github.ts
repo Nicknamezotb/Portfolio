@@ -67,7 +67,7 @@ const decodeB64 = (b64: string) =>
 
 /** Lit content.json tel qu'il est sur GitHub (version la plus récente, pas celle du site déployé). */
 export async function loadContent(token: string) {
-  if (LOCAL) return { data: structuredClone((await import('../data/content.json')).default), sha: 'local' };
+  if (import.meta.env.DEV && LOCAL) return { data: structuredClone((await import('../data/content.json')).default), sha: 'local' };
   const f = await gh(token, `${repo}/contents/${CONTENT_PATH}?ref=${BRANCH}&t=${Date.now()}`);
   return { data: JSON.parse(decodeB64(f.content)), sha: f.sha as string };
 }
@@ -226,3 +226,18 @@ async function simulatePublish(uploads: Map<string, Blob>, onProgress?: (p: Publ
 
 /** Mode test local (uniquement avec `npm run dev` et ?local dans l'URL) : aucun accès GitHub. */
 export const LOCAL = import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('local');
+
+/** Poids des photos en ligne, et date de la dernière publication (null si GitHub ne répond pas : simple information). */
+export async function siteInfo(token: string): Promise<{ bytes: number; files: number; last: string } | null> {
+  if (LOCAL) return { bytes: 233 * 1048576, files: 1464, last: new Date().toISOString() };
+  try {
+    const [tree, commits] = await Promise.all([
+      gh(token, `${repo}/git/trees/${BRANCH}?recursive=1`),
+      gh(token, `${repo}/commits?path=${CONTENT_PATH}&sha=${BRANCH}&per_page=1`),
+    ]);
+    const media = tree.tree.filter((f: any) => f.type === 'blob' && f.path.startsWith('public/media/'));
+    return { bytes: media.reduce((n: number, f: any) => n + f.size, 0), files: media.length, last: commits[0].commit.committer.date };
+  } catch {
+    return null;
+  }
+}

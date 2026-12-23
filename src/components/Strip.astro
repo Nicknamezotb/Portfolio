@@ -1,0 +1,16 @@
+---
+// Rangée de photos qui s'ouvrent en grand. Celles qui ne tiennent pas dans la rangée sont quand même dans la visionneuse.
+import type { Photo } from '../lib/types';
+import { altOf, ratio } from '../lib/media';
+import { stripCss, type RowOptions } from '../lib/rows';
+import Film from './Film.astro';
+import Pic from './Pic.astro';
+interface Props { id: string; photos: Photo[]; name: string; film?: { id: string; title: string; info?: string }; options?: RowOptions }
+const { id, photos, name, film, options } = Astro.props;
+const css = stripCss(id, [...(film ? [1.778] : []), ...photos.map(ratio)], options);
+---
+<style is:inline set:html={css}></style>
+<div class="row" id={id} data-vw={name}>
+  {film && <Film {...film} />}
+  {photos.map((p, i) => <Pic photo={p} open alt={altOf(p, name, i)} label={`${name}, ouvrir la photo ${i + 1}`} n={i + (film ? 1 : 0)} />)}
+</div>

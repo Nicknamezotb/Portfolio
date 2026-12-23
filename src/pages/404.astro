@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/media';
 ---
-<Base title="Page introuvable">
-  <div class="wrap">
-    <header class="page-head">
-      <h1 class="display">Hors champ</h1>
-      <span class="mono">Erreur 404</span>
-    </header>
-    <p class="lede">Cette page n'existe pas, ou plus.</p>
-    <a href={url('/')} class="link-arrow">Retour à l'accueil <span>→</span></a>
-  </div>
+<Base title="Page introuvable" noindex>
+  <section class="hd vide" data-nav>
+    <h1 class="big">Hors champ</h1>
+    <p class="lead">Cette page n'existe pas, ou plus.</p>
+    <p class="ctas"><a class="lk" href={url('/')}>Retour à l'accueil</a><a class="lk" href={url('/perso')}>Voir les projets perso</a></p>
+  </section>
 </Base>
+<style>
+  .vide { min-height: 62svh; align-content: center; }
+</style>

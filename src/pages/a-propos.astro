@@ -1,56 +1,75 @@
 ---
 import Base from '../layouts/Base.astro';
-import Clients from '../components/Clients.astro';
-import { content, url, single, cropStyle, rich, paragraphs } from '../lib/media';
-import { ASPECT } from '../lib/layout';
+import Band from '../components/Band.astro';
+import Links from '../components/Links.astro';
+import Numbers from '../components/Numbers.astro';
+import Portrait from '../components/Portrait.astro';
+import { colorOf, content, galleries, isPro, paragraphs, plain, previewOf, ratio, rich, SAND, texts, trips, typo, url } from '../lib/media';
 
-const { about, settings, services } = content;
-const photo = single(about?.photo ?? null);
-const paras = paragraphs(about?.text ?? '');
+const { about, clients } = content;
+const text = paragraphs(about.text);
+const wide = (list: ReturnType<typeof previewOf>) => list.find((p) => ratio(p) > 1.2) ?? list[0];
+const pro = galleries.filter(isPro).map((g) => ({ title: g.title, href: `/photo/${g.slug}`, photo: wide(previewOf(g)), color: colorOf(g) }));
+const own = trips().map((t) => ({ title: t.title, href: t.href, photo: wide(t.photos) }));
+const logos = clients.filter((c) => c.logo);
 ---
-<Base title="À propos" description={`${settings.name}, ${settings.role.toLowerCase()} à Paris. ${paras[0]?.replace(/\*\*/g, '').slice(0, 120) ?? ''}`}>
-  <div class="wrap">
-    <div class:list={['about', { 'no-photo': !photo }]}>
-      {photo && (
-        <div class="portrait reveal" style={`aspect-ratio:${ASPECT.about}`}>
-          <img src={photo.src} style={cropStyle(photo)} alt={settings.name} fetchpriority="high" />
-        </div>
-      )}
-      <div class="text">
-        <p class="mono kicker">À propos</p>
-        <h1 class="display">{about?.title || settings.name}</h1>
-        {paras.map((p) => <p class="lede" set:html={rich(p)} />)}
-        <p class="mono facts">{[settings.role, settings.zone, services?.note].filter(Boolean).join(' · ')}</p>
-        <div class="actions">
-          <a href={url('/contact')} class="btn">Demander un devis</a>
-          <a href={url('/services')} class="link-arrow">Voir les services <span>→</span></a>
-        </div>
+<Base title="À propos" section="À propos" description={plain(text[0] ?? '').slice(0, 200)}>
+  <header class="hd me" data-nav>
+    <Portrait now sizes="(max-width: 900px) 43vw, 26vw" />
+    <div>
+      <h1 class="big">{typo(about.title)}</h1>
+      <div class="fold">
+        {text.map((t, i) => <p class:list={{ lead: !i }} set:html={rich(t)} />)}
+        {text.length > 1 && <button type="button" class="lk more">Lire la suite</button>}
       </div>
     </div>
+    <Numbers />
+  </header>
 
-    <div class="trust"><Clients /></div>
-  </div>
+  {logos.length > 0 && (
+    <section class="sec cf" data-nav>
+      <h2>Ils m'ont fait confiance</h2>
+      {logos.map((c) => {
+        const img = { src: url(c.logo!.src), width: c.logo!.w, height: c.logo!.h, alt: c.name, loading: 'lazy' as const, decoding: 'async' as const };
+        return c.url ? <a href={c.url} target="_blank" rel="noopener"><img {...img} class:list={{ mono: c.mono }} /></a> : <img {...img} class:list={{ mono: c.mono }} />;
+      })}
+    </section>
+  )}
+
+  {pro.length > 0 && (
+    <Band color="#1d1838" title="Pour vous" text={texts.aboutPro} link={{ href: '/#prestations', label: 'Voir les prestations', short: 'Voir' }}>
+      <Links id="vous" items={pro} options={{ scale: .85, phone: 4 }} />
+    </Band>
+  )}
+  {own.length > 0 && (
+    <Band color={SAND} title="Pour moi" text={texts.aboutPerso} link={{ href: '/perso', label: 'Voir les projets perso', short: 'Voir' }}>
+      <Links id="moi" items={own} options={{ scale: .85, phone: 4 }} />
+    </Band>
+  )}
 </Base>
 
 <style>
-  .about {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center;
-    padding-top: clamp(112px, 16vh, 160px);
-  }
-  .about.no-photo { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
-  .portrait {
-    position: relative; overflow: hidden; border-radius: var(--radius); background: var(--raised);
-    box-shadow: var(--shadow);
-  }
-  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .kicker { margin: 0 0 16px; }
-  h1 { font-size: clamp(46px, 5.6vw, 84px); margin: 0 0 26px var(--display-shift); }
-  .text .lede { margin: 0 0 16px; }
-  .facts { margin: 24px 0 0; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
-  .trust { margin-top: clamp(72px, 12vh, 140px); }
-  @media (max-width: 860px) {
-    .about { grid-template-columns: 1fr; }
-    .portrait { max-width: 420px; }
+  .me { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 24px clamp(24px, 3.4vw, 60px); align-items: end; padding-bottom: var(--y); }
+  .me > div:nth-child(2) { display: grid; gap: 14px; align-self: center; }
+  .fold p + p { margin-top: 12px; }
+  .fold p { max-width: 42em; }
+  .fold .lead { max-width: 36em; }
+  .me > :global(.ph) { max-width: calc(66svh * .8); }
+  .cf { background: #fff; color: #131417; padding-block: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 34px; }
+  .cf h2 { font-weight: 600; font-size: 15px; }
+  .cf img { height: clamp(24px, 2vw, 32px); width: auto; max-width: 140px; object-fit: contain; }
+  .cf a { padding: 6px 0; transition: opacity .2s; }
+  .cf a:hover { opacity: .6; }
+  .mono { filter: brightness(0); }
+  @media (max-width: 900px) {
+    .me { grid-template-columns: minmax(0, 43%) minmax(0, 1fr); gap: 18px 16px; }
+    .me > div:nth-child(2) { display: contents; }
+    .me h1 { align-self: end; font-size: calc(clamp(24px, 7vw, 40px) * var(--tz)); }
+    .fold, .me > :global(.nb) { grid-column: 1/-1; margin: 0; }
+    .me > :global(.nb) { display: flex; justify-content: space-between; }
+    .me > :global(.nb) :global(.big) { font-size: 24px; }
+    .me > :global(.nb) :global(.mt) { font-size: 13.5px; }
+    .cf { justify-content: flex-start; gap: 16px 24px; }
+    .cf h2 { width: 100%; }
   }
 </style>

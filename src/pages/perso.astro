@@ -1,70 +1,71 @@
 ---
-// Projets personnels : tout ce qui est rangé en « Perso » dans l'admin (voyages, documentaires, créations…),
-// à part des prestations pour que le reste du site reste professionnel.
+// Projets perso : une bande de couleur par voyage, puis les films et les campagnes étudiantes.
 import Base from '../layouts/Base.astro';
-import Tile from '../components/Tile.astro';
-import GalleryCards from '../components/GalleryCards.astro';
-import VideoList from '../components/VideoList.astro';
-import { ASPECT } from '../lib/layout';
-import { content, url, cover, single, ytThumb, isPro, videosBy } from '../lib/media';
+import Band from '../components/Band.astro';
+import Links from '../components/Links.astro';
+import Strip from '../components/Strip.astro';
+import { anchor, content, isPro, personalFilms, ratio, texts, trips, typo, url } from '../lib/media';
+import { isWhiteLogo } from '../lib/tone';
+import { inkOn, LIGHT } from '../lib/color';
 
-const projects = content.projects.filter((p) => !isPro(p));
-const galleries = content.galleries.filter((g) => !isPro(g) && g.photos.length);
-const videos = videosBy(false);
-const creations = content.creations.filter((x) => !isPro(x));
-const projImg = (p: (typeof projects)[number]) =>
-  single(p.cover) ?? (p.youtube ? { thumb: ytThumb(p.youtube) } : cover(p.sections.flatMap((s) => s.photos), p.slug));
+const journeys = trips(), films = personalFilms();
+// Sur fond clair : la première image en couleurs, sinon le logo blanc passé en noir. Sur fond sombre : le logo blanc d'abord
+const night = inkOn(content.settings.theme.bg) === LIGHT;
+const campaigns = await Promise.all(content.creations.filter((c) => !isPro(c)).map(async (c) => {
+  const all = c.sections.flatMap((s) => s.photos).filter((p) => ratio(p) > .5 && ratio(p) < 2), white = await Promise.all(all.map(isWhiteLogo));
+  const i = Math.max(0, white.indexOf(night));
+  return { ...c, logo: all[i], dark: !night && white[i] };
+}));
+const color = journeys[0]?.color ?? '#d9b88c';
 ---
-<Base title="Projets personnels" description="Voyages, documentaires et projets personnels de Quentin Girard, en dehors des prestations.">
-  <div class="wrap">
-    <header class="page-head">
-      <h1 class="display">Projets personnels</h1>
-      <p class="lede">Voyages, documentaires, créations : ce que je fais pour moi, en dehors des prestations.</p>
-    </header>
+<Base title="Projets perso" section="Projets perso" color={color} image="perso" description="Mes voyages, mes documentaires et mes campagnes étudiantes, en photo et en vidéo.">
+  <header class="hd" data-nav>
+    <h1 class="big">Projets perso</h1>
+    <p class="lead">{typo(texts.perso)}</p>
+  </header>
 
-    {projects.length > 0 && (
-      <section class="block">
-        <div class="section-title reveal"><h2 class="display">Projets</h2></div>
-        <div class="wide">
-          {projects.map((p, i) => (
-            <Tile href={url(`/projets/${p.slug}`)} img={projImg(p)} large title={p.title} meta={[p.kicker, p.place, p.date].filter(Boolean).join(' · ')} aspect={String(ASPECT.projectCover)} i={i} />
-          ))}
-        </div>
-      </section>
-    )}
+  {journeys.map((t, i) => (
+    <Band id={t.slug} class={i ? undefined : 'une'} big={!i} color={t.color} title={t.title} meta={t.meta} text={t.text} link={{ href: t.href, label: t.film ? 'Voir le voyage et le film' : 'Voir les photos', short: 'Voir' }}>
+      <Strip id={`p-${t.slug}`} photos={t.photos} name={t.title} options={{ scale: i ? 1 : 1.32 }} />
+    </Band>
+  ))}
 
-    {galleries.length > 0 && (
-      <section class="block">
-        <div class="section-title reveal"><h2 class="display">Photo</h2><span class="mono">{galleries.length}</span></div>
-        <GalleryCards galleries={galleries} />
-      </section>
-    )}
+  {films.map((c) => (
+    <Band id={anchor(c.category)} color={c.color || '#16201d'} title={c.category} meta={c.text}>
+      <Links id={`f-${anchor(c.category)}`} items={c.items.map((v) => ({ title: v.title, film: v.youtube, info: [v.subtitle, v.credit].filter(Boolean).join(', ') }))} />
+    </Band>
+  ))}
 
-    {videos.length > 0 && (
-      <section class="block">
-        <VideoList categories={videos} />
-      </section>
-    )}
-
-    {creations.length > 0 && (
-      <section class="block">
-        <div class="section-title reveal"><h2 class="display">Créations visuelles</h2><span class="mono">{creations.length}</span></div>
-        <div class="cards">
-          {creations.map((c, i) => (
-            <Tile href={url(`/creations/${c.slug}`)} img={cover(c.sections.flatMap((s) => s.photos), c.slug)} title={c.title} meta={[c.org, c.year].filter(Boolean).join(' · ')} sub={c.work} aspect={String(ASPECT.card)} i={i} />
-          ))}
-        </div>
-      </section>
-    )}
-  </div>
+  {campaigns.length > 0 && (
+    <Band id="campagnes" color={content.settings.theme.bg} title="Campagnes étudiantes" meta={texts.campaigns}>
+      <div class="cp">
+        {campaigns.map((c) => (
+          <a href={url(`/creations/${c.slug}`)}>
+            {c.logo && <img src={url(c.logo.thumb)} alt="" width={c.logo.w} height={c.logo.h} class:list={{ dark: c.dark }} loading="lazy" decoding="async" />}
+            <span><b class="sub">{c.title}</b><span class="mt">{[c.org.replace(/\s+—.*$/, ''), c.year].filter(Boolean).join(', ')}</span></span>
+          </a>
+        ))}
+      </div>
+    </Band>
+  )}
 </Base>
 
 <style>
-  .page-head .lede { margin: 18px 0 0; }
-  .block { margin-bottom: clamp(56px, 10vh, 104px); }
-  .block:has(> .cat) { margin-bottom: 0; }
-  .wide { display: grid; gap: clamp(16px, 2.4vw, 32px); }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
-  @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } }
+  .hd .lead { max-width: 48em; }
+  .cp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px clamp(20px, 3vw, 44px); }
+  .cp a { display: flex; align-items: center; gap: clamp(16px, 1.6vw, 26px); }
+  .cp img { height: clamp(96px, 9vw, 150px); width: auto; max-width: 48%; object-fit: contain; transition: transform .8s var(--ease); }
+  .cp .dark { filter: brightness(0); }
+  .cp a:hover img { transform: rotate(-4deg); }
+  .cp a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  .cp span span { display: block; margin-top: 3px; }
+  @media (max-width: 700px) {
+    .cp { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .cp img { width: 84px; height: auto; max-height: 100px; max-width: none; }
+  }
+</style>
+<style is:global>
+  .une { padding-top: 4px; }
+  .une h2 { font-size: calc(clamp(26px, 2.6vw, 40px) * var(--tz)); }
+  @media (max-width: 700px) { .une .row { --bh: 226px; } }
 </style>

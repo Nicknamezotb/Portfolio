@@ -1,56 +1,56 @@
 ---
+// Une galerie. La page garde la couleur de sa prestation (ou de son voyage).
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
-import PhotoGrid from '../../components/PhotoGrid.astro';
-import { content, url, photos, cover, galleryCover, isPro } from '../../lib/media';
+import Band from '../../components/Band.astro';
+import Grid from '../../components/Grid.astro';
+import Strip from '../../components/Strip.astro';
+import { colorOf, count, galleries, isPro, previewOf, projectOf, rich, serviceOf, typo, url } from '../../lib/media';
 
 export function getStaticPaths() {
-  return content.galleries.map((g) => {
-    // « Galerie suivante » : parmi les galeries du même côté (pro ou perso)
-    const same = content.galleries.filter((x) => isPro(x) === isPro(g) && x.photos.length);
-    const i = same.indexOf(g);
-    return { params: { slug: g.slug }, props: { g, next: same[(i - 1 + same.length) % same.length] ?? g } };
+  return galleries.map((g) => {
+    // « À voir ensuite » : dans le même univers (pro ou perso), d'une autre couleur si possible
+    const same = galleries.filter((x) => isPro(x) === isPro(g)), i = same.indexOf(g);
+    const after = [...same.slice(i + 1), ...same.slice(0, i)];
+    return { params: { slug: g.slug }, props: { g, next: after.find((x) => colorOf(x) !== colorOf(g)) ?? after[0] } };
   });
 }
 const { g, next } = Astro.props;
-const list = photos(g.photos, g.slug, 15);
-const label = [g.place, g.year].filter(Boolean).join(' · ');
-const backdrop = galleryCover(g);
-const back = isPro(g) ? { href: '/photo', label: 'Galeries' } : { href: '/perso', label: 'Projets personnels' };
+const pro = isPro(g), service = serviceOf(g), project = projectOf(g);
+const back = project ? { href: `/projets/${project.slug}`, label: project.title } : pro
+  ? { href: service ? `/#${service.id}` : '/#prestations', label: service ? `Prestations, ${(service.short || service.title).toLowerCase()}` : 'Prestations' }
+  : { href: `/perso#${g.slug}`, label: 'Projets perso' };
+const text = g.description || g.context;
+const facts = [['Lieu', g.place !== g.title ? g.place : ''], ['Année', g.year], ['Photos', String(g.photos.length)]].filter(([, v]) => v);
+const nextProject = next && projectOf(next);
 ---
-<Base back={back.href} title={g.title} description={`${g.title}${g.context ? ` (${g.context})` : ''} — galerie photo, ${g.year}.`}>
-  <Backdrop photo={backdrop} />
-  <div class="wrap">
-    <header class="page-head">
-      <a href={url(back.href)} class="mono back">← {back.label}</a>
-      <h1 class="display">{g.title}</h1>
-      <p class="mono info">
-        {g.context && <span>{g.context}</span>}
-        {label && <span>{label}</span>}
-        <span>{list.length} photos</span>
-      </p>
-      {g.description && <p class="lede desc">{g.description}</p>}
-    </header>
-
-    <PhotoGrid photos={list} label={g.title} />
-
-    <nav class="after">
-      {g.related && <a href={url(g.related)} class="link-arrow">Voir le projet lié <span>→</span></a>}
-      {next.slug !== g.slug && (
-        <a href={url(`/photo/${next.slug}`)} class="next">
-          <span class="mono">Galerie suivante</span>
-          <span class="display">{next.title} →</span>
-        </a>
-      )}
-    </nav>
-  </div>
+<Base title={g.title} section={pro ? 'Prestations' : 'Projets perso'} color={colorOf(g)} image={`galerie-${g.slug}`} service={service?.id}
+  description={`${g.title}${g.year ? `, ${g.year}` : ''} : ${count(g.photos.length, 'photo')}. ${text}`.trim().slice(0, 200)}>
+  <header class="hd" data-nav>
+    <div class="bar">
+      <div>
+        <a class="back" href={url(back.href)}>{typo(back.label)}</a>
+        <h1 class="big">{typo(g.title)}</h1>
+        {text && <p class="lead" set:html={rich(text)} />}
+      </div>
+      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </header>
+  <section data-nav aria-label="Photos">
+    <Grid photos={g.photos} name={g.title} first />
+  </section>
+  {project && <p class="suite"><a class="lk" href={url(`/projets/${project.slug}`)}>{project.youtube ? 'Voir le film et l\'histoire du voyage' : 'Voir le projet'}</a></p>}
+  {next && (
+    <Band class="nx" color={colorOf(next)} over={pro ? 'À voir ensuite' : 'Voyage suivant'} title={next.title} link={{ href: nextProject ? `/projets/${nextProject.slug}` : `/photo/${next.slug}`, label: pro ? 'Voir la galerie' : 'Voir le voyage', short: 'Voir' }}>
+      <Strip id="suite" photos={previewOf(next)} name={next.title} options={{ scale: .72, phone: 4 }} />
+    </Band>
+  )}
 </Base>
 
 <style>
-  .desc { margin: 24px 0 0; }
-  .info { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; }
-  .after { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: clamp(48px, 8vh, 96px); }
-  .next { margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 6px; }
-  .next .display { font-size: clamp(32px, 4vw, 52px); transition: color .3s; }
-  .next:hover .display { color: var(--accent); }
+  dl { display: flex; gap: 6px clamp(24px, 3vw, 44px); font-size: 15px; }
+  dt { opacity: .76; font-size: 14px; }
+  dd { font-weight: 500; }
+  .suite { padding: clamp(24px, 2.4vw, 36px) var(--g) 0; }
+  :global(.nx) { margin-top: var(--y); }
+  @media (max-width: 700px) { dl { display: none; } }
 </style>
