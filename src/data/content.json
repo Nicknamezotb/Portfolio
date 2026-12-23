@@ -5152,6 +5152,87 @@
       ],
       "pro": true,
       "cover": "/media/my0cmisbxey0u.webp"
+    },
+    {
+      "slug": "djjulo",
+      "title": "Shooting DJ Julo",
+      "context": "",
+      "place": "",
+      "year": "2026",
+      "description": "Shooting photo pour DJ Julo",
+      "related": "",
+      "photos": [
+        {
+          "src": "/media/my0cphemhhvmu.webp",
+          "thumb": "/media/my0cphemhhvmu-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cphjei9abv.webp",
+          "thumb": "/media/my0cphjei9abv-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpgc2hox6p.webp",
+          "thumb": "/media/my0cpgc2hox6p-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cphyucos4x.webp",
+          "thumb": "/media/my0cphyucos4x-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpi3ma37vi.webp",
+          "thumb": "/media/my0cpi3ma37vi-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpigu8deh9.webp",
+          "thumb": "/media/my0cpigu8deh9-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cping0fjpo.webp",
+          "thumb": "/media/my0cping0fjpo-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpj0f9ady0.webp",
+          "thumb": "/media/my0cpj0f9ady0-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my0cpj6902lj3.webp",
+          "thumb": "/media/my0cpj6902lj3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "",
+          "crop": {
+            "x": 57.8,
+            "y": 46.6,
+            "zoom": 1
+          }
+        }
+      ],
+      "pro": true,
+      "cover": "/media/my0cpj6902lj3.webp"
     }
   ],
   "creations": [
