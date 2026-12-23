@@ -3,6 +3,7 @@
     "name": "Quentin Girard",
     "email": "qg.girard@gmail.com",
     "formspreeId": "xaeqgewr",
+    "titleFont": "sans",
     "socials": [
       {
         "label": "LinkedIn",
@@ -21,12 +22,13 @@
       "bg": "#f2f2f0",
       "text": "#131417",
       "accent": "#2b5bd0"
-    },
-    "titleFont": "sans"
+    }
   },
   "home": {
     "kicker": "Photographe et vidéaste à Paris",
     "tagline": "Photographe et vidéaste basé à Paris : événements d'entreprise, reportages, interviews, aftermovies. Disponible partout en France. Devis gratuit.",
+    "intro": "Je couvre des événements, je tourne des interviews et je réalise des aftermovies pour des écoles, des entreprises et des associations. Le jour J, je reste discret ; ensuite, je m'occupe de tout, jusqu'à la livraison.",
+    "featured": "perou",
     "opening": [
       {
         "title": "Concert IsepBand",
@@ -145,8 +147,6 @@
         }
       }
     ],
-    "intro": "Je couvre des événements, je tourne des interviews et je réalise des aftermovies pour des écoles, des entreprises et des associations. Le jour J, je reste discret ; ensuite, je m'occupe de tout, jusqu'à la livraison.",
-    "featured": "perou",
     "stats": [
       {
         "value": "200+",
@@ -330,13 +330,13 @@
   ],
   "galleries": [
     {
-      "description": "J'ai réalisé une galerie photo pour la conférence de Marco Landi, l'ex-président mondial d'Apple Computer, organisée par Andréa Follin, étudiant de l'ESCP Business School.",
-      "slug": "conference-marco-landi",
-      "title": "Conférence Marco Landi",
       "context": "",
       "place": "ESCP Business School",
       "year": "2026",
+      "description": "J'ai réalisé une galerie photo pour la conférence de Marco Landi, l'ex-président mondial d'Apple Computer, organisée par Andréa Follin, étudiant de l'ESCP Business School.",
       "related": "",
+      "slug": "conference-marco-landi",
+      "title": "Conférence Marco Landi",
       "photos": [
         {
           "src": "/media/a-781f85487574.webp",
@@ -395,13 +395,6 @@
           "alt": ""
         },
         {
-          "src": "/media/a-34172e3bda7e.webp",
-          "thumb": "/media/a-34172e3bda7e-sm.webp",
-          "w": 2000,
-          "h": 1337,
-          "alt": ""
-        },
-        {
           "src": "/media/a-36748dd16467.webp",
           "thumb": "/media/a-36748dd16467-sm.webp",
           "w": 2000,
@@ -430,57 +423,8 @@
           "alt": ""
         },
         {
-          "src": "/media/a-397ed1e162b7.webp",
-          "thumb": "/media/a-397ed1e162b7-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
           "src": "/media/a-923a53645baf.webp",
           "thumb": "/media/a-923a53645baf-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-09059afe33b5.webp",
-          "thumb": "/media/a-09059afe33b5-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-cb42c196a2cd.webp",
-          "thumb": "/media/a-cb42c196a2cd-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-102e55ba45f5.webp",
-          "thumb": "/media/a-102e55ba45f5-sm.webp",
-          "w": 2000,
-          "h": 1334,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-4b4145e3df19.webp",
-          "thumb": "/media/a-4b4145e3df19-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-dc971dc91c63.webp",
-          "thumb": "/media/a-dc971dc91c63-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-39644fdb7743.webp",
-          "thumb": "/media/a-39644fdb7743-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
@@ -493,29 +437,8 @@
           "alt": ""
         },
         {
-          "src": "/media/a-3297637795be.webp",
-          "thumb": "/media/a-3297637795be-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-d5f4a07c5cc7.webp",
-          "thumb": "/media/a-d5f4a07c5cc7-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
           "src": "/media/a-9e7c687346bf.webp",
           "thumb": "/media/a-9e7c687346bf-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-a3b2fe3245b1.webp",
-          "thumb": "/media/a-a3b2fe3245b1-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
@@ -525,13 +448,6 @@
           "thumb": "/media/a-6c903ff0169c-sm.webp",
           "w": 2000,
           "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-1a9840eb45a2.webp",
-          "thumb": "/media/a-1a9840eb45a2-sm.webp",
-          "w": 1333,
-          "h": 2000,
           "alt": ""
         },
         {
@@ -556,80 +472,10 @@
           "alt": ""
         },
         {
-          "src": "/media/a-b1eb96ab072e.webp",
-          "thumb": "/media/a-b1eb96ab072e-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-489379355023.webp",
-          "thumb": "/media/a-489379355023-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-8f624e214e1e.webp",
-          "thumb": "/media/a-8f624e214e1e-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-722fa726a468.webp",
-          "thumb": "/media/a-722fa726a468-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-f55bf197202c.webp",
-          "thumb": "/media/a-f55bf197202c-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": ""
-        },
-        {
           "src": "/media/a-ccfd3e6c0cc6.webp",
           "thumb": "/media/a-ccfd3e6c0cc6-sm.webp",
           "w": 2000,
           "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-0cc8806d5082.webp",
-          "thumb": "/media/a-0cc8806d5082-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-f9afe18dc6c2.webp",
-          "thumb": "/media/a-f9afe18dc6c2-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-98a1e88b352d.webp",
-          "thumb": "/media/a-98a1e88b352d-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-1c9c9fe6e769.webp",
-          "thumb": "/media/a-1c9c9fe6e769-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-343fb8fd7ac7.webp",
-          "thumb": "/media/a-343fb8fd7ac7-sm.webp",
-          "w": 1334,
-          "h": 2000,
           "alt": ""
         },
         {
@@ -640,22 +486,8 @@
           "alt": ""
         },
         {
-          "src": "/media/a-37b64bb3d106.webp",
-          "thumb": "/media/a-37b64bb3d106-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
           "src": "/media/a-65cc3057032f.webp",
           "thumb": "/media/a-65cc3057032f-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-842c5ed28ce3.webp",
-          "thumb": "/media/a-842c5ed28ce3-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": ""
@@ -689,71 +521,8 @@
           "alt": ""
         },
         {
-          "src": "/media/a-22f5dd92c841.webp",
-          "thumb": "/media/a-22f5dd92c841-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-92919ed1d5a0.webp",
-          "thumb": "/media/a-92919ed1d5a0-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-19c889ed448d.webp",
-          "thumb": "/media/a-19c889ed448d-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-5589eaad20e3.webp",
-          "thumb": "/media/a-5589eaad20e3-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-33081909ae55.webp",
-          "thumb": "/media/a-33081909ae55-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-fba64b6b596d.webp",
-          "thumb": "/media/a-fba64b6b596d-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-a2c1c9789498.webp",
-          "thumb": "/media/a-a2c1c9789498-sm.webp",
-          "w": 2000,
-          "h": 1334,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-b92bc50f53a4.webp",
-          "thumb": "/media/a-b92bc50f53a4-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
           "src": "/media/a-a0e215c5f541.webp",
           "thumb": "/media/a-a0e215c5f541-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-d423f09eea7a.webp",
-          "thumb": "/media/a-d423f09eea7a-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
@@ -792,22 +561,8 @@
           "alt": ""
         },
         {
-          "src": "/media/a-19c889ed448d.webp",
-          "thumb": "/media/a-19c889ed448d-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
           "src": "/media/a-fa644c37ab55.webp",
           "thumb": "/media/a-fa644c37ab55-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": ""
-        },
-        {
-          "src": "/media/a-0cc8806d5082.webp",
-          "thumb": "/media/a-0cc8806d5082-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": ""
@@ -815,13 +570,13 @@
       ]
     },
     {
-      "description": "Une journée entière consacrée au learning, réunissant jusqu'à 120 personnes au cœur du 2e arrondissement. J'ai assuré la couverture photo de l'événement, pour en restituer l'ambiance, les échanges et les moments forts.",
-      "slug": "festivalvivalearn",
-      "title": "Festival Viva Learn",
       "context": "",
       "place": "",
       "year": "2026",
+      "description": "Une journée entière consacrée au learning, réunissant jusqu'à 120 personnes au cœur du 2e arrondissement. J'ai assuré la couverture photo de l'événement, pour en restituer l'ambiance, les échanges et les moments forts.",
       "related": "",
+      "slug": "festivalvivalearn",
+      "title": "Festival Viva Learn",
       "photos": [
         {
           "src": "/media/my0cmgfte0vj0.webp",
@@ -1027,13 +782,13 @@
       ]
     },
     {
-      "description": "J'ai réalisé la galerie photo d'un concert organisé par IsepBand, association de l'école d'ingénieur ISEP.",
-      "slug": "concert-isepband",
-      "title": "Concert IsepBand",
       "context": "",
       "place": "ISEP",
       "year": "2026",
+      "description": "J'ai réalisé la galerie photo d'un concert organisé par IsepBand, association de l'école d'ingénieur ISEP.",
       "related": "",
+      "slug": "concert-isepband",
+      "title": "Concert IsepBand",
       "photos": [
         {
           "src": "/media/a-63ee2cac44a1.webp",
@@ -1274,13 +1029,13 @@
       ]
     },
     {
-      "description": "Je prends des photos de nombreux événements festifs : afterworks, soirées, etc. En tant que président d'IsepLive, l'association audiovisuelle de mon école, je gère des équipes chargées de couvrir ces événements en vidéo et en photo.",
-      "slug": "afterworks",
-      "title": "Soirées Afterworks",
       "context": "IsepLive",
       "place": "ISEP",
       "year": "2026",
+      "description": "Je prends des photos de nombreux événements festifs : afterworks, soirées, etc. En tant que président d'IsepLive, l'association audiovisuelle de mon école, je gère des équipes chargées de couvrir ces événements en vidéo et en photo.",
       "related": "",
+      "slug": "afterworks",
+      "title": "Soirées Afterworks",
       "photos": [
         {
           "src": "/media/a-4cd2b9425b3f.webp",
@@ -1542,13 +1297,13 @@
       ]
     },
     {
-      "description": "",
-      "slug": "acidlactic",
-      "title": "Pizzeria AcidLactic",
       "context": "Photos pour une pizzeria parisienne, AcidLactic. Site web, réseaux sociaux.",
       "place": "",
       "year": "2026",
+      "description": "",
       "related": "",
+      "slug": "acidlactic",
+      "title": "Pizzeria AcidLactic",
       "photos": [
         {
           "src": "/media/mw3pxik88n0qt.webp",
@@ -2485,13 +2240,13 @@
       ]
     },
     {
-      "description": "",
-      "slug": "lesptitsreveurs",
-      "title": "Les p'tits Rêveurs",
       "context": "Photos professionnelles pour deux magiciens.",
       "place": "",
       "year": "2026",
+      "description": "",
       "related": "",
+      "slug": "lesptitsreveurs",
+      "title": "Les p'tits Rêveurs",
       "photos": [
         {
           "src": "/media/mw3q6q8wa8bx3.webp",
@@ -2630,13 +2385,13 @@
       ]
     },
     {
-      "description": "Shooting photo pour DJ Julo",
-      "slug": "djjulo",
-      "title": "Shooting DJ Julo",
       "context": "",
       "place": "",
       "year": "2026",
+      "description": "Shooting photo pour DJ Julo",
       "related": "",
+      "slug": "djjulo",
+      "title": "Shooting DJ Julo",
       "photos": [
         {
           "src": "/media/my0cphemhhvmu.webp",
@@ -2761,13 +2516,13 @@
       ]
     },
     {
-      "slug": "galerie-ts3q",
-      "title": "Nouvelle galerie",
       "context": "",
       "place": "",
       "year": "2026",
       "description": "",
       "related": "",
+      "slug": "galerie-ts3q",
+      "title": "Nouvelle galerie",
       "photos": [],
       "pro": true,
       "service": "",
@@ -2775,13 +2530,13 @@
       "preview": []
     },
     {
-      "description": "Avec Loïc et Luca : 26 jours, un documentaire et sa projection au cinéma Club de l'Étoile, à Paris.",
-      "slug": "perou",
-      "title": "Pérou",
       "context": "26 jours",
       "place": "Pérou",
       "year": "2025",
+      "description": "Avec Loïc et Luca : 26 jours, un documentaire et sa projection au cinéma Club de l'Étoile, à Paris.",
       "related": "/projets/machu-picchu",
+      "slug": "perou",
+      "title": "Pérou",
       "photos": [
         {
           "src": "/media/a-487760f1b094.webp",
@@ -4674,13 +4429,13 @@
       ]
     },
     {
-      "description": "",
-      "slug": "thailande",
-      "title": "Thaïlande",
       "context": "",
       "place": "Thaïlande",
       "year": "2026",
+      "description": "",
       "related": "",
+      "slug": "thailande",
+      "title": "Thaïlande",
       "photos": [
         {
           "src": "/media/mw3qacwq57f51.webp",
@@ -5085,13 +4840,13 @@
       ]
     },
     {
-      "description": "Autour de Naples, en famille.",
-      "slug": "italie",
-      "title": "Italie",
       "context": "",
       "place": "Naples",
       "year": "2025",
+      "description": "Autour de Naples, en famille.",
       "related": "",
+      "slug": "italie",
+      "title": "Italie",
       "photos": [
         {
           "src": "/media/a-6b686e3966b1.webp",
@@ -5563,13 +5318,13 @@
       ]
     },
     {
-      "description": "La ville où j'ai grandi et découvert la photo.",
-      "slug": "paris",
-      "title": "Paris",
       "context": "",
       "place": "Paris",
       "year": "2025",
+      "description": "La ville où j'ai grandi et découvert la photo.",
       "related": "",
+      "slug": "paris",
+      "title": "Paris",
       "photos": [
         {
           "src": "/media/a-3a87bb73476e.webp",
@@ -5805,16 +5560,16 @@
   ],
   "creations": [
     {
-      "slug": "baiana",
-      "title": "BAIANA",
       "org": "Bureau des élèves — ISEP",
       "year": "2025-2026",
       "work": "Logo simplifié",
       "text": "J'ai rejoint le BDE dans le pôle création et j'ai participé à la réalisation du logo simplifié.",
+      "slug": "baiana",
+      "title": "BAIANA",
       "sections": [
         {
-          "title": "Logo simplifié",
           "caption": "",
+          "title": "Logo simplifié",
           "photos": [
             {
               "src": "/media/a-861273f88f7d.webp",
@@ -5834,16 +5589,16 @@
       "pro": false
     },
     {
-      "slug": "nevera",
-      "title": "NEVERA",
       "org": "Bureau de promo — ISEP",
       "year": "2025",
       "work": "Charte graphique, Logos, Page Instagram, Son de campagne",
       "text": "J'ai créé mon BDP en première année d'école d'ingénieur et j'ai assumé le rôle de président pendant la campagne, remportée en avril 2025. Avec mon équipe, j'ai utilisé la suite Adobe pour construire une identité graphique autour des parcs d'attractions.",
+      "slug": "nevera",
+      "title": "NEVERA",
       "sections": [
         {
-          "title": "Logos",
           "caption": "",
+          "title": "Logos",
           "photos": [
             {
               "src": "/media/a-75b531be9c93.webp",
@@ -5862,8 +5617,8 @@
           ]
         },
         {
-          "title": "Page Instagram",
           "caption": "",
+          "title": "Page Instagram",
           "photos": [
             {
               "src": "/media/a-eada0fcdf199.webp",
@@ -5883,16 +5638,16 @@
       "pro": false
     },
     {
-      "slug": "exalte",
-      "title": "EXALTE",
       "org": "Bureau des élèves — ISEP",
       "year": "2025",
       "work": "Logo simplifié, Photobooth, Son de campagne",
       "text": "J'ai rejoint le BDE en tant que membre du pôle créa. Nous avons remporté la campagne en mai 2025.",
+      "slug": "exalte",
+      "title": "EXALTE",
       "sections": [
         {
-          "title": "Logo simplifié",
           "caption": "",
+          "title": "Logo simplifié",
           "photos": [
             {
               "src": "/media/a-6ecc45deae6b.webp",
@@ -5904,8 +5659,8 @@
           ]
         },
         {
-          "title": "Photobooth",
           "caption": "",
+          "title": "Photobooth",
           "photos": [
             {
               "src": "/media/a-8c368cd4a547.webp",
@@ -5927,8 +5682,6 @@
   ],
   "projects": [
     {
-      "slug": "machu-picchu",
-      "title": "Projet Machu Picchu",
       "kicker": "Documentaire",
       "date": "Juillet 2025",
       "place": "Pérou",
@@ -5941,10 +5694,14 @@
         "h": 1333,
         "alt": ""
       },
+      "moreLabel": "Plus de photos du Pérou",
+      "moreLink": "/photo/perou",
+      "slug": "machu-picchu",
+      "title": "Projet Machu Picchu",
       "sections": [
         {
-          "title": "Avant-première",
           "caption": "Cinéma Club de l'Étoile, Paris",
+          "title": "Avant-première",
           "photos": [
             {
               "src": "/media/a-ada04cf62a79.webp",
@@ -6040,8 +5797,8 @@
           ]
         },
         {
-          "title": "Photos voyage",
           "caption": "",
+          "title": "Photos voyage",
           "photos": [
             {
               "src": "/media/a-1a036de8915e.webp",
@@ -6270,56 +6027,55 @@
           ]
         }
       ],
-      "moreLabel": "Plus de photos du Pérou",
-      "moreLink": "/photo/perou",
       "pro": false,
       "color": "#d9b88c",
       "service": ""
     }
   ],
   "services": {
+    "note": "Tarifs sur devis, déplacements compris.",
     "items": [
       {
-        "id": "evenements",
-        "title": "Séminaires et événements d'entreprise",
         "short": "Événements",
         "text": "Conférences, soirées, lancements, pour votre communication interne et vos réseaux.",
-        "color": "#cdc5df"
+        "color": "#cdc5df",
+        "id": "evenements",
+        "title": "Séminaires et événements d'entreprise"
       },
       {
-        "id": "reportage",
-        "title": "Reportage photo",
         "short": "",
         "text": "Votre événement complet, retouché et livré en galerie en ligne.",
-        "color": "#1d1838"
+        "color": "#1d1838",
+        "id": "reportage",
+        "title": "Reportage photo"
       },
       {
-        "id": "interviews",
-        "title": "Interviews",
         "short": "",
         "text": "Vos équipes ou votre projet face caméra : cadrage, son, lumière et montage.",
-        "color": "#c3d0b1"
+        "color": "#c3d0b1",
+        "id": "interviews",
+        "title": "Interviews"
       },
       {
-        "id": "aftermovies",
-        "title": "Aftermovies",
         "short": "",
         "text": "Un film court et rythmé pour vos réseaux et votre site.",
-        "color": "#e9b592"
+        "color": "#e9b592",
+        "id": "aftermovies",
+        "title": "Aftermovies"
       },
       {
-        "id": "plans-commerciaux",
-        "title": "Plans commerciaux",
         "short": "",
         "text": "Vos produits, vos lieux et vos équipes, en photo et en vidéo.",
-        "color": "#6f2818"
+        "color": "#6f2818",
+        "id": "plans-commerciaux",
+        "title": "Plans commerciaux"
       },
       {
-        "id": "captation",
-        "title": "Captation",
         "short": "",
         "text": "Concerts, conférences et spectacles filmés, pour diffuser ou garder une trace.",
-        "color": "#d8dadc"
+        "color": "#d8dadc",
+        "id": "captation",
+        "title": "Captation"
       }
     ],
     "steps": [
@@ -6335,8 +6091,7 @@
         "title": "Tournage et livraison",
         "text": "Prise de vue, montage et retouche, puis vos fichiers en ligne."
       }
-    ],
-    "note": "Tarifs sur devis, déplacements compris."
+    ]
   },
   "clients": [
     {
@@ -6457,5 +6212,6 @@
       "h": 2000,
       "alt": "Créations visuelles : NEVERA, EXALTE, BAIANA"
     }
-  ]
+  ],
+  "texts": {}
 }
