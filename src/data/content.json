@@ -4500,25 +4500,18 @@
       "color": "#e6b9ae",
       "preview": [
         {
-          "src": "/media/a-a9803af88c05.webp",
-          "thumb": "/media/a-a9803af88c05-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Eau turquoise dans une grotte marine de Capri"
-        },
-        {
-          "src": "/media/a-16295ff35f2e.webp",
-          "thumb": "/media/a-16295ff35f2e-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Port de Capri et ses façades colorées sous la montagne"
-        },
-        {
           "src": "/media/a-c7179107d7df.webp",
           "thumb": "/media/a-c7179107d7df-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": "Fiat 500 rose devant une porte ancienne, Italie"
+        },
+        {
+          "src": "/media/a-d6bf9829f918.webp",
+          "thumb": "/media/a-d6bf9829f918-sm.webp",
+          "w": 2000,
+          "h": 1000,
+          "alt": "Le Vésuve au-dessus de la baie de Naples"
         },
         {
           "src": "/media/a-0121b0a95f08.webp",
@@ -4528,18 +4521,18 @@
           "alt": "Petite camionnette blanche chargée de plantes, Italie"
         },
         {
+          "src": "/media/a-45c0684b067c.webp",
+          "thumb": "/media/a-45c0684b067c-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "Phare de Punta Carena au-dessus des rochers de Capri"
+        },
+        {
           "src": "/media/a-9c34b4ab6962.webp",
           "thumb": "/media/a-9c34b4ab6962-sm.webp",
           "w": 1334,
           "h": 2000,
           "alt": "Tour rouge et immeuble jaune au bord d'une route italienne"
-        },
-        {
-          "src": "/media/a-7f23766ed3c7.webp",
-          "thumb": "/media/a-7f23766ed3c7-sm.webp",
-          "w": 1334,
-          "h": 2000,
-          "alt": "Étagères de flacons en céramique décorés de citrons"
         }
       ]
     },
