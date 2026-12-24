@@ -50,8 +50,10 @@ src/
   lib/media.ts           lecture du contenu : content, url(), typo(), rich(), ratio(), altOf(), services, trips(), personalFilms(), isPro()…
   lib/texts.ts           petites phrases des pages (défauts ; content.texts les remplace)
   lib/rows.ts            rangées des bandes : calculées à la construction, écrites en règles CSS par largeur d'écran (rien ne saute)
-  lib/grid-layout.ts     rangées des galeries ; fonction recopiée telle quelle dans la page (Grid.astro) → ne rien utiliser d'extérieur
-  lib/grid.ts            pincement de la grille (3 tailles, aucun bouton)      lib/viewer.ts  visionneuse (ressorts, gestes, clavier, molette)
+  lib/grid-layout.ts     tailles et rangées des galeries (5 sur ordinateur, 4 sur téléphone) ; fonction recopiée telle quelle dans la page (Grid.astro) → ne rien utiliser d'extérieur
+  lib/grid.ts            zoom des galeries, modèle IsepLife (doigts, pavé tactile, Ctrl + molette ; aucun bouton) : pendant le geste, un seul canvas dessine l'écran
+  lib/grid-morph.ts      calcul du passage entre deux tailles               lib/grid-bitmaps.ts + grid-worker.ts  photos décodées d'avance, hors de la page
+  lib/viewer.ts   visionneuse (ressorts, gestes, clavier, molette)
   lib/opening.ts         ouverture de l'accueil (fondu des 4 séries, pause)     lib/opening-images.ts + pages/i/  ses photos en plusieurs largeurs
   lib/film.ts            vidéo YouTube en fenêtre sur le site                   lib/site.ts    menu, apparitions, bandes vivantes, chiffres
   lib/tone.ts            teinte moyenne d'une photo, logos blancs (sharp, à la construction)   lib/color.ts  texte noir/blanc selon le fond
@@ -71,6 +73,7 @@ src/
 - **Ton** : le site vouvoie le visiteur ; l'admin tutoie Quentin. Prestation sans exemple = bande seule, jamais de photo sans rapport.
 - **Clients** : `clients[] = {name, url, logo, mono}` ; logos en couleurs, `mono` = affiché en noir pour un logo blanc (Badaboum).
 - **Téléphone** : tester à 390 px (et 320) ; champs à 16 px (sinon zoom iPhone), grilles en `minmax(0,1fr)`.
+- **Zoom des galeries (2026-12-24)** : chaque case suit les doigts jusqu'à sa place dans la taille voisine, la rangée du haut de l'écran y reste, le titre et le menu ne bougent jamais. Ne pas revenir à un « scale » de toute la grille ni aux View Transitions (elles rechargeaient toute la page, rejeté par Quentin). Guide complet : `Desktop\\IsepLife V2\\PORTFOLIO_ZOOM.md`.
 - **Texte enrichi** : `rich()` transforme `**mot**` en gras (HTML échappé).
 - 2e `astro dev` refusé si une autre session en fait tourner un : config `portfolio-build` (astro preview de `dist`, port 4330).
 
@@ -121,7 +124,7 @@ Pas de serveur : admin lit/écrit repo via API GitHub, depuis navigateur.
 
 - **Plusieurs sessions Claude (forks) peuvent travailler en même temps sur ce dossier** : toujours `git pull --rebase --autostash` avant de modifier, committer seulement ses fichiers (`git add <fichiers>`), prévenir Quentin si modifications inconnues.
 - Déploiements GitHub Pages parfois en échec côté GitHub (502, timeout, « cancelled » si deux pushs se suivent) : relancer avec `gh workflow run deploy.yml`.
-- Panneau navigateur caché met requestAnimationFrame en pause : pour tester animations, remplacer `window.requestAnimationFrame` par setTimeout dans page.
+- Panneau navigateur caché met requestAnimationFrame en pause : pour tester animations, remplacer `window.requestAnimationFrame` par setTimeout dans page. Pour la fluidité et les gestes à deux doigts : Chrome en arrière-plan (`--headless=new`) piloté par son port de débogage (`Input.dispatchTouchEvent`), depuis Node.
 
 - Bash = Git Bash sous Windows. **Python pas installé** (utiliser `node -e` pour scripts).
 - Heredocs bash avec beaucoup de backticks/apostrophes ont cassé une fois → préférer outil Write pour fichiers.

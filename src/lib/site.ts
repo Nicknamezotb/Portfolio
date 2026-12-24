@@ -14,7 +14,7 @@ export const arrive = (root: ParentNode = document) =>
 // Il s'efface quand on descend, revient dès qu'on remonte, à la couleur de la bande. Le diaphragme du logo tourne avec la page.
 function initNav() {
   const top = $('#top')!, body = document.body, root = document.documentElement, burger = $('#burger')!, menu = $('#menu')!;
-  const zones = $$('[data-nav]');
+  const zones = $$('[data-nav]'), discs = $$('.logo svg');
   let last = scrollY, asked = 0;
   const draw = () => {
     asked = 0;
@@ -28,7 +28,8 @@ function initNav() {
     top.style.color = open ? '#fff' : css.color;
     top.style.setProperty('--tb', open ? '#131417' : back);
     top.style.background = clear ? 'transparent' : back;
-    if (!still) root.style.setProperty('--tour', (y * 0.09).toFixed(1) + 'deg');
+    // posé sur les logos seulement : sur la page entière, chaque image du défilement recalculait les styles de toutes les photos
+    if (!still) discs.forEach((d) => d.style.setProperty('--tour', (y * 0.09).toFixed(1) + 'deg'));
     if (performance.now() >= nav.hush) {
       if (open || y < 80 || y < last - 4) top.classList.remove('off');
       else if (y > last + 4) top.classList.add('off');

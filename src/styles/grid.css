@@ -1,13 +1,14 @@
-/* Galerie (lib/grid.ts) */
+/* Galerie (lib/grid.ts). --gg : écart normal entre les photos ; --gk : sa part à la taille affichée (lib/grid-layout.ts) */
 .gal { --gg: clamp(6px, .8vw, 12px); display: flex; flex-wrap: wrap; gap: var(--gg); padding: 0 var(--g); }
 .gal > .gf { flex: var(--r) 1 calc(var(--r) * 220px); } /* sans JavaScript */
-.js .gal { display: grid; }
-.gr { display: flex; gap: var(--gg); width: 100%; }
+/* pan-x pan-y : le défilement reste au navigateur, le pincement est à nous. clip : le zoom ne déborde jamais sur le titre ni sur la suite */
+.js .gal { display: block; position: relative; overflow: hidden; overflow: clip; touch-action: pan-x pan-y; }
+.gs { display: grid; gap: calc(var(--gg) * var(--gk, 1)); will-change: opacity; }
+.gr { display: flex; gap: inherit; width: 100%; }
 .gr > .gf { flex: calc(var(--r) * 100) 1 0; }
 .gf:focus-visible { outline-offset: -4px; outline-width: 3px; }
-.gal[data-lv="2"] { --gg: 6px; }
+/* Dessin du passage d'une taille à l'autre, par-dessus les photos le temps du geste */
+.gal > canvas { position: absolute; pointer-events: none; opacity: 0; will-change: opacity, transform; }
 @media (max-width: 700px) {
   .gal { padding: 0 6px; --gg: 5px; }
-  .gal[data-lv="2"] { --gg: 3px; }
 }
-::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
