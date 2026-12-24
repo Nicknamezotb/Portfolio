@@ -49,6 +49,8 @@ const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content={over ? '#131417' : color} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={settings.name} />
     <meta property="og:locale" content="fr_FR" />
