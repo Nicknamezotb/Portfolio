@@ -17,6 +17,7 @@
   --y: clamp(44px, 4.6vw, 76px);
   --nav: 64px;
   --ease: cubic-bezier(.16, 1, .3, 1);
+  --soft: cubic-bezier(.3, .1, .2, 1); /* arrivées au défilement : départ progressif */
   /* titres : remplacés dans Base.astro si une autre police est choisie dans le back-office */
   --tf: 'Archivo Variable', system-ui, sans-serif;
   --tw: 600;                   /* graisse */
@@ -80,10 +81,9 @@ img { display: block; -webkit-user-drag: none; }
 .js .ph > img.in, .js .ph > img.now { opacity: 1; }
 .yt > img { object-fit: cover; } /* certaines miniatures YouTube ont des bandes noires en haut et en bas */
 .pl {
-  position: absolute; z-index: 1; left: 0; bottom: 0; width: 38px; height: 38px; padding: 12px; background: var(--k); color: #fff;
-  transition: padding .35s var(--ease), width .35s var(--ease), height .35s var(--ease);
+  position: absolute; z-index: 1; left: 12px; bottom: 12px; width: 36px; height: 36px; padding: 10px;
+  border-radius: 50%; background: #0d0e10b8; color: #fff; /* immobile au survol : seule la photo bouge */
 }
-a:hover .pl { width: 52px; height: 52px; padding: 17px; }
 a.ph[data-l] { cursor: zoom-in; }
 
 /* ---------- Bande ---------- */
@@ -105,9 +105,11 @@ a.ph[data-l] { cursor: zoom-in; }
 .cap { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 9px; line-height: 1.35; }
 .cap b { font-weight: 600; }
 .gp:hover .cap b, .it:hover .cap b { text-decoration: underline; text-underline-offset: 4px; }
+/* Survol : la photo zoome un peu dans son cadre, qui ne bouge pas.
+   will-change : la carte graphique garde la photo prête, sinon elle est redessinée au départ et à l'arrivée du zoom, et ça saute. */
 @media (hover: hover) {
-  .row > * { transition: opacity .35s; }
-  .row:hover > :not(:hover) { opacity: .5; }
+  .js .row .ph > img { transition: opacity .9s, scale .7s cubic-bezier(.25, .5, .3, 1); will-change: scale; }
+  .row .ph:hover > img, .row .it:hover .ph > img { scale: 1.04; }
 }
 /* Prestation sans exemple : une seule ligne de texte */
 .seul .bt p { max-width: none; }
@@ -117,15 +119,15 @@ a.ph[data-l] { cursor: zoom-in; }
   .seul h2 { width: clamp(230px, 20vw, 340px); flex: none; }
   .seul .bt .lk { margin: 0 0 0 auto; white-space: nowrap; }
 }
-/* Arrivée d'une bande : le nom monte, les photos se dévoilent l'une après l'autre */
-.js .bd .bt > * { transition: opacity .7s, transform .9s var(--ease); }
-.js .bd .row .ph { transition: clip-path .95s var(--ease), opacity .35s; transition-delay: calc(var(--n, 0) * 85ms), 0s; }
-.js .bd:not(.in) .bt > * { opacity: 0; transform: translateY(18px); }
-.js .bd:not(.in) .row .ph { clip-path: inset(0 0 100% 0); }
-.js .bd .cap { transition: opacity .6s .35s; }
-.js .bd:not(.in) .cap { opacity: 0; }
-.js .rv { transition: opacity .7s, transform .9s var(--ease); }
-.js .rv:not(.in) { opacity: 0; transform: translateY(18px); }
+/* Arrivées : textes et rangées montent un peu en entrant dans l'écran, les photos en fondu l'une après l'autre.
+   Le fondu des photos est une animation, pas une transition : il ne se mélange pas au zoom du survol. */
+.js .rv, .js .bd .bt > * { transition: opacity .9s var(--soft), transform 1s var(--soft); }
+.js .bd .row { transition: transform 1s var(--soft); }
+.js .rv:not(.in), .js .bd .bt:not(.in) > *, .js .bd .row:not(.in) :is(.ph, .cap) { opacity: 0; }
+.js .rv:not(.in), .js .bd .bt:not(.in) > *, .js .bd .row:not(.in) { transform: translateY(22px); }
+.js .bd .row.in .ph { animation: fondu .9s var(--soft) min(var(--n, 0) * 80ms, 480ms) backwards; }
+.js .bd .row.in .cap { animation: fondu .8s var(--soft) .3s backwards; }
+@keyframes fondu { from { opacity: 0; } }
 
 /* ---------- Menu ---------- */
 .top {
@@ -227,6 +229,7 @@ a.ph[data-l] { cursor: zoom-in; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; }
-  .js .rv, .js .bd .bt > *, .js .bd .cap { opacity: 1 !important; transform: none !important; }
-  .js .bd .row .ph { clip-path: none !important; }
+  .js .rv, .js .bd .bt > *, .js .bd .row:not(.in) :is(.ph, .cap) { opacity: 1 !important; }
+  .js .rv, .js .bd .bt > *, .js .bd .row { transform: none !important; }
+  .row .ph > img { scale: none !important; }
 }

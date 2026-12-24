@@ -16,9 +16,8 @@ const campaigns = await Promise.all(content.creations.filter((c) => !isPro(c)).m
   const i = Math.max(0, white.indexOf(night));
   return { ...c, logo: all[i], dark: !night && white[i] };
 }));
-const color = journeys[0]?.color ?? '#d9b88c';
 ---
-<Base title="Projets perso" section="Projets perso" color={color} image="perso" description="Mes voyages, mes documentaires et mes campagnes étudiantes, en photo et en vidéo.">
+<Base title="Projets perso" section="Projets perso" image="perso" description="Mes voyages, mes documentaires et mes campagnes étudiantes, en photo et en vidéo.">
   <header class="hd" data-nav>
     <h1 class="big">Projets perso</h1>
     <p class="lead">{typo(texts.perso)}</p>
@@ -65,7 +64,6 @@ const color = journeys[0]?.color ?? '#d9b88c';
   }
 </style>
 <style is:global>
-  .une { padding-top: 4px; }
   .une h2 { font-size: calc(clamp(26px, 2.6vw, 40px) * var(--tz)); }
   @media (max-width: 700px) { .une .row { --bh: 226px; } }
 </style>

@@ -49,17 +49,17 @@ const logos = clients.filter((c) => c.logo);
 </Base>
 
 <style>
-  .me { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 24px clamp(24px, 3.4vw, 60px); align-items: end; padding-bottom: var(--y); }
-  .me > div:nth-child(2) { display: grid; gap: 14px; align-self: center; }
+  .me { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 24px clamp(24px, 3.4vw, 60px); align-items: center; padding-bottom: var(--y); }
+  .me > div:nth-child(2) { display: grid; gap: 14px; }
   .fold p + p { margin-top: 12px; }
   .fold p { max-width: 42em; }
   .fold .lead { max-width: 36em; }
   .me > :global(.ph) { max-width: calc(66svh * .8); }
-  .cf { background: #fff; color: #131417; padding-block: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 34px; }
+  .cf { background: var(--pap); color: var(--ink); padding-block: 0 var(--y); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 34px; }
   .cf h2 { font-weight: 600; font-size: 15px; }
   .cf img { height: clamp(24px, 2vw, 32px); width: auto; max-width: 140px; object-fit: contain; }
-  .cf a { padding: 6px 0; transition: opacity .2s; }
-  .cf a:hover { opacity: .6; }
+  .cf a { padding: 6px 0; transition: scale .45s var(--soft); }
+  .cf a:hover { scale: 1.06; }
   .mono { filter: brightness(0); }
   @media (max-width: 900px) {
     .me { grid-template-columns: minmax(0, 43%) minmax(0, 1fr); gap: 18px 16px; }

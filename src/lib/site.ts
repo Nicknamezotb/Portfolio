@@ -36,6 +36,10 @@ function initNav() {
     last = y;
   };
   nav.draw = draw;
+  // Arrivée sur « Prestations » par un lien : le saut de page n'efface pas le menu, il s'effacera au prochain défilement
+  const keep = () => { nav.hush = performance.now() + 700; top.classList.remove('off'); };
+  if (location.hash === '#prestations') keep();
+  document.addEventListener('click', (e) => { if ((e.target as Element).closest('a[href$="#prestations"]')) keep(); });
   addEventListener('scroll', () => { asked ||= requestAnimationFrame(draw); }, { passive: true });
   addEventListener('resize', draw);
   draw();
@@ -80,8 +84,9 @@ function initArrivals() {
     e.target.classList.add('in');
     $$('.nbr', e.target).forEach(countUp);
     io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.rv, .bd').forEach((x) => io.observe(x));
+  }), { rootMargin: '0px 0px -8% 0px' });
+  // Rangée par rangée : celle du bas d'une bande attend d'être à l'écran. « .bd » sert aux bandes vivantes.
+  $$('.rv, .bd, .bd .bt, .bd .row').forEach((x) => io.observe(x));
 }
 
 // ---------- Bandes vivantes ----------

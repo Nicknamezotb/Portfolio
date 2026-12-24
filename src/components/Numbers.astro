@@ -8,6 +8,9 @@ const stats = content.home.stats.filter((s) => s.value.trim());
   </div>
 )}
 <style>
-  .nb { display: grid; gap: 14px; }
-  .nb b { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: clamp(26px, 2.6vw, 40px); }
+  .nb { display: grid; gap: clamp(12px, 1.2vw, 22px); }
+  .nb b { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: clamp(40px, 4.2vw, 84px); line-height: 1; }
+  .nb .mt { display: block; margin-top: 4px; font-size: clamp(14.5px, 1vw, 18px); }
+  /* à côté du portrait : la largeur de l'écran décide, « 40 000+ » tient toujours sur sa ligne */
+  @media (max-width: 900px) { .nb b { font-size: clamp(28px, 9.4vw, 72px); } }
 </style>
