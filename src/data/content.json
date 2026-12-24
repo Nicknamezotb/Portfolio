@@ -165,7 +165,20 @@
         "label": "photos livrées"
       }
     ],
-    "reviews": [],
+    "reviews": [
+      {
+        "name": "Michel Desnoues",
+        "role": "Photographe professionnel et réalisateur indépendant",
+        "service": "Aftermovie",
+        "text": "Je trouve la vidéo bien réalisée avec de bons plans de coupe, une bonne dynamique, de bons cadres, c'est très bien !"
+      },
+      {
+        "name": "Eleonore Bagnaud-Dutheil",
+        "role": "Coordinatrice Pédagogique & Office Manager, Maria School",
+        "service": "Séminaire d'entreprise",
+        "text": " Tu étais assez discret et ça c'était top !"
+      }
+    ],
     "faq": [
       {
         "q": "Combien coûte une prestation photo ou vidéo ?",
