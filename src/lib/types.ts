@@ -111,7 +111,7 @@ export type Content = {
     featured: string;              // slug de la galerie montrée en premier sur « Projets perso »
     /** Chiffres (affichés seulement si value est rempli) */
     stats: Stat[];
-    /** Avis clients (bloc masqué tant que la liste est vide) */
+    /** Avis clients : service = id de la prestation (bande de l’accueil), vide = sous la présentation */
     reviews: Review[];
     /** Questions fréquentes de la page Devis */
     faq: Faq[];

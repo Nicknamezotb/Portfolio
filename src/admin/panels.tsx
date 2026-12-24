@@ -227,15 +227,15 @@ export function Accueil() {
           </div>
         </Card>
         <Card title="Prestations"><p class="hint wide">Les bandes de couleur se règlent dans <button type="button" class="lien" onClick={() => go('prestations')}>Prestations</button>, les logos dans <button type="button" class="lien" onClick={() => go('clients')}>Logos clients</button>.</p></Card>
-        <Card title="Avis clients" hint="Le bloc « Ce qu’ils en disent » apparaît dès le premier avis. Recopie-les mot pour mot, avec l’accord du client.">
+        <Card title="Avis clients" hint="Chaque avis s’affiche sur l’accueil, dans la bande de sa prestation. Recopie-les mot pour mot, avec l’accord du client.">
           <div class="field wide">
-            <ItemList items={h.reviews} edit={(fn, tag) => set((d) => fn(d.home.reviews), tag)} name="Avis" addLabel="Ajouter un avis" empty="Aucun avis pour l’instant." title={(r) => r.name || 'Avis sans nom'} meta={(r) => [r.role, r.service].filter(Boolean).join(', ')} create={() => ({ name: '', role: '', service: '', text: '' })}
+            <ItemList items={h.reviews} edit={(fn, tag) => set((d) => fn(d.home.reviews), tag)} name="Avis" addLabel="Ajouter un avis" empty="Aucun avis pour l’instant." title={(r) => r.name || 'Avis sans nom'} meta={(r) => [r.role, c.services.items.find((s) => s.id === r.service)?.title].filter(Boolean).join(', ')} create={() => ({ name: '', role: '', service: '', text: '' })}
               render={(r, up) => (
                 <div class="grid">
                   <Area label="Avis" rows={4} value={r.text} onChange={(v) => up((x) => { x.text = v; })} />
                   <Field label="Nom" value={r.name} onChange={(v) => up((x) => { x.name = v; })} />
                   <Field label="Fonction" value={r.role} onChange={(v) => up((x) => { x.role = v; })} placeholder="Responsable communication, ISEP" />
-                  <Field label="Prestation" value={r.service} onChange={(v) => up((x) => { x.service = v; })} placeholder="Aftermovie" />
+                  <Select label="Prestation" value={r.service} onChange={(v) => up((x) => { x.service = v; })} options={[{ value: '', label: 'Aucune (sous ta présentation)' }, ...c.services.items.map((s) => ({ value: s.id, label: s.title }))]} />
                 </div>
               )} />
           </div>

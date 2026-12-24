@@ -99,6 +99,11 @@ a.ph[data-l] { cursor: zoom-in; }
 .bt p { font-size: 15.5px; line-height: 1.5; max-width: 27em; }
 .bt p.mt { font-size: 14.5px; }
 .bt .lk { margin-top: auto; }
+/* Avis clients : petite citation, dans la place libre sous le texte */
+.avis { margin: 8px 0 6px; max-width: 27em; }
+.avis blockquote { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.38; text-wrap: pretty; }
+.avis figcaption { margin-top: 3px; font-size: 13px; line-height: 1.4; opacity: .76; }
+.avis figcaption b { font-weight: 600; }
 .rows { display: grid; gap: clamp(16px, 1.6vw, 26px); }
 .row { display: flex; gap: var(--gap); align-items: flex-start; }
 .row > .ph, .row > .it { flex: calc(var(--r) * 100) 1 0; }
@@ -207,6 +212,8 @@ a.ph[data-l] { cursor: zoom-in; }
   .bd { padding-block: 26px; gap: 14px; }
   .bt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 16px; align-items: baseline; }
   .bt .lk { margin: 0; grid-area: 1/2; }
+  .bt .avis { grid-column: 1/-1; margin: 6px 0 0; }
+  .avis blockquote { font-size: 14.5px; }
   .bt p { grid-column: 1/-1; font-size: 14.5px; line-height: 1.42; opacity: .88; }
   /* les photos se font glisser, la suivante dépasse toujours un peu */
   .row {

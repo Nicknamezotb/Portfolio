@@ -169,13 +169,13 @@
       {
         "name": "Michel Desnoues",
         "role": "Photographe professionnel et réalisateur indépendant",
-        "service": "Aftermovie",
+        "service": "aftermovies",
         "text": "Je trouve la vidéo bien réalisée avec de bons plans de coupe, une bonne dynamique, de bons cadres, c'est très bien !"
       },
       {
         "name": "Eleonore Bagnaud-Dutheil",
         "role": "Coordinatrice Pédagogique & Office Manager, Maria School",
-        "service": "Séminaire d'entreprise",
+        "service": "evenements",
         "text": " Tu étais assez discret et ça c'était top !"
       },
       {
@@ -187,13 +187,13 @@
       {
         "name": "Mouhab Zitouni",
         "role": "Particulier",
-        "service": "Shooting",
+        "service": "nouvelle-prestation",
         "text": "Vous êtes les meilleurs, c'est trop stylé !"
       },
       {
         "name": "Jules Pilon",
         "role": "DJ indépendant",
-        "service": "Captation",
+        "service": "captation",
         "text": "Pouahhh mec c’est tellement beau"
       }
     ],

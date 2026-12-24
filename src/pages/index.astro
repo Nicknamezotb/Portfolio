@@ -5,6 +5,7 @@ import Band from '../components/Band.astro';
 import Links, { type LinkItem } from '../components/Links.astro';
 import Numbers from '../components/Numbers.astro';
 import Portrait from '../components/Portrait.astro';
+import Reviews from '../components/Reviews.astro';
 import Works from '../components/Works.astro';
 import { content, looseWorks, personalFilms, ratio, SAND, services, texts, trips, typo, url, worksOf } from '../lib/media';
 import { videoData } from '../lib/seo';
@@ -27,7 +28,10 @@ const wideSizes = (r: number) => `max(100vw, ${Math.round(r * 100)}vh)`;
 const tallSizes = (r: number) => `calc(max(100vw, ${Math.round(r * 100)}vh) * .75)`;
 
 const loose = looseWorks();
+// Chaque avis va dans la bande de sa prestation ; sans prestation, sous la présentation
 const reviews = home.reviews.filter((r) => r.text.trim());
+const reviewsOf = (id: string) => reviews.filter((r) => r.service === id);
+const otherReviews = reviews.filter((r) => !services.some((s) => s.id === r.service));
 const journeys = trips(), films = personalFilms().flatMap((c) => c.items).filter((v) => !v.link);
 const personal: LinkItem[] = [
   ...journeys.map((t) => ({ title: t.title, href: t.href, photo: t.photos.find((p) => ratio(p) > 1.2) ?? t.photos[0] })),
@@ -75,6 +79,7 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
     <div class="tx">
       <p class="mid rv" style="transition-delay:.1s">{typo(home.intro)}</p>
       <a class="lk" href={url('/a-propos')}>En savoir plus sur moi</a>
+      <Reviews items={otherReviews} />
     </div>
     <Numbers />
   </section>
@@ -101,21 +106,10 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
   {services.map((s) => {
     const works = worksOf(s.id), link = { href: `/contact?service=${s.id}`, label: 'Demander un devis', short: 'Devis' };
     return works.length
-      ? <Band id={s.id} color={s.color} title={s.title} text={s.text} link={link}><Works id={`w-${s.id}`} works={works} /></Band>
-      : <Band id={s.id} color={s.color} title={s.title} text={s.text} link={link} />;
+      ? <Band id={s.id} color={s.color} title={s.title} text={s.text} link={link} reviews={reviewsOf(s.id)}><Works id={`w-${s.id}`} works={works} /></Band>
+      : <Band id={s.id} color={s.color} title={s.title} text={s.text} link={link} reviews={reviewsOf(s.id)} />;
   })}
   {loose.length > 0 && <Band id="autres" color="#d8dadc" title="Autres travaux"><Works id="w-autres" works={loose} /></Band>}
-
-  {reviews.length > 0 && (
-    <section class="sec pap av" data-nav id="avis">
-      <h2 class="mid">Ce qu'ils en disent</h2>
-      <ul>
-        {reviews.map((r) => (
-          <li class="rv"><blockquote>{typo(r.text)}</blockquote><p><b>{r.name}</b>{(r.role || r.service) && <span class="mt">{[r.role, r.service].filter(Boolean).join(', ')}</span>}</p></li>
-        ))}
-      </ul>
-    </section>
-  )}
 
   {personal.length > 0 && (
     <Band id="perso" color={SAND} title="Et mes projets perso" text={texts.persoHome} link={{ href: '/perso', label: 'Tout voir' }}>
@@ -201,13 +195,6 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
   .pt0 nav { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: 15.5px; font-weight: 500; }
   .pt0 nav a { padding: 6px 0; }
   .pt0 nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
-
-  /* ---------- Avis ---------- */
-  .av { display: grid; gap: clamp(18px, 2vw, 30px); }
-  .av ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
-  .av li { display: grid; gap: 12px; align-content: start; max-width: 40em; }
-  .av blockquote { margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
-  .av b { font-weight: 600; margin-right: 10px; }
 
   @media (max-width: 900px) {
     .qi { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 18px 20px; }

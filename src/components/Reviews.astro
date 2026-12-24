@@ -1,0 +1,12 @@
+---
+// Avis clients : petite citation sous le texte de la prestation dont elle parle.
+import { typo } from '../lib/media';
+import type { Review } from '../lib/types';
+interface Props { items: Review[] }
+---
+{Astro.props.items.map((r) => (
+  <figure class="avis">
+    <blockquote>«&nbsp;{typo(r.text.trim())}&nbsp;»</blockquote>
+    <figcaption><b>{r.name}</b>{r.role && `, ${r.role}`}</figcaption>
+  </figure>
+))}
