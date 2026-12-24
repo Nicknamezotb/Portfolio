@@ -130,6 +130,25 @@
             "zoom": 1
           }
         }
+      },
+      {
+        "title": "Paris, projet perso",
+        "link": "/photo/paris",
+        "color": "#1b1c1f",
+        "wide": {
+          "src": "/media/a-3a87bb73476e.webp",
+          "thumb": "/media/a-3a87bb73476e-sm.webp",
+          "w": 1920,
+          "h": 1280,
+          "alt": "Métro aérien sur le pont de Bir-Hakeim, à Paris"
+        },
+        "tall": {
+          "src": "/media/my1mijh5wtfnp.webp",
+          "thumb": "/media/my1mijh5wtfnp-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
       }
     ],
     "stats": [
@@ -138,7 +157,7 @@
         "label": "événements"
       },
       {
-        "value": "20+",
+        "value": "25+",
         "label": "vidéos"
       },
       {
