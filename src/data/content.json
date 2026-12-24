@@ -195,6 +195,12 @@
         "role": "DJ indépendant",
         "service": "captation",
         "text": "Pouahhh mec c’est tellement beau"
+      },
+      {
+        "name": "Vidal Edel",
+        "role": "Cuisinier, Acid Lactic",
+        "service": "plans-commerciaux",
+        "text": "Je suis choqué il y a des photos tellement belles t'es un tueur !"
       }
     ],
     "faq": [
@@ -3982,13 +3988,6 @@
           "w": 2000,
           "h": 1333,
           "alt": "Macaque qui mange une banane, un tas de peaux devant lui"
-        },
-        {
-          "src": "/media/mw3qasdg2smpy.webp",
-          "thumb": "/media/mw3qasdg2smpy-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Macaque agrippé à un tronc d'arbre, la tête en bas"
         },
         {
           "src": "/media/mw3qat3o07diw.webp",
