@@ -57,6 +57,8 @@ src/
   lib/opening.ts         ouverture de l'accueil (fondu des 4 séries, pause)     lib/opening-images.ts + pages/i/  ses photos en plusieurs largeurs
   lib/film.ts            vidéo YouTube en fenêtre sur le site                   lib/site.ts    menu, apparitions, bandes vivantes, chiffres
   lib/swipe-back.ts      téléphone : glisser vers la droite = page d’avant (sinon page parente), ferme aussi menu et vidéo ; pas sur l’accueil. Rangées qui défilent, champs et visionneuse gardent leur geste, 24 px du bord laissés au téléphone (styles/swipe-back.css)
+  lib/page-under.ts      la page d’avant, visible dessous pendant ce geste : copie figée sans script gardée en quittant chaque page (sessionStorage, 8 au plus), posée dans un cadre isolé avec les seules photos de l’écran ; arrivée directe = page parente demandée au site. Appareils tactiles seulement. À l’arrivée, classes `vu` (rien ne rejoue), `net` et `wait` (la copie reste devant tant que la vraie page n’est pas prête), posées dès Base.astro
+                         Pièges : `@view-transition` reste dans Base.astro (lu trop tard dans site.css, la transition était parfois annulée) ; pas de fondu entre la copie et la page (éclair blanc). En test tactile simulé, un zoom à deux doigts fait perdre les gestes suivants : le tester en dernier
   lib/tone.ts            teinte moyenne d'une photo, logos blancs (sharp, à la construction)   lib/color.ts  texte noir/blanc selon le fond
   lib/share.ts + pages/og/  images de partage    pages/sitemap.xml.ts    public/robots.txt
   components/            Band (bande de couleur), Strip (rangée de photos qui s'ouvrent), Works (travaux d'une prestation), Links (vignettes vers des pages),

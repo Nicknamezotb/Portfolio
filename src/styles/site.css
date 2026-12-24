@@ -196,7 +196,7 @@ a.ph[data-l] { cursor: zoom-in; }
 /* ---------- Divers ---------- */
 .more { display: none; }
 .ct { display: none; }
-@view-transition { navigation: auto; }
+/* transition entre les pages : demandée dans Base.astro */
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
 ::view-transition-group(*) { animation-duration: .4s; }
 

@@ -66,7 +66,7 @@ function initNav() {
 /** Un nombre qui monte quand on le voit. */
 function countUp(el: HTMLElement) {
   const full = el.textContent!, m = full.replace(/[\s\u00a0\u202f]/g, '').match(/^(\D*)(\d+)(.*)$/);
-  if (!m || still) return;
+  if (!m || still || document.documentElement.classList.contains('vu')) return;
   const end = +m[2], write = (n: number) => m[1] + n.toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + m[3];
   el.style.minWidth = el.offsetWidth + 'px';
   let t0 = 0;
