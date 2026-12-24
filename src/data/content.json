@@ -1539,13 +1539,13 @@
       ]
     },
     {
-      "slug": "honda",
-      "title": "Honda",
       "context": "",
       "place": "",
       "year": "2026",
       "description": "Photo d'une Honda pour un particulier",
       "related": "",
+      "slug": "honda",
+      "title": "Honda",
       "photos": [
         {
           "src": "/media/my1o6b0bl5gj5.webp",
@@ -5461,17 +5461,17 @@
     "items": [
       {
         "short": "Événements",
-        "text": "Conférences, soirées, lancements, pour votre communication interne et vos réseaux.",
+        "text": "Conférences, soirées, festivals, lancements...",
         "color": "#cdc5df",
         "id": "evenements",
-        "title": "Séminaires et événements d'entreprise"
+        "title": "Événements d'entreprise"
       },
       {
-        "id": "nouvelle-prestation",
-        "title": "Shooting photo",
         "short": "",
         "text": "Photos professionnels, pour CV, portfolio, site...",
-        "color": "#c3d0b1"
+        "color": "#c3d0b1",
+        "id": "nouvelle-prestation",
+        "title": "Shooting photo"
       },
       {
         "short": "",
