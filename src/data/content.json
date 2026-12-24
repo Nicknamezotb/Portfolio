@@ -4698,6 +4698,48 @@
           "w": 1920,
           "h": 1280,
           "alt": "Mouette en plein vol dans le ciel de Paris"
+        },
+        {
+          "src": "/media/my1mij0q2xmkf.webp",
+          "thumb": "/media/my1mij0q2xmkf-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1miix0261g9.webp",
+          "thumb": "/media/my1miix0261g9-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1miiovcxrc3.webp",
+          "thumb": "/media/my1miiovcxrc3-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1mijh5wtfnp.webp",
+          "thumb": "/media/my1mijh5wtfnp-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1mijn0q1ezf.webp",
+          "thumb": "/media/my1mijn0q1ezf-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1mijkxf1myo.webp",
+          "thumb": "/media/my1mijkxf1myo-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
         }
       ],
       "pro": false,
@@ -4705,11 +4747,32 @@
       "color": "#b9c6cf",
       "preview": [
         {
-          "src": "/media/a-2fbae4d1c5bc.webp",
-          "thumb": "/media/a-2fbae4d1c5bc-sm.webp",
+          "src": "/media/my1miix0261g9.webp",
+          "thumb": "/media/my1miix0261g9-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1mijh5wtfnp.webp",
+          "thumb": "/media/my1mijh5wtfnp-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/my1mij0q2xmkf.webp",
+          "thumb": "/media/my1mij0q2xmkf-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        },
+        {
+          "src": "/media/a-3a87bb73476e.webp",
+          "thumb": "/media/a-3a87bb73476e-sm.webp",
           "w": 1920,
           "h": 1280,
-          "alt": "Pigeon et son ombre au bord de la Seine, en noir et blanc"
+          "alt": "Métro aérien sur le pont de Bir-Hakeim, à Paris"
         },
         {
           "src": "/media/a-7c8fda367de4.webp",
@@ -4719,32 +4782,11 @@
           "alt": "Musicien jouant du saxophone sur les quais de Seine"
         },
         {
-          "src": "/media/a-21f1714232ea.webp",
-          "thumb": "/media/a-21f1714232ea-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": "Bateau en bois verni sur la Seine, à Paris"
-        },
-        {
-          "src": "/media/a-b6ae9b42e26e.webp",
-          "thumb": "/media/a-b6ae9b42e26e-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": "Vendeur de tableaux sur les quais de Paris"
-        },
-        {
-          "src": "/media/a-771367d91720.webp",
-          "thumb": "/media/a-771367d91720-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "La tour Eiffel sous un ciel bleu"
-        },
-        {
-          "src": "/media/a-3a87bb73476e.webp",
-          "thumb": "/media/a-3a87bb73476e-sm.webp",
-          "w": 1920,
-          "h": 1280,
-          "alt": "Métro aérien sur le pont de Bir-Hakeim, à Paris"
+          "src": "/media/my1mijn0q1ezf.webp",
+          "thumb": "/media/my1mijn0q1ezf-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
         }
       ]
     }
