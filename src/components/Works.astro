@@ -15,7 +15,8 @@ if (v >= 0 && !shown.some((w) => w.kind === 'video')) [shown[MAX - 1], rest[v]] 
 const first = splitWorks(shown);
 const lines = [...first, ...splitWorks(rest)].map((list, i) => ({
   id: `${id}-${i + 1}`, list, more: i >= first.length,
-  css: worksCss(`${id}-${i + 1}`, list.map((w) => (w.kind === 'video' ? [filmRatio(w.video)] : w.photos.map(ratio)))),
+  // une vidéo verticale seule ferait grossir sa rangée bien au-delà des photos : elle garde la hauteur normale
+  css: worksCss(`${id}-${i + 1}`, list.map((w) => (w.kind === 'video' ? [filmRatio(w.video)] : w.photos.map(ratio))), { cap: list.some((w) => w.kind === 'video' && filmRatio(w.video) < 1) ? 1 : undefined }),
 }));
 const info = (w: Work) => (w.kind === 'video' ? [w.video.subtitle, w.video.credit, w.video.year].filter(Boolean).join(', ') : '');
 ---

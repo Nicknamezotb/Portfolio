@@ -34,6 +34,7 @@ export type RowOptions = {
   /** rangée sans colonne de texte à gauche */ wide?: boolean;
   /** nombre minimum de photos sur ordinateur */ min?: number;
   /** nombre maximum de photos sur téléphone (la rangée se fait glisser) */ phone?: number;
+  /** agrandissement maximal d'une rangée trop courte (1 = jamais plus haute que les autres) */ cap?: number;
 };
 
 type Plan = { counts: number[]; fill: number };
@@ -53,8 +54,8 @@ function byWidth(plan: (vw: number) => Plan, rules: (p: Plan) => string) {
 
 /** Peu de photos sur un très grand écran : la rangée s'arrête avant le bord plutôt que de devenir énorme. */
 const CAP = 1.5;
-const filler = (sum: number, room: number, height: number) => {
-  const missing = room / (height * CAP) - sum;
+const filler = (sum: number, room: number, height: number, cap = CAP) => {
+  const missing = room / (height * cap) - sum;
   return missing > 0.1 ? Math.ceil(missing * 4) / 4 : 0;
 };
 const rest = (id: string, fill: number) => (fill ? `#${id}::after{content:'';flex:${fill * 100} 1 0;margin-left:calc(-1*var(--gap))}` : '');
@@ -63,7 +64,7 @@ const rest = (id: string, fill: number) => (fill ? `#${id}::after{content:'';fle
  * Rangée de travaux (accueil). groups = formats des photos de chaque travail, de la plus forte à la moins forte.
  * On ajoute une photo à chaque travail, à tour de rôle, jusqu'à la bonne hauteur.
  */
-export function worksCss(id: string, groups: number[][], { scale = 1, wide = false, min, phone }: RowOptions = {}) {
+export function worksCss(id: string, groups: number[][], { scale = 1, wide = false, min, phone, cap }: RowOptions = {}) {
   const order: [number, number][] = [];
   for (let k = 0; k < Math.max(...groups.map((g) => g.length)); k++) groups.forEach((g, i) => k < g.length && order.push([i, g[k]]));
   const sum = (i: number, n: number) => groups[i].slice(0, n).reduce((a, r) => a + r, 0);
@@ -72,7 +73,7 @@ export function worksCss(id: string, groups: number[][], { scale = 1, wide = fal
     const n = fit(order.map((o) => o[1]), w, gap(vw), h, min ?? groups.length);
     const counts = groups.map(() => 0);
     order.slice(0, n).forEach(([i]) => counts[i]++);
-    return { counts, fill: filler(counts.reduce((a, k, i) => a + sum(i, k), 0), w - (n - 1) * gap(vw), h) };
+    return { counts, fill: filler(counts.reduce((a, k, i) => a + sum(i, k), 0), w - (n - 1) * gap(vw), h, cap) };
   };
   // la largeur de chaque travail suit la somme de ses formats : toutes les photos ont alors la même hauteur
   const rules = ({ counts, fill }: Plan) => counts.map((n, i) => {
@@ -85,10 +86,10 @@ export function worksCss(id: string, groups: number[][], { scale = 1, wide = fal
 }
 
 /** Rangée simple : une photo après l'autre. */
-export function stripCss(id: string, ratios: number[], { scale = 1, wide = false, min = 1, phone = 6 }: RowOptions = {}) {
+export function stripCss(id: string, ratios: number[], { scale = 1, wide = false, min = 1, phone = 6, cap }: RowOptions = {}) {
   const plan = (vw: number): Plan => {
     const w = rowWidth(vw, wide), h = target(vw) * scale, n = fit(ratios, w, gap(vw), h, min);
-    return { counts: [n], fill: filler(ratios.slice(0, n).reduce((a, r) => a + r, 0), w - (n - 1) * gap(vw), h) };
+    return { counts: [n], fill: filler(ratios.slice(0, n).reduce((a, r) => a + r, 0), w - (n - 1) * gap(vw), h, cap) };
   };
   const hide = (n: number) => (n < ratios.length ? `#${id}>:nth-child(n+${n + 1}){display:none}` : '');
   return byWidth(plan, ({ counts, fill }) => hide(counts[0]) + rest(id, fill)) + (ratios.length > phone ? `@media(max-width:${PHONE}px){${hide(phone)}}` : '');

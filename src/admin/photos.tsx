@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Crop, Photo } from '../lib/types';
 import { useStore, imgUrl, isImage, isPending, takeFiles, type Edit } from './store';
 import { photoLibrary, plural, setAlt } from './model';
+import { FramePicker } from './frame';
 import { Modal } from './ui';
 import { Icon } from './icons';
 
@@ -249,14 +250,17 @@ type OneProps = {
   /** format du cadre sur le site, si la photo y est recadrée */ aspect?: number;
   /** ce qui se pose sur la photo (aperçu de l'ouverture) */ children?: ComponentChildren;
   hint?: ComponentChildren; logo?: boolean; none?: string;
+  /** propose aussi de prendre l'image dans un fichier vidéo de l'ordinateur */ video?: boolean;
 };
 
-export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none = 'Aucune photo' }: OneProps) {
+export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none = 'Aucune photo', video }: OneProps) {
   const { waiting, upload } = useUpload((p, tag) => set((x) => { x.photo = p; }, tag));
   const input = useRef<HTMLInputElement>(null);
   const [picking, setPicking] = useState(false);
   const [crop, setCrop] = useState(false);
   const [over, setOver] = useState(false);
+  const videoInput = useRef<HTMLInputElement>(null);
+  const [film, setFilm] = useState<File | null>(null);
   return (
     <div class="field one">
       <span class="label">{label}</span>
@@ -273,11 +277,14 @@ export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none
       <div class="acts">
         <button type="button" class="btn small l" onClick={() => setPicking(true)}>{photo ? 'Changer' : 'Choisir'}</button>
         <button type="button" class="btn small l" onClick={() => input.current?.click()}>Importer</button>
+        {video && <button type="button" class="btn small l" onClick={() => videoInput.current?.click()}>Prendre dans la vidéo</button>}
         {photo && aspect && <button type="button" class="btn small l" onClick={() => setCrop(true)}>Recadrer</button>}
         {photo && <button type="button" class="btn small l red" onClick={() => set((x) => { x.photo = null; })}>Retirer</button>}
       </div>
       {hint && <span class="hint">{hint}</span>}
       <input ref={input} type="file" accept="image/*" hidden onChange={(e) => { upload(e.currentTarget.files, 1); e.currentTarget.value = ''; }} />
+      {video && <input ref={videoInput} type="file" accept="video/*" hidden onChange={(e) => { setFilm(e.currentTarget.files?.[0] ?? null); e.currentTarget.value = ''; }} />}
+      {film && <FramePicker file={film} onClose={() => setFilm(null)} onPick={(image) => upload([image], 1)} />}
       {picking && <PhotoPicker single exclude={photo ? [photo] : []} onClose={() => setPicking(false)} onPick={([p]) => { set((x) => { x.photo = structuredClone(p); delete x.photo.crop; }); setPicking(false); }} />}
       {crop && photo && aspect && <Cropper photo={photo} aspect={aspect} onClose={() => setCrop(false)} onSave={(c) => { set((x) => { if (!x.photo) return; if (c) x.photo.crop = c; else delete x.photo.crop; }); setCrop(false); }} />}
     </div>

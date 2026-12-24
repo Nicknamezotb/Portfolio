@@ -8,7 +8,7 @@ import Pic from './Pic.astro';
 export type LinkItem = { title: string; href?: string; photo?: Photo; video?: Video; info?: string };
 interface Props { id: string; items: LinkItem[]; options?: RowOptions }
 const { id, items, options } = Astro.props;
-const css = stripCss(id, items.map((x) => (x.photo ? ratio(x.photo) : filmRatio(x.video!))), options);
+const css = stripCss(id, items.map((x) => (x.photo ? ratio(x.photo) : filmRatio(x.video!))), { ...options, cap: items.some((x) => x.video && filmRatio(x.video) < 1) ? 1 : undefined });
 ---
 <style is:inline set:html={css}></style>
 <div class="row" id={id}>

@@ -243,9 +243,9 @@ export function VideoSheet({ at, onClose }: { at: Pick<VideoRef, 'c' | 'v'>; onC
         <VideoLinkField youtube={v.youtube} instagram={v.instagram ?? ''} onChange={(yt, ig) => up((y) => { y.youtube = yt; if (ig) y.instagram = ig; else delete y.instagram; })} />
         {v.instagram && (
           <div class="wide">
-            <OnePhoto label="Image de couverture" none="Ajoute une image" photo={v.cover ?? null}
+            <OnePhoto label="Image de couverture" none="Ajoute une image" video photo={v.cover ?? null}
               set={(fn, tag) => up((y) => { const box = { photo: y.cover ?? null }; fn(box); if (box.photo) y.cover = box.photo; else delete y.cover; }, tag)}
-              hint="Instagram ne la fournit pas : fais une capture de la vidéo et importe-la." />
+              hint="Instagram ne la fournit pas. « Prendre dans la vidéo » lit le fichier sur ton ordinateur, sans l'envoyer sur le site." />
           </div>
         )}
         <Select label="Où la montrer" wide value={isPro(v) ? `s:${v.service ?? ''}` : `c:${at.c}`} options={options} hint={owner ? `Elle est montrée sur la page de la campagne « ${owner.title} », pas une deuxième fois ici.` : undefined}

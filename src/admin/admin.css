@@ -285,6 +285,11 @@ figure.ptile[draggable] { cursor: grab; }
 .frame.empty { color: var(--soft); font-size: 14px; }
 .frame.empty > span:not(.spin) { padding: 8px; text-align: center; }
 .frame.over { outline: 3px solid var(--blue); }
+/* Choix d'une image dans la vidéo */
+.vframe { display: grid; gap: 12px; }
+.vframe video { display: block; max-width: 100%; max-height: 50vh; margin: 0 auto; background: #0c0d0f; border-radius: var(--r1); }
+.vframe-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vframe-bar span { margin-left: auto; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .logo-frame { width: 240px; height: 110px; aspect-ratio: auto; background: #fff; padding: 14px; }
 .logo-frame > img { position: static; object-fit: contain; }
 .mono .logo-frame > img { filter: brightness(0); }
