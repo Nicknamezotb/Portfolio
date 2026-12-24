@@ -5423,22 +5423,7 @@
     "address": "5 rue Olivier Noyer, 75014 Paris",
     "host": "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
   },
-  "archive": [
-    {
-      "src": "/media/mvgs75gpbx1u2.webp",
-      "thumb": "/media/mvgs75gpbx1u2-sm.webp",
-      "w": 2000,
-      "h": 1333,
-      "alt": "Tournage d'une conférence filmée dans une église par IsepLive, caméra et ordinateur"
-    },
-    {
-      "src": "/media/creations-cover-v3.webp",
-      "thumb": "/media/creations-cover-v3-sm.webp",
-      "w": 1600,
-      "h": 2000,
-      "alt": "Créations visuelles : NEVERA, EXALTE, BAIANA"
-    }
-  ],
+  "archive": [],
   "texts": {
     "footerLine": "Photographe et vidéaste basé à Paris, disponible partout en France."
   }
