@@ -31,20 +31,63 @@
     "featured": "perou",
     "opening": [
       {
+        "title": "Thaïlande, projet perso",
+        "link": "/photo/thailande",
+        "color": "#2a2716",
+        "wide": {
+          "src": "/media/mw3qabhkuo4uh.webp",
+          "thumb": "/media/mw3qabhkuo4uh-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": ""
+        },
+        "tall": {
+          "src": "/media/mw3qa94v3fwyg.webp",
+          "thumb": "/media/mw3qa94v3fwyg-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": ""
+        }
+      },
+      {
+        "title": "Pérou, projet perso",
+        "link": "/projets/machu-picchu",
+        "color": "#d2a26a",
+        "wide": {
+          "src": "/media/a-3ad46d441db4.webp",
+          "thumb": "/media/a-3ad46d441db4-sm.webp",
+          "w": 2000,
+          "h": 1000,
+          "alt": "",
+          "crop": {
+            "x": 86.6,
+            "y": 50,
+            "zoom": 1
+          }
+        },
+        "tall": {
+          "src": "/media/a-0c992c8728b8.webp",
+          "thumb": "/media/a-0c992c8728b8-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "",
+          "crop": {
+            "x": 24.3,
+            "y": 50,
+            "zoom": 1
+          }
+        }
+      },
+      {
         "title": "Concert IsepBand",
         "link": "/photo/concert-isepband",
         "color": "#1d1838",
         "wide": {
-          "src": "/media/accueil-concert.webp",
-          "thumb": "/media/accueil-concert-sm.webp",
+          "src": "/media/a-c16de481e5ce.webp",
+          "thumb": "/media/a-c16de481e5ce-sm.webp",
           "w": 2000,
-          "h": 1120,
-          "alt": "Pianiste en concert",
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "zoom": 1
-          }
+          "h": 1333,
+          "alt": ""
         },
         "tall": {
           "src": "/media/a-63ee2cac44a1.webp",
@@ -60,87 +103,29 @@
         }
       },
       {
-        "title": "Pérou, projet perso",
-        "link": "/projets/machu-picchu",
-        "color": "#2a2716",
-        "wide": {
-          "src": "/media/a-1a036de8915e.webp",
-          "thumb": "/media/a-1a036de8915e-sm.webp",
-          "w": 2000,
-          "h": 1500,
-          "alt": "",
-          "crop": {
-            "x": 50,
-            "y": 54,
-            "zoom": 1
-          }
-        },
-        "tall": {
-          "src": "/media/a-7506ab822cc8.webp",
-          "thumb": "/media/a-7506ab822cc8-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "",
-          "crop": {
-            "x": 50,
-            "y": 50,
-            "zoom": 1
-          }
-        }
-      },
-      {
         "title": "Pizzeria AcidLactic",
         "link": "/photo/acidlactic",
         "color": "#33190c",
         "wide": {
-          "src": "/media/mw3pxwdtqu55w.webp",
-          "thumb": "/media/mw3pxwdtqu55w-sm.webp",
+          "src": "/media/mw3pyebbbpo59.webp",
+          "thumb": "/media/mw3pyebbbpo59-sm.webp",
           "w": 2000,
           "h": 1333,
           "alt": "",
           "crop": {
             "x": 50,
-            "y": 45,
+            "y": 75.8,
             "zoom": 1
           }
         },
         "tall": {
-          "src": "/media/mw3pym3c6tkrr.webp",
-          "thumb": "/media/mw3pym3c6tkrr-sm.webp",
+          "src": "/media/mw3pynu6ksnr9.webp",
+          "thumb": "/media/mw3pynu6ksnr9-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": "",
           "crop": {
-            "x": 42,
-            "y": 50,
-            "zoom": 1
-          }
-        }
-      },
-      {
-        "title": "Italie, projet perso",
-        "link": "/photo/italie",
-        "color": "#0f3540",
-        "wide": {
-          "src": "/media/a-a9803af88c05.webp",
-          "thumb": "/media/a-a9803af88c05-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "",
-          "crop": {
-            "x": 50,
-            "y": 38,
-            "zoom": 1
-          }
-        },
-        "tall": {
-          "src": "/media/a-f8af12533f12.webp",
-          "thumb": "/media/a-f8af12533f12-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "",
-          "crop": {
-            "x": 50,
+            "x": 16.1,
             "y": 50,
             "zoom": 1
           }
