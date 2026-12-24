@@ -5467,6 +5467,20 @@
         "title": "Séminaires et événements d'entreprise"
       },
       {
+        "id": "nouvelle-prestation",
+        "title": "Shooting photo",
+        "short": "",
+        "text": "Photos professionnels, pour CV, portfolio, site...",
+        "color": "#c3d0b1"
+      },
+      {
+        "short": "",
+        "text": "Vos produits, vos lieux et vos équipes, en photo et en vidéo.",
+        "color": "#6f2818",
+        "id": "plans-commerciaux",
+        "title": "Plans commerciaux"
+      },
+      {
         "short": "",
         "text": "Votre événement complet, retouché et livré en galerie en ligne.",
         "color": "#1d1838",
@@ -5489,24 +5503,10 @@
       },
       {
         "short": "",
-        "text": "Vos produits, vos lieux et vos équipes, en photo et en vidéo.",
-        "color": "#6f2818",
-        "id": "plans-commerciaux",
-        "title": "Plans commerciaux"
-      },
-      {
-        "short": "",
         "text": "Concerts, conférences et spectacles filmés, pour diffuser ou garder une trace.",
         "color": "#d8dadc",
         "id": "captation",
         "title": "Captation"
-      },
-      {
-        "id": "nouvelle-prestation",
-        "title": "Shooting photo",
-        "short": "",
-        "text": "Photos professionnels, pour CV, portfolio, site...",
-        "color": "#c3d0b1"
       }
     ],
     "steps": [
