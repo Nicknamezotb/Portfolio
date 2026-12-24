@@ -106,6 +106,10 @@ a.ph[data-l] { cursor: zoom-in; }
 .avis figcaption b { font-weight: 600; }
 .rows { display: grid; gap: clamp(16px, 1.6vw, 26px); }
 .row { display: flex; gap: var(--gap); align-items: flex-start; }
+/* Au-delà de 2 rangées : « Tout voir » (sans JavaScript, tout reste affiché) */
+.tout { display: none; min-height: 32px; }
+.js .tout { display: block; }
+.js .rows:not(.o) > .suite, .js .rows.o > .tout { display: none; }
 .row > .ph, .row > .it { flex: calc(var(--r) * 100) 1 0; }
 .gp { display: block; }
 .gp > span:first-child { display: flex; gap: var(--gap); }

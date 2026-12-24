@@ -101,7 +101,7 @@ function initLiving() {
       return r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25 && !b.matches(':hover, :focus-within') && $('.gp[data-vie]', b);
     });
     if (!seen.length) return;
-    const groups = $$('.gp[data-vie]', seen[turn++ % seen.length]);
+    const groups = $$('.gp[data-vie]', seen[turn++ % seen.length]).filter((g) => g.offsetWidth);
     const group = groups[Math.floor(Math.random() * groups.length)];
     const all = $$('.ph', group), shown = all.filter((p) => p.offsetWidth), box = shown[Math.floor(Math.random() * shown.length)];
     if (!box) return;
@@ -127,6 +127,11 @@ export function initSite() {
   initArrivals();
   initLiving();
   initCopyEmail();
+  $$('.tout').forEach((b) => b.addEventListener('click', () => {
+    const rows = b.parentElement!;
+    rows.classList.add('o');
+    $('.suite a, .suite button', rows)?.focus({ preventScroll: true });
+  }));
   $$('.fold').forEach((f) => $('.more', f)?.addEventListener('click', () => {
     f.classList.add('o');
     const next = f.children[1] as HTMLElement; next.tabIndex = -1; next.focus({ preventScroll: true });
