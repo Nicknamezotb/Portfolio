@@ -40,7 +40,7 @@ function VideoTiles({ refs, open }: { refs: VideoRef[]; open: (at: VideoRef) => 
     x.videos[a.c].items[a.v] = x.videos[b.c].items[b.v];
     x.videos[b.c].items[b.v] = v;
   });
-  return <>{refs.map((r, k) => <Tile film key={`${r.c}-${r.v}`} img={r.video.youtube ? ytThumb(r.video.youtube) : r.video.cover ? imgUrl(r.video.cover) : undefined} title={r.video.title || 'Vidéo sans titre'} meta={hasLink(r.video) ? r.video.subtitle || (r.video.youtube ? 'Vidéo' : 'Instagram') : 'Lien manquant'} onOpen={() => open(r)} i={k} n={refs.length} move={(d) => swap(k, d)} />)}</>;
+  return <>{refs.map((r, k) => <Tile film key={`${r.c}-${r.v}`} img={r.video.youtube ? ytThumb(r.video.youtube) : r.video.cover ? imgUrl(r.video.cover) : undefined} title={r.video.title || 'Vidéo sans titre'} meta={hasLink(r.video) ? r.video.subtitle || (r.video.instagram && !r.video.file ? 'Instagram' : 'Vidéo') : 'Lien manquant'} onOpen={() => open(r)} i={k} n={refs.length} move={(d) => swap(k, d)} />)}</>;
 }
 
 /* ---------- Prestations ---------- */

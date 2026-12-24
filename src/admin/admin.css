@@ -285,6 +285,7 @@ figure.ptile[draggable] { cursor: grab; }
 .frame.empty { color: var(--soft); font-size: 14px; }
 .frame.empty > span:not(.spin) { padding: 8px; text-align: center; }
 .frame.over { outline: 3px solid var(--blue); }
+.vfile video { max-width: 100%; max-height: 240px; justify-self: start; background: #0c0d0f; border-radius: var(--r1); }
 /* Choix d'une image dans la vidéo */
 .vframe { display: grid; gap: 12px; }
 .vframe video { display: block; max-width: 100%; max-height: 50vh; margin: 0 auto; background: #0c0d0f; border-radius: var(--r1); }

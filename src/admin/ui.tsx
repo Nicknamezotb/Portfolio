@@ -3,8 +3,8 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Photo } from '../lib/types';
 import { inkOn, isHex, PALETTE } from '../lib/color';
-import { useStore, imgUrl, ytThumb, type Edit } from './store';
-import { freeSlug, instagramId, moveLinks, pages, slugify, youtubeId } from './model';
+import { useStore, imgUrl, ytThumb, addVideoFile, videoUrl, pending, type Edit } from './store';
+import { freeSlug, instagramId, moveLinks, pages, slugify, videoProblem, youtubeId } from './model';
 import { photoColor } from './images';
 import { SITE_URL } from './github';
 import { Icon } from './icons';
@@ -128,6 +128,31 @@ export function VideoLinkField({ youtube, instagram, onChange }: { youtube: stri
         onChange={(v) => { const ig = instagramId(v); onChange(ig ? '' : youtubeId(v), ig); }}
         hint={youtube && youtube.length !== 11 ? <b class="warn">Ce lien n'a pas l'air d'une vidéo YouTube ou Instagram.</b> : instagram ? 'Vidéo Instagram' : undefined} />
       {youtube.length === 11 && <img src={ytThumb(youtube)} alt="Miniature de la vidéo" />}
+    </div>
+  );
+}
+
+/** Vidéo hébergée sur le site, pour celles qu'Instagram ne laisse pas lire ailleurs. */
+export function VideoFileField({ value, onChange }: { value: string; onChange: (path: string, file: File | null) => void }) {
+  const { toast } = useStore();
+  const input = useRef<HTMLInputElement>(null);
+  const blob = pending.get(`public${value}`);
+  const pick = async (f: File | undefined) => {
+    if (!f) return;
+    const problem = await videoProblem(f);
+    if (problem) toast(problem, 'err');
+    else onChange(addVideoFile(f), f);
+  };
+  return (
+    <div class="field wide vfile">
+      <span class="label">Fichier de la vidéo (facultatif)</span>
+      {value && <video src={videoUrl(value)} controls preload="metadata" playsInline />}
+      <div class="acts">
+        <button type="button" class="btn small l" onClick={() => input.current?.click()}>{value ? 'Changer' : 'Envoyer la vidéo'}</button>
+        {value && <button type="button" class="btn small l red" onClick={() => onChange('', null)}>Retirer</button>}
+      </div>
+      <span class="hint">{blob ? `Non publiée, ${(blob.size / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Mo.` : 'Pour une vidéo qu’Instagram bloque : elle se lit alors sur ton site. MP4 (H.264), 50 Mo au maximum.'}</span>
+      <input ref={input} type="file" accept="video/mp4" hidden onChange={(e) => { pick(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} />
     </div>
   );
 }

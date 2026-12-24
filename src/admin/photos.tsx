@@ -251,9 +251,10 @@ type OneProps = {
   /** ce qui se pose sur la photo (aperçu de l'ouverture) */ children?: ComponentChildren;
   hint?: ComponentChildren; logo?: boolean; none?: string;
   /** propose aussi de prendre l'image dans un fichier vidéo de l'ordinateur */ video?: boolean;
+  /** vidéo déjà choisie : inutile de la redemander, et sans image on la propose tout de suite */ source?: File | null;
 };
 
-export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none = 'Aucune photo', video }: OneProps) {
+export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none = 'Aucune photo', video, source }: OneProps) {
   const { waiting, upload } = useUpload((p, tag) => set((x) => { x.photo = p; }, tag));
   const input = useRef<HTMLInputElement>(null);
   const [picking, setPicking] = useState(false);
@@ -261,6 +262,7 @@ export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none
   const [over, setOver] = useState(false);
   const videoInput = useRef<HTMLInputElement>(null);
   const [film, setFilm] = useState<File | null>(null);
+  useEffect(() => { if (source && !photo) setFilm(source); }, [source]);
   return (
     <div class="field one">
       <span class="label">{label}</span>
@@ -277,7 +279,7 @@ export function OnePhoto({ label, photo, set, aspect, children, hint, logo, none
       <div class="acts">
         <button type="button" class="btn small l" onClick={() => setPicking(true)}>{photo ? 'Changer' : 'Choisir'}</button>
         <button type="button" class="btn small l" onClick={() => input.current?.click()}>Importer</button>
-        {video && <button type="button" class="btn small l" onClick={() => videoInput.current?.click()}>Prendre dans la vidéo</button>}
+        {video && <button type="button" class="btn small l" onClick={() => (source ? setFilm(source) : videoInput.current?.click())}>Prendre dans la vidéo</button>}
         {photo && aspect && <button type="button" class="btn small l" onClick={() => setCrop(true)}>Recadrer</button>}
         {photo && <button type="button" class="btn small l red" onClick={() => set((x) => { x.photo = null; })}>Retirer</button>}
       </div>

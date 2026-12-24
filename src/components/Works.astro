@@ -26,7 +26,7 @@ const info = (w: Work) => (w.kind === 'video' ? [w.video.subtitle, w.video.credi
       <style is:inline set:html={l.css}></style>
       <div class:list={['row', { suite: l.more }]} id={l.id}>
         {l.list.map((w, i) => w.kind === 'video' ? (
-          <Film id={w.video.youtube} ig={w.video.instagram} cover={w.video.cover} title={w.title} info={info(w)} caption={typo(w.title)} n={i * 2} />
+          <Film id={w.video.youtube} ig={w.video.instagram} cover={w.video.cover} file={w.video.file} title={w.title} info={info(w)} caption={typo(w.title)} n={i * 2} />
         ) : (
           <a class="gp" href={url(w.href)} data-vie={w.photos.length > 1 ? '' : undefined}>
             <span>{w.photos.map((p, k) => <Pic photo={p} alt={altOf(p, w.title, k)} n={i + k * l.list.length} />)}</span>

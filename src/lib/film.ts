@@ -1,4 +1,4 @@
-// Lecteur vidéo (YouTube ou Instagram) : le film s'ouvre sur le site. Rien n'est chargé depuis eux avant le clic
+// Lecteur vidéo (YouTube, Instagram ou fichier hébergé ici) : le film s'ouvre sur le site. Rien n'est chargé depuis eux avant le clic
 // (à part la miniature YouTube). Sans JavaScript, le lien ouvre YouTube ou Instagram normalement.
 import { $ } from './dom';
 
@@ -12,7 +12,7 @@ function build() {
   document.body.append(D);
   $('button', D)!.addEventListener('click', () => D!.close());
   D.addEventListener('click', (e) => { if (e.target === D!.firstElementChild) D!.close(); });
-  D.addEventListener('close', () => { $('iframe', D!)?.remove(); document.documentElement.style.overflow = ''; if (history.state?.film) history.back(); });
+  D.addEventListener('close', () => { $('iframe, video', D!)?.remove(); document.documentElement.style.overflow = ''; if (history.state?.film) history.back(); });
   addEventListener('popstate', () => { if (D!.open) D!.close(); });
   // Le lecteur d'Instagram annonce sa hauteur : on la suit, pour qu'il ne soit ni coupé ni suivi d'un vide
   addEventListener('message', (e) => {
@@ -27,26 +27,40 @@ function build() {
 
 export function initFilms() {
   document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-yt], a[data-ig]');
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-yt], a[data-ig], a[data-file]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
     if (!D) build();
-    const { yt, ig, title = 'Vidéo', info = '' } = a.dataset;
+    const { yt, ig, file, poster, title = 'Vidéo', info = '' } = a.dataset;
     $('b', D!)!.textContent = title;
     $('.mt', D!)!.textContent = info;
     const out = $<HTMLAnchorElement>('a', D!)!;
-    out.href = a.href;
+    out.href = file && ig ? `https://www.instagram.com/reel/${ig}/` : a.href;
     out.textContent = yt ? 'Voir sur YouTube' : 'Voir sur Instagram';
+    out.hidden = !yt && !ig;
     D!.setAttribute('aria-label', title);
+    const show = (el: HTMLElement) => {
+      D!.firstElementChild!.append(el);
+      D!.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      history.pushState({ film: 1 }, '');
+    };
+    // une vidéo du site se lit ici, sans passer par Instagram
+    if (file) {
+      const v = document.createElement('video');
+      v.src = file;
+      if (poster) v.poster = poster;
+      v.controls = v.autoplay = v.playsInline = true;
+      show(v);
+      v.play().catch(() => {});
+      return;
+    }
     const f = document.createElement('iframe');
     f.src = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` : `https://www.instagram.com/reel/${ig}/embed/`;
     if (!yt) { f.className = 'ig'; f.scrolling = 'no'; }
     f.title = title;
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
-    D!.firstElementChild!.append(f);
-    D!.showModal();
-    document.documentElement.style.overflow = 'hidden';
-    history.pushState({ film: 1 }, '');
+    show(f);
   });
 }

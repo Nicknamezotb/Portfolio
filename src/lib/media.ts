@@ -137,10 +137,10 @@ export function personalFilms() {
 
 export const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-/** Une vidéo vient de YouTube ou d'Instagram. */
-export const hasFilm = (v: Video) => !!(v.youtube || v.instagram);
-export const filmUrl = (v: Video) => (v.youtube ? watch(v.youtube) : `https://www.instagram.com/reel/${v.instagram}/`);
-/** Format de la vignette : 16/9 pour YouTube ; pour Instagram celui de la couverture (9/16 sans couverture). */
+/** Une vidéo vient de YouTube, d'Instagram ou d'un fichier hébergé sur le site. */
+export const hasFilm = (v: Video) => !!(v.youtube || v.instagram || v.file);
+export const filmUrl = (v: Video) => (v.youtube ? watch(v.youtube) : v.instagram ? `https://www.instagram.com/reel/${v.instagram}/` : url(v.file!));
+/** Format de la vignette : 16/9 pour YouTube ; sinon celui de la couverture (9/16 sans couverture). */
 export const filmRatio = (v: Video) => (v.youtube ? 1.778 : v.cover ? ratio(v.cover) : 0.5625);
 
 /** Miniature YouTube. La grande n'existe pas pour toutes les vidéos : on vérifie à la construction du site. */

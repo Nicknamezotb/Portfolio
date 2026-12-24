@@ -1,13 +1,14 @@
 ---
-// Miniature d'un film (YouTube ou Instagram) : un clic l'ouvre sur le site (lib/film.ts), rien n'est chargé avant.
+// Miniature d'un film (YouTube, Instagram ou fichier du site) : un clic l'ouvre sur le site (lib/film.ts), rien n'est chargé avant.
 import type { Photo } from '../lib/types';
 import { filmRatio, filmUrl, url, ytThumb } from '../lib/media';
-interface Props { id: string; title: string; info?: string; caption?: string; n?: number; ig?: string; cover?: Photo | null }
-const { id, title, info = '', caption, n = 0, ig, cover } = Astro.props;
-const video = { title, subtitle: '', credit: '', year: '', link: '', youtube: id, instagram: ig, cover };
+interface Props { id: string; title: string; info?: string; caption?: string; n?: number; ig?: string; cover?: Photo | null; file?: string }
+const { id, title, info = '', caption, n = 0, ig, cover, file } = Astro.props;
+const video = { title, subtitle: '', credit: '', year: '', link: '', youtube: id, instagram: ig, cover, file };
 const r = filmRatio(video);
+const own = !id && file ? url(file) : undefined;
 ---
-<a class="it gp" style={`--r:${r}`} href={filmUrl(video)} target="_blank" rel="noopener" data-yt={id || undefined} data-ig={id ? undefined : ig} data-title={title} data-info={info} aria-label={`Voir le film : ${title}`}>
+<a class="it gp" style={`--r:${r}`} href={own ?? filmUrl(video)} target="_blank" rel="noopener" data-yt={id || undefined} data-ig={id ? undefined : ig} data-file={own} data-poster={own && cover ? url(cover.src) : undefined} data-title={title} data-info={info} aria-label={`Voir le film : ${title}`}>
   <span><span class="ph yt" style={`--r:${r};--p:#2b2d31;--n:${n}`}>
     {id && <img src={await ytThumb(id)} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
     {!id && cover && <img src={url(cover.thumb)} alt="" width={cover.w} height={cover.h} loading="lazy" decoding="async" />}

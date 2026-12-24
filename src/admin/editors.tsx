@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import type { Content, Creation, Gallery, Photo, Project, Section, Video } from '../lib/types';
 import { useStore, imgUrl, type Edit } from './store';
 import { freeSlug, isPro, placeVideo, plural, setWhere, whereOf, type VideoRef } from './model';
-import { Area, Card, ColorField, Confirm, Field, Head, ItemList, LinkField, Modal, rename, Select, SlugField, VideoLinkField, YouTubeField, type Option } from './ui';
+import { Area, Card, ColorField, Confirm, Field, Head, ItemList, LinkField, Modal, rename, Select, SlugField, VideoFileField, VideoLinkField, YouTubeField, type Option } from './ui';
 import { BandOrder, OnePhoto, Photos } from './photos';
 import { Icon } from './icons';
 import { SITE_URL } from './github';
@@ -225,6 +225,7 @@ export const newVideo = (where: { service?: string; pro: boolean }): Video => ({
 export function VideoSheet({ at, onClose }: { at: Pick<VideoRef, 'c' | 'v'>; onClose: () => void }) {
   const { content: c, set, toast, undo } = useStore();
   const v = c.videos[at.c]?.items[at.v];
+  const [picked, setPicked] = useState<{ path: string; file: File } | null>(null);
   if (!v) return null;
   const up: Edit<Video> = (fn, tag) => set((d) => { const x = d.videos[at.c]?.items[at.v]; if (x) fn(x); }, tag);
   const owner = !isPro(v) && c.creations.find((x) => x.video.youtube && x.video.youtube === v.youtube);
@@ -240,12 +241,13 @@ export function VideoSheet({ at, onClose }: { at: Pick<VideoRef, 'c' | 'v'>; onC
       </>
     }>
       <div class="grid">
-        <VideoLinkField youtube={v.youtube} instagram={v.instagram ?? ''} onChange={(yt, ig) => up((y) => { y.youtube = yt; if (ig) y.instagram = ig; else delete y.instagram; })} />
-        {v.instagram && (
+        <VideoLinkField youtube={v.youtube} instagram={v.instagram ?? ''} onChange={(yt, ig) => up((y) => { y.youtube = yt; if (ig) y.instagram = ig; else delete y.instagram; if (yt) delete y.file; })} />
+        {!v.youtube && <VideoFileField value={v.file ?? ''} onChange={(path, file) => { up((y) => { if (path) y.file = path; else delete y.file; }); setPicked(file ? { path, file } : null); }} />}
+        {(v.instagram || v.file) && (
           <div class="wide">
-            <OnePhoto label="Image de couverture" none="Ajoute une image" video photo={v.cover ?? null}
+            <OnePhoto label="Image de couverture" none="Ajoute une image" video source={picked && picked.path === v.file ? picked.file : null} photo={v.cover ?? null}
               set={(fn, tag) => up((y) => { const box = { photo: y.cover ?? null }; fn(box); if (box.photo) y.cover = box.photo; else delete y.cover; }, tag)}
-              hint="Instagram ne la fournit pas. « Prendre dans la vidéo » lit le fichier sur ton ordinateur, sans l'envoyer sur le site." />
+              hint="C'est la vignette sur le site. « Prendre dans la vidéo » lit un fichier sur ton ordinateur." />
           </div>
         )}
         <Select label="Où la montrer" wide value={isPro(v) ? `s:${v.service ?? ''}` : `c:${at.c}`} options={options} hint={owner ? `Elle est montrée sur la page de la campagne « ${owner.title} », pas une deuxième fois ici.` : undefined}

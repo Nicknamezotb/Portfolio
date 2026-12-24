@@ -1,4 +1,5 @@
 // Suivi d'une publication : panneau en bas de l'écran et barre de progression.
+import { Fragment } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import type { DeployState } from './github';
 import { SITE_URL } from './github';
@@ -9,6 +10,7 @@ export type Job = {
   phase: Phase;
   started: number;
   photos: number;         // nombre de photos envoyées dans cette publication
+  videos: number;
   removed: number;
   done?: number; total?: number; bytesDone?: number; bytesTotal?: number; uploadStart?: number;
   deploy?: DeployState;
@@ -18,7 +20,7 @@ export type Job = {
 };
 
 const STEPS: { id: Phase; label: string }[] = [
-  { id: 'upload', label: 'Envoi des photos' },
+  { id: 'upload', label: 'Envoi des fichiers' },
   { id: 'commit', label: 'Enregistrement' },
   { id: 'deploy', label: 'Mise à jour du site' },
   { id: 'live', label: 'En ligne' },
@@ -133,7 +135,7 @@ export function PublishDock({ job, dirty, queued, onClose, onRetry }: { job: Job
             <div class="dock-body">
               {job.phase === 'upload' && job.total! > 0 && (
                 <p class="dock-meta">
-                  <b>{Math.floor(job.done! / 2)}</b>sur {job.total! / 2} photo{job.total! > 2 ? "s" : ""}
+                  {job.videos ? <Fragment><b>{job.done}</b>sur {job.total} fichier{job.total! > 1 ? 's' : ''}</Fragment> : <Fragment><b>{Math.floor(job.done! / 2)}</b>sur {job.total! / 2} photo{job.total! > 2 ? 's' : ''}</Fragment>}
                   <span>{mo(job.bytesDone!)} / {mo(job.bytesTotal!)} Mo</span>
                 </p>
               )}
@@ -141,11 +143,11 @@ export function PublishDock({ job, dirty, queued, onClose, onRetry }: { job: Job
                 {STEPS.map((s) => {
                   const i = ORDER.indexOf(s.id);
                   const state = job.phase === 'live' || i < idx ? 'done' : i === idx ? 'now' : 'todo';
-                  const skip = s.id === 'upload' && job.photos === 0;
+                  const skip = s.id === 'upload' && job.photos === 0 && job.videos === 0;
                   return (
                     <li class={`${state}${skip ? ' skip' : ''}`}>
                       <span class="st-dot">{state === 'done' ? <Icon name="check" size={12} /> : null}</span>
-                      {skip ? 'Aucune photo à envoyer' : s.label}
+                      {skip ? 'Aucun fichier à envoyer' : s.label}
                     </li>
                   );
                 })}

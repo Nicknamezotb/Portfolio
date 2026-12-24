@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Content } from '../lib/types';
 import { verify, loadContent, publish, deployStatus, siteInfo, tokenStore, SITE_URL, LOCAL, type PublishProgress } from './github';
 import { StoreCtx, useStore, addFiles, pending, onCompressing, whenIdle, type Store, type ToastAction } from './store';
-import { changes, isPro, issues, normalize, pages, photoPaths, plural, validate, videoRefs } from './model';
+import { changes, isPro, issues, normalize, pages, photoPaths, plural, validate, videoPaths, videoRefs } from './model';
 import { Login, Logo, type User } from './login';
 import { busyPhase, Pct, PublishDock, TopProgress, type Job } from './dock';
 import { Bureau } from './desk';
@@ -118,6 +118,8 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
     return Math.round(n / 2);
   }, [content, job?.phase]);
 
+  const newVideos = content ? videoPaths(content).filter((p) => pending.has(`public${p}`)).length : 0;
+
   const put = (c: Content) => { contentRef.current = c; setContent(c); if (LOCAL) (window as any).contenu = c; };
   const forget = () => { history.current = []; setSteps(0); };
 
@@ -203,27 +205,32 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
     setDiff(false);
     const t0 = Date.now();
     setSendingJson('');
-    setJob({ phase: 'wait', started: t0, photos: 0, removed: 0 });
+    setJob({ phase: 'wait', started: t0, photos: 0, videos: 0, removed: 0 });
     await whenIdle(); // attend les photos encore en préparation
 
     const snap = contentRef.current!;
     const errs = validate(snap);
-    if (errs.length) { setJob({ phase: 'error', started: t0, photos: 0, removed: 0, errors: errs }); return; }
+    if (errs.length) { setJob({ phase: 'error', started: t0, photos: 0, videos: 0, removed: 0, errors: errs }); return; }
 
-    const now = photoPaths(snap);
-    const before = photoPaths(originalRef.current!);
+    const now = new Set([...photoPaths(snap), ...videoPaths(snap)]);
+    const before = new Set([...photoPaths(originalRef.current!), ...videoPaths(originalRef.current!)]);
     const uploads = new Map<string, Blob>();
     for (const [path, blob] of pending) if (now.has(path.replace(/^public/, ''))) uploads.set(path, blob);
     const deletes = [...before].filter((p) => !now.has(p)).map((p) => `public${p}`);
-    const added = uploads.size / 2, removed = deletes.length / 2;
+    // une photo = 2 fichiers (grande et vignette), une vidéo = 1
+    const isVideo = (p: string) => p.endsWith('.mp4');
+    const videos = [...uploads.keys()].filter(isVideo).length, added = (uploads.size - videos) / 2;
+    const gone = deletes.filter(isVideo).length, removed = (deletes.length - gone) / 2;
 
     const parts = [];
     if (added) parts.push(plural(added, 'photo ajoutée', 'photos ajoutées'));
     if (removed) parts.push(plural(Math.round(removed), 'photo supprimée', 'photos supprimées'));
+    if (videos) parts.push(plural(videos, 'vidéo ajoutée', 'vidéos ajoutées'));
+    if (gone) parts.push(plural(gone, 'vidéo supprimée', 'vidéos supprimées'));
     const message = `Back-office : mise à jour du contenu${parts.length ? ` (${parts.join(', ')})` : ''}`;
 
     setSendingJson(JSON.stringify(snap));
-    setJob({ phase: 'check', started: t0, photos: added, removed });
+    setJob({ phase: 'check', started: t0, photos: added, videos, removed });
     try {
       const res = await publish(tok.current, {
         json: JSON.stringify(snap, null, 2) + '\n',
@@ -248,7 +255,7 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
       watchDeploy(res.commit);
     } catch (e: any) {
       setQueued(false);
-      setJob((j) => ({ ...(j ?? { started: t0, photos: added, removed }), phase: 'error', error: e.message || String(e) }));
+      setJob((j) => ({ ...(j ?? { started: t0, photos: added, videos, removed }), phase: 'error', error: e.message || String(e) }));
     }
   };
   const onPublish = () => { if (busy) setQueued(true); else run(); };
@@ -270,7 +277,7 @@ function Editor({ token, user, onLogout }: { token: string; user: User; onLogout
   const deployFailed = job?.phase === 'deploy' && job.deploy === 'failure';
   const status = busy ? { dot: 'busy', text: job!.phase === 'upload' ? 'Envoi en cours' : 'Publication en cours' }
     : compressing ? { dot: 'busy', text: `Préparation de ${plural(compressing, 'photo')}` }
-    : dirty ? { dot: 'warn', text: newPhotos ? `Non publié, ${plural(newPhotos, 'photo')} à envoyer` : 'Changements non publiés' }
+    : dirty ? { dot: 'warn', text: newPhotos || newVideos ? `Non publié, ${[newPhotos && plural(newPhotos, 'photo'), newVideos && plural(newVideos, 'vidéo')].filter(Boolean).join(' et ')} à envoyer` : 'Changements non publiés' }
     : deployFailed ? { dot: 'err', text: 'Le site ne s’est pas mis à jour' }
     : job?.phase === 'deploy' ? { dot: 'busy', text: 'Mise à jour du site' }
     : job?.phase === 'error' ? { dot: 'err', text: 'La publication a échoué' }

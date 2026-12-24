@@ -19,7 +19,33 @@ export function youtubeId(input: string) {
 export const instagramId = (input: string) => input.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/)?.[1] ?? '';
 
 /** La vidéo a un lien, YouTube ou Instagram. */
-export const hasLink = (v: Video) => !!(v.youtube || v.instagram);
+export const hasLink = (v: Video) => !!(v.youtube || v.instagram || v.file);
+
+export const VIDEO_MAX = 50 * 1048576;
+
+/** Pourquoi ce fichier ne peut pas aller sur le site, ou '' s'il convient. */
+export async function videoProblem(f: File) {
+  if (!/\.mp4$/i.test(f.name) && f.type !== 'video/mp4') return 'Il faut un fichier MP4 (H.264).';
+  if (f.size > VIDEO_MAX) return `Cette vidéo pèse ${Math.ceil(f.size / 1048576)} Mo, 50 au maximum : réexporte-la en 1080p, vers 6 Mbit/s.`;
+  // le H.265 (iPhone) ne se lit pas partout : son nom figure dans la fiche « moov » du fichier
+  for (let at = 0; at + 8 <= f.size;) {
+    const head = new DataView(await f.slice(at, at + 16).arrayBuffer());
+    let size = head.getUint32(0);
+    const type = String.fromCharCode(...new Uint8Array(head.buffer, 4, 4));
+    if (size === 1 && head.byteLength >= 16) size = Number(head.getBigUint64(8));
+    if (size === 0) size = f.size - at;
+    if (size < 8) break;
+    if (type === 'moov') {
+      const text = new TextDecoder('latin1').decode(await f.slice(at, at + size).arrayBuffer());
+      return /hvc1|hev1/.test(text) ? 'Cette vidéo est en H.265 : elle ne se lirait pas partout. Exporte-la en H.264.' : '';
+    }
+    at += size;
+  }
+  return 'Ce fichier ne ressemble pas à une vidéo MP4 complète.';
+}
+
+/** Vidéos hébergées sur le site (mêmes chemins que les photos : ajout et suppression suivent le contenu). */
+export const videoPaths = (c: Content): string[] => c.videos.flatMap((x) => x.items.flatMap((v) => (v.file ? [v.file] : [])));
 
 /** Une photo n'apparaît qu'une fois dans une même série. */
 const once = (l: Photo[] | undefined) => (l ?? []).filter((p, i, a) => a.findIndex((x) => x.src === p.src) === i);
@@ -191,8 +217,8 @@ export function issues(c: Content): Issue[] {
   const lost = videoRefs(c, (v) => isPro(v) && hasLink(v) && !ids.has(v.service ?? ''));
   if (lost.length) add('videos', plural(lost.length, 'vidéo sans prestation', 'vidéos sans prestation'), 'Elles sont dans « Autres travaux ».', 'prestations');
   const noLink = videoRefs(c, (v) => !hasLink(v));
-  const noCover = videoRefs(c, (v) => !v.youtube && !!v.instagram && !v.cover);
-  if (noCover.length) add('sans-couverture', plural(noCover.length, 'vidéo Instagram sans couverture', 'vidéos Instagram sans couverture'), noCover.map((x) => x.video.title || 'Sans titre').join(', '), isPro(noCover[0].video) ? 'prestations' : 'perso');
+  const noCover = videoRefs(c, (v) => !v.youtube && !!(v.instagram || v.file) && !v.cover);
+  if (noCover.length) add('sans-couverture', plural(noCover.length, 'vidéo sans couverture', 'vidéos sans couverture'), noCover.map((x) => x.video.title || 'Sans titre').join(', '), isPro(noCover[0].video) ? 'prestations' : 'perso');
   if (noLink.length) add('sans-lien', plural(noLink.length, 'vidéo sans lien', 'vidéos sans lien'), noLink.map((r) => r.video.title).join(', '), isPro(noLink[0].video) ? 'prestations' : 'perso');
   if (!c.home.reviews.some((r) => r.text.trim())) add('avis', 'Aucun avis client', 'Demande-en un après ta prochaine prestation.', 'accueil');
   const mute = shownPhotos(c).filter((p) => !p.alt?.trim()).length;

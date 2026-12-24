@@ -48,6 +48,15 @@ export const whenIdle = () => new Promise<void>((ok) => {
   const off = onCompressing((n) => { if (!n) { off(); setTimeout(ok, 60); } });
 });
 
+/** Vidéo à héberger sur le site : elle part telle quelle à la publication. Rend son adresse. */
+export function addVideoFile(file: File) {
+  const path = `/media/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}.mp4`;
+  pending.set(`public${path}`, file);
+  previews.set(path, URL.createObjectURL(file));
+  return path;
+}
+export const videoUrl = (path: string) => previews.get(path) ?? (LOCAL ? path : `${SITE_URL}${path}`);
+
 export const isImage = (f: File) => f.type.startsWith('image/') || /\.(heic|heif|avif|webp|jpe?g|png|gif|tiff?)$/i.test(f.name);
 
 export async function addFiles(files: File[], onPhoto: (p: Photo) => void, onError?: (name: string) => void) {

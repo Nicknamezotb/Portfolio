@@ -15,6 +15,6 @@ const css = stripCss(id, items.map((x) => (x.photo ? ratio(x.photo) : filmRatio(
   {items.map((x, i) => x.photo ? (
     <a class="it" href={url(x.href!)} style={`--r:${ratio(x.photo)}`}><Pic photo={x.photo} n={i} /><span class="cap"><b>{typo(x.title)}</b></span></a>
   ) : (
-    <Film id={x.video!.youtube} ig={x.video!.instagram} cover={x.video!.cover} title={x.title} info={x.info} caption={typo(x.title)} n={i} />
+    <Film id={x.video!.youtube} ig={x.video!.instagram} cover={x.video!.cover} file={x.video!.file} title={x.title} info={x.info} caption={typo(x.title)} n={i} />
   ))}
 </div>
