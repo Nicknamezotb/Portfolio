@@ -14,6 +14,8 @@ export type Video = {
   credit: string;
   year: string;
   youtube: string;
+  instagram?: string;   // code d'un reel Instagram, à la place de youtube
+  cover?: Photo | null; // couverture d'un reel, ajoutée à la main (Instagram n'en fournit pas)
   link: string;
   pro?: boolean;        // false = projet personnel (absent = prestation pro)
   service?: string;     // id de la prestation dans laquelle la vidéo est montrée (accueil)

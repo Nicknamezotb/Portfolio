@@ -1,5 +1,5 @@
-// Lecteur vidéo : le film s'ouvre sur le site, sans partir sur YouTube. Rien n'est chargé depuis YouTube avant le clic
-// (à part la miniature). Sans JavaScript, le lien ouvre YouTube normalement.
+// Lecteur vidéo (YouTube ou Instagram) : le film s'ouvre sur le site. Rien n'est chargé depuis eux avant le clic
+// (à part la miniature YouTube). Sans JavaScript, le lien ouvre YouTube ou Instagram normalement.
 import { $ } from './dom';
 
 let D: HTMLDialogElement | null = null;
@@ -14,21 +14,33 @@ function build() {
   D.addEventListener('click', (e) => { if (e.target === D!.firstElementChild) D!.close(); });
   D.addEventListener('close', () => { $('iframe', D!)?.remove(); document.documentElement.style.overflow = ''; if (history.state?.film) history.back(); });
   addEventListener('popstate', () => { if (D!.open) D!.close(); });
+  // Le lecteur d'Instagram annonce sa hauteur : on la suit, pour qu'il ne soit ni coupé ni suivi d'un vide
+  addEventListener('message', (e) => {
+    const f = D!.querySelector<HTMLIFrameElement>('iframe.ig');
+    if (!f || e.source !== f.contentWindow || typeof e.data !== 'string') return;
+    try {
+      const m = JSON.parse(e.data);
+      if (m.type === 'MEASURE' && m.details?.height > 0) f.style.height = `${Math.ceil(m.details.height)}px`;
+    } catch {}
+  });
 }
 
 export function initFilms() {
   document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-yt]');
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-yt], a[data-ig]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
     if (!D) build();
-    const { yt, title = 'Vidéo', info = '' } = a.dataset;
+    const { yt, ig, title = 'Vidéo', info = '' } = a.dataset;
     $('b', D!)!.textContent = title;
     $('.mt', D!)!.textContent = info;
-    $<HTMLAnchorElement>('a', D!)!.href = a.href;
+    const out = $<HTMLAnchorElement>('a', D!)!;
+    out.href = a.href;
+    out.textContent = yt ? 'Voir sur YouTube' : 'Voir sur Instagram';
     D!.setAttribute('aria-label', title);
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`;
+    f.src = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` : `https://www.instagram.com/reel/${ig}/embed/`;
+    if (!yt) { f.className = 'ig'; f.scrolling = 'no'; }
     f.title = title;
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     f.allowFullscreen = true;

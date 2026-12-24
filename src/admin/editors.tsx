@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import type { Content, Creation, Gallery, Photo, Project, Section, Video } from '../lib/types';
 import { useStore, imgUrl, type Edit } from './store';
 import { freeSlug, isPro, placeVideo, plural, setWhere, whereOf, type VideoRef } from './model';
-import { Area, Card, ColorField, Confirm, Field, Head, ItemList, LinkField, Modal, rename, Select, SlugField, YouTubeField, type Option } from './ui';
+import { Area, Card, ColorField, Confirm, Field, Head, ItemList, LinkField, Modal, rename, Select, SlugField, VideoLinkField, YouTubeField, type Option } from './ui';
 import { BandOrder, OnePhoto, Photos } from './photos';
 import { Icon } from './icons';
 import { SITE_URL } from './github';
@@ -240,7 +240,14 @@ export function VideoSheet({ at, onClose }: { at: Pick<VideoRef, 'c' | 'v'>; onC
       </>
     }>
       <div class="grid">
-        <YouTubeField label="Lien YouTube" value={v.youtube} onChange={(x) => up((y) => { y.youtube = x; })} />
+        <VideoLinkField youtube={v.youtube} instagram={v.instagram ?? ''} onChange={(yt, ig) => up((y) => { y.youtube = yt; if (ig) y.instagram = ig; else delete y.instagram; })} />
+        {v.instagram && (
+          <div class="wide">
+            <OnePhoto label="Image de couverture" none="Ajoute une image" photo={v.cover ?? null}
+              set={(fn, tag) => up((y) => { const box = { photo: y.cover ?? null }; fn(box); if (box.photo) y.cover = box.photo; else delete y.cover; }, tag)}
+              hint="Instagram ne la fournit pas : fais une capture de la vidéo et importe-la." />
+          </div>
+        )}
         <Select label="Où la montrer" wide value={isPro(v) ? `s:${v.service ?? ''}` : `c:${at.c}`} options={options} hint={owner ? `Elle est montrée sur la page de la campagne « ${owner.title} », pas une deuxième fois ici.` : undefined}
           onChange={(w) => { const moves = w.startsWith('c:') && Number(w.slice(2)) !== at.c; set((d) => placeVideo(d, at, w)); if (moves) { toast('Vidéo rangée'); onClose(); } }} />
         <Field label="Titre" value={v.title} onChange={(x) => up((y) => { y.title = x; })} wide max={44} />

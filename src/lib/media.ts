@@ -72,7 +72,7 @@ export const services = content.services.items;
 const known = new Set(services.map((s) => s.id));
 
 const galleryWork = (g: Gallery): Work => ({ kind: 'gallery', title: g.title, meta: count(g.photos.length, 'photo'), href: `/photo/${g.slug}`, photos: previewOf(g) });
-const videoWork = (v: Video): Work => ({ kind: 'video', title: v.title, meta: '', href: watch(v.youtube), video: v });
+const videoWork = (v: Video): Work => ({ kind: 'video', title: v.title, meta: '', href: filmUrl(v), video: v });
 const projectWork = (p: Project): Work => ({ kind: 'gallery', title: p.title, meta: p.date, href: `/projets/${p.slug}`, photos: projectPhotos(p) });
 const creationWork = (c: Creation): Work => ({ kind: 'gallery', title: c.title, meta: c.org, href: `/creations/${c.slug}`, photos: c.sections.flatMap((s) => s.photos).slice(0, 4) });
 
@@ -80,7 +80,7 @@ const creationWork = (c: Creation): Work => ({ kind: 'gallery', title: c.title, 
 export const worksOf = (id: string): Work[] => [
   ...galleries.filter((g) => isPro(g) && g.service === id).map(galleryWork),
   ...content.projects.filter((p) => isPro(p) && p.service === id).map(projectWork).filter((w) => w.kind === 'gallery' && w.photos.length),
-  ...content.videos.flatMap((c) => c.items).filter((v) => isPro(v) && v.youtube && v.service === id).map(videoWork),
+  ...content.videos.flatMap((c) => c.items).filter((v) => isPro(v) && hasFilm(v) && v.service === id).map(videoWork),
 ];
 
 /** Travaux pro rangés dans aucune prestation : montrés à part, pour que rien ne disparaisse du site. */
@@ -88,7 +88,7 @@ export const looseWorks = (): Work[] => [
   ...galleries.filter((g) => isPro(g) && !known.has(g.service ?? '')).map(galleryWork),
   ...content.projects.filter((p) => isPro(p) && !known.has(p.service ?? '')).map(projectWork),
   ...content.creations.filter(isPro).map(creationWork),
-  ...content.videos.flatMap((c) => c.items).filter((v) => isPro(v) && v.youtube && !known.has(v.service ?? '')).map(videoWork),
+  ...content.videos.flatMap((c) => c.items).filter((v) => isPro(v) && hasFilm(v) && !known.has(v.service ?? '')).map(videoWork),
 ].filter((w) => w.kind === 'video' || w.photos.length);
 
 export const serviceOf = (x: { service?: string }): Service | undefined => services.find((s) => s.id === x.service);
@@ -129,13 +129,19 @@ export function trips(): Trip[] {
 export function personalFilms() {
   const inCreation = new Set(content.creations.map((c) => c.video?.youtube).filter(Boolean));
   return content.videos
-    .map((c) => ({ ...c, items: c.items.filter((v) => !isPro(v) && v.youtube && !inCreation.has(v.youtube)) }))
+    .map((c) => ({ ...c, items: c.items.filter((v) => !isPro(v) && hasFilm(v) && !(v.youtube && inCreation.has(v.youtube))) }))
     .filter((c) => c.items.length);
 }
 
 // ---------- Vidéos ----------
 
 export const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+/** Une vidéo vient de YouTube ou d'Instagram. */
+export const hasFilm = (v: Video) => !!(v.youtube || v.instagram);
+export const filmUrl = (v: Video) => (v.youtube ? watch(v.youtube) : `https://www.instagram.com/reel/${v.instagram}/`);
+/** Format de la vignette : 16/9 pour YouTube ; pour Instagram celui de la couverture (9/16 sans couverture). */
+export const filmRatio = (v: Video) => (v.youtube ? 1.778 : v.cover ? ratio(v.cover) : 0.5625);
 
 /** Miniature YouTube. La grande n'existe pas pour toutes les vidéos : on vérifie à la construction du site. */
 const thumbs = new Map<string, Promise<string>>();

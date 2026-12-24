@@ -1,6 +1,6 @@
 // Résumé du site en texte simple, pour les IA (convention llms.txt). Produit à partir du contenu : toujours à jour, rien d'inventé.
 import type { APIRoute } from 'astro';
-import { content, galleries, isPro, paragraphs, personalFilms, plain, services, trips, watch, worksOf } from '../lib/media';
+import { content, filmUrl, galleries, isPro, paragraphs, personalFilms, plain, services, trips, worksOf } from '../lib/media';
 import { abs, clip } from '../lib/seo';
 
 export const GET: APIRoute = () => {
@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
       ...settings.socials.map((s) => `- ${s.label} : ${s.url}`)].join('\n'),
     '## Prestations',
     ...services.map((s) => [`### ${s.title}`, s.text, ...worksOf(s.id).map((w) => w.kind === 'video'
-      ? `- [${w.title}](${watch(w.video.youtube)}) : vidéo. ${[w.video.subtitle, w.video.credit].filter(Boolean).join('. ')}`
+      ? `- [${w.title}](${filmUrl(w.video)}) : vidéo. ${[w.video.subtitle, w.video.credit].filter(Boolean).join('. ')}`
       : `- [${w.title}](${abs(w.href)}) : ${w.meta}. ${note(w.href.split('/').pop()!)}`)].join('\n').replace(/[ :.]+$/gm, (m) => (m.includes('.') ? '.' : ''))),
     ...(faq.length ? ['## Questions fréquentes', ...faq.map((f) => `### ${f.q}\n${plain(f.a)}`)] : []),
     '## Projets personnels',
@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
     [...trips().flatMap((t) => [
       `- [${t.title}](${abs(t.href)}) : ${[t.film ? 'histoire et film du voyage' : t.meta, plain(t.text)].filter(Boolean).join('. ')}`,
       ...(t.href.startsWith('/projets/') && galleries.some((g) => g.slug === t.slug) ? [`- [${t.title}, les photos](${abs(`/photo/${t.slug}`)}) : ${t.meta}`] : []),
-    ]), ...personalFilms().flatMap((c) => c.items).map((v) => `- [${v.title}](${watch(v.youtube)}) : ${[v.subtitle, v.credit].filter(Boolean).join(', ')}`)].join('\n'),
+    ]), ...personalFilms().flatMap((c) => c.items).map((v) => `- [${v.title}](${filmUrl(v)}) : ${[v.subtitle, v.credit].filter(Boolean).join(', ')}`)].join('\n'),
     ...(content.creations.length ? ['## Campagnes étudiantes', content.creations.filter((c) => !isPro(c)).map((c) => `- [${c.title}](${abs(`/creations/${c.slug}`)}) : ${[c.org.replace(/\s+—\s+/g, ', '), c.year, c.work].filter(Boolean).join('. ')}`).join('\n')] : []),
     '## Autres pages',
     [`- [À propos](${abs('/a-propos')})`, `- [Demander un devis et questions fréquentes](${abs('/contact')})`, `- [Projets perso](${abs('/perso')})`, `- [Mentions légales](${abs('/mentions-legales')})`].join('\n'),

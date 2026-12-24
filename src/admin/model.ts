@@ -15,6 +15,12 @@ export function youtubeId(input: string) {
   return m ? m[1] : s;
 }
 
+/** Code d'un reel ou d'une vidéo Instagram, ou '' si ce n'est pas un lien Instagram. */
+export const instagramId = (input: string) => input.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/)?.[1] ?? '';
+
+/** La vidéo a un lien, YouTube ou Instagram. */
+export const hasLink = (v: Video) => !!(v.youtube || v.instagram);
+
 /** Une photo n'apparaît qu'une fois dans une même série. */
 const once = (l: Photo[] | undefined) => (l ?? []).filter((p, i, a) => a.findIndex((x) => x.src === p.src) === i);
 
@@ -72,6 +78,7 @@ export function photoLibrary(c: Content): PhotoGroup[] {
   for (const x of c.creations) push(x.title, x.sections.flatMap((s) => s.photos));
   push('Accueil', c.home.opening.flatMap((o) => [o.wide, o.tall]));
   push('Portrait', [c.about.photo]);
+  push('Couvertures Instagram', c.videos.flatMap((x) => x.items.map((v) => v.cover)));
   push('Mises de côté', c.archive ?? []);
   return groups;
 }
@@ -181,10 +188,12 @@ export function issues(c: Content): Issue[] {
     if (!g.photos.length) add(`vide-${g.slug}`, `« ${g.title} » est vide`, 'Elle n’apparaît pas sur le site.', `galerie/${i}`);
     else if (isPro(g) && !ids.has(g.service ?? '')) add(`range-${g.slug}`, `« ${g.title} » n’est rangée nulle part`, 'Choisis sa prestation.', `galerie/${i}`);
   });
-  const lost = videoRefs(c, (v) => isPro(v) && !!v.youtube && !ids.has(v.service ?? ''));
+  const lost = videoRefs(c, (v) => isPro(v) && hasLink(v) && !ids.has(v.service ?? ''));
   if (lost.length) add('videos', plural(lost.length, 'vidéo sans prestation', 'vidéos sans prestation'), 'Elles sont dans « Autres travaux ».', 'prestations');
-  const noLink = videoRefs(c, (v) => !v.youtube);
-  if (noLink.length) add('sans-lien', plural(noLink.length, 'vidéo sans lien YouTube', 'vidéos sans lien YouTube'), noLink.map((r) => r.video.title).join(', '), isPro(noLink[0].video) ? 'prestations' : 'perso');
+  const noLink = videoRefs(c, (v) => !hasLink(v));
+  const noCover = videoRefs(c, (v) => !v.youtube && !!v.instagram && !v.cover);
+  if (noCover.length) add('sans-couverture', plural(noCover.length, 'vidéo Instagram sans couverture', 'vidéos Instagram sans couverture'), noCover.map((x) => x.video.title || 'Sans titre').join(', '), isPro(noCover[0].video) ? 'prestations' : 'perso');
+  if (noLink.length) add('sans-lien', plural(noLink.length, 'vidéo sans lien', 'vidéos sans lien'), noLink.map((r) => r.video.title).join(', '), isPro(noLink[0].video) ? 'prestations' : 'perso');
   if (!c.home.reviews.some((r) => r.text.trim())) add('avis', 'Aucun avis client', 'Demande-en un après ta prochaine prestation.', 'accueil');
   const mute = shownPhotos(c).filter((p) => !p.alt?.trim()).length;
   if (mute) add('alt', plural(mute, 'photo à décrire', 'photos à décrire'), 'Celles des bandes de couleur. Utile pour Google Images.', 'descriptions');

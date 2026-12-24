@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Photo } from '../lib/types';
 import { inkOn, isHex, PALETTE } from '../lib/color';
 import { useStore, imgUrl, ytThumb, type Edit } from './store';
-import { freeSlug, moveLinks, pages, slugify, youtubeId } from './model';
+import { freeSlug, instagramId, moveLinks, pages, slugify, youtubeId } from './model';
 import { photoColor } from './images';
 import { SITE_URL } from './github';
 import { Icon } from './icons';
@@ -116,6 +116,18 @@ export function YouTubeField({ label = 'Vidéo YouTube', value, onChange }: { la
       <Field label={label} value={value} placeholder="Colle le lien YouTube" onChange={(v) => onChange(youtubeId(v))}
         hint={value && value.length !== 11 ? <b class="warn">Ce lien n'a pas l'air d'une vidéo YouTube.</b> : undefined} />
       {value.length === 11 && <img src={ytThumb(value)} alt="Miniature de la vidéo" />}
+    </div>
+  );
+}
+
+/** Lien d'une vidéo, YouTube ou Instagram : le back-office reconnaît lequel. */
+export function VideoLinkField({ youtube, instagram, onChange }: { youtube: string; instagram: string; onChange: (youtube: string, instagram: string) => void }) {
+  return (
+    <div class="field wide yt-field">
+      <Field label="Lien de la vidéo" value={instagram ? `https://www.instagram.com/reel/${instagram}/` : youtube} placeholder="Colle un lien YouTube ou Instagram"
+        onChange={(v) => { const ig = instagramId(v); onChange(ig ? '' : youtubeId(v), ig); }}
+        hint={youtube && youtube.length !== 11 ? <b class="warn">Ce lien n'a pas l'air d'une vidéo YouTube ou Instagram.</b> : instagram ? 'Vidéo Instagram' : undefined} />
+      {youtube.length === 11 && <img src={ytThumb(youtube)} alt="Miniature de la vidéo" />}
     </div>
   );
 }

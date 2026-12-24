@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import type { Content, Opening } from '../lib/types';
 import { TEXTS } from '../lib/texts';
 import { useStore, imgUrl, ytThumb, type Edit } from './store';
-import { freeSlug, isPro, plural, shelfFor, shownPhotos, swapNear, videoRefs, type VideoRef } from './model';
+import { freeSlug, hasLink, isPro, plural, shelfFor, shownPhotos, swapNear, videoRefs, type VideoRef } from './model';
 import { AddTile, Area, Card, ColorField, Confirm, Field, Head, ItemList, LinkField, Moves, Select, Tile, Toggle } from './ui';
 import { BandOrder, OnePhoto, PhotoSheet } from './photos';
 import { newCreation, newGallery, newProject, newVideo, VideoSheet } from './editors';
@@ -40,7 +40,7 @@ function VideoTiles({ refs, open }: { refs: VideoRef[]; open: (at: VideoRef) => 
     x.videos[a.c].items[a.v] = x.videos[b.c].items[b.v];
     x.videos[b.c].items[b.v] = v;
   });
-  return <>{refs.map((r, k) => <Tile film key={`${r.c}-${r.v}`} img={r.video.youtube ? ytThumb(r.video.youtube) : undefined} title={r.video.title || 'Vidéo sans titre'} meta={r.video.youtube ? r.video.subtitle || 'Vidéo' : 'Lien YouTube manquant'} onOpen={() => open(r)} i={k} n={refs.length} move={(d) => swap(k, d)} />)}</>;
+  return <>{refs.map((r, k) => <Tile film key={`${r.c}-${r.v}`} img={r.video.youtube ? ytThumb(r.video.youtube) : r.video.cover ? imgUrl(r.video.cover) : undefined} title={r.video.title || 'Vidéo sans titre'} meta={hasLink(r.video) ? r.video.subtitle || (r.video.youtube ? 'Vidéo' : 'Instagram') : 'Lien manquant'} onOpen={() => open(r)} i={k} n={refs.length} move={(d) => swap(k, d)} />)}</>;
 }
 
 /* ---------- Prestations ---------- */

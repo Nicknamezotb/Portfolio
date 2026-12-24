@@ -1,7 +1,7 @@
 ---
 // Les travaux d'une prestation : chacun montre une ou plusieurs photos selon la largeur de l'écran (lib/rows.ts).
 import type { Work } from '../lib/media';
-import { altOf, ratio, typo, url } from '../lib/media';
+import { altOf, filmRatio, ratio, typo, url } from '../lib/media';
 import { splitWorks, worksCss } from '../lib/rows';
 import Film from './Film.astro';
 import Pic from './Pic.astro';
@@ -9,7 +9,7 @@ interface Props { id: string; works: Work[] }
 const { id, works } = Astro.props;
 const lines = splitWorks(works).map((list, i) => ({
   id: `${id}-${i + 1}`, list,
-  css: worksCss(`${id}-${i + 1}`, list.map((w) => (w.kind === 'video' ? [1.778] : w.photos.map(ratio)))),
+  css: worksCss(`${id}-${i + 1}`, list.map((w) => (w.kind === 'video' ? [filmRatio(w.video)] : w.photos.map(ratio)))),
 }));
 const info = (w: Work) => (w.kind === 'video' ? [w.video.subtitle, w.video.credit, w.video.year].filter(Boolean).join(', ') : '');
 ---
@@ -19,7 +19,7 @@ const info = (w: Work) => (w.kind === 'video' ? [w.video.subtitle, w.video.credi
       <style is:inline set:html={l.css}></style>
       <div class="row" id={l.id}>
         {l.list.map((w, i) => w.kind === 'video' ? (
-          <Film id={w.video.youtube} title={w.title} info={info(w)} caption={typo(w.title)} n={i * 2} />
+          <Film id={w.video.youtube} ig={w.video.instagram} cover={w.video.cover} title={w.title} info={info(w)} caption={typo(w.title)} n={i * 2} />
         ) : (
           <a class="gp" href={url(w.href)} data-vie={w.photos.length > 1 ? '' : undefined}>
             <span>{w.photos.map((p, k) => <Pic photo={p} alt={altOf(p, w.title, k)} n={i + k * l.list.length} />)}</span>

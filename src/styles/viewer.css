@@ -40,3 +40,5 @@
 .fm header button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 3px; flex: none; transition: background .2s; }
 .fm header button:hover { background: #ffffff1f; }
 .fm iframe { border: 0; width: min(100%, calc((100dvh - 110px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
+/* Instagram : une carte verticale. Sa largeur suit la hauteur de l'écran (326 px au minimum) ; la hauteur exacte vient du lecteur */
+.fm iframe.ig { width: min(100%, 540px, max(326px, (100dvh - 320px) * .8)); height: 640px; aspect-ratio: auto; background: #fff; }

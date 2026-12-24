@@ -35,7 +35,7 @@ const otherReviews = reviews.filter((r) => !services.some((s) => s.id === r.serv
 const journeys = trips(), films = personalFilms().flatMap((c) => c.items).filter((v) => !v.link);
 const personal: LinkItem[] = [
   ...journeys.map((t) => ({ title: t.title, href: t.href, photo: t.photos.find((p) => ratio(p) > 1.2) ?? t.photos[0] })),
-  ...films.map((v) => ({ title: v.title, film: v.youtube, info: v.subtitle })),
+  ...films.map((v) => ({ title: v.title, video: v, info: v.subtitle })),
 ];
 
 // Vidéos montrées sur l'accueil, pour Google (la fiche « entreprise » est dans lib/seo.ts, sur toutes les pages)

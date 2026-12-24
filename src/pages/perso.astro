@@ -33,7 +33,7 @@ const jsonLd = [crumbs(['Projets perso', '/perso']), ...films.flatMap((c) => c.i
 
   {films.map((c) => (
     <Band id={anchor(c.category)} color={c.color || '#16201d'} title={c.category} meta={c.text}>
-      <Links id={`f-${anchor(c.category)}`} items={c.items.map((v) => ({ title: v.title, film: v.youtube, info: [v.subtitle, v.credit].filter(Boolean).join(', ') }))} />
+      <Links id={`f-${anchor(c.category)}`} items={c.items.map((v) => ({ title: v.title, video: v, info: [v.subtitle, v.credit].filter(Boolean).join(', ') }))} />
     </Band>
   ))}
 
