@@ -5,6 +5,7 @@ import Band from '../components/Band.astro';
 import Links from '../components/Links.astro';
 import Strip from '../components/Strip.astro';
 import { anchor, content, isPro, personalFilms, ratio, texts, trips, typo, url } from '../lib/media';
+import { crumbs, videoData } from '../lib/seo';
 import { isWhiteLogo } from '../lib/tone';
 import { inkOn, LIGHT } from '../lib/color';
 
@@ -16,8 +17,9 @@ const campaigns = await Promise.all(content.creations.filter((c) => !isPro(c)).m
   const i = Math.max(0, white.indexOf(night));
   return { ...c, logo: all[i], dark: !night && white[i] };
 }));
+const jsonLd = [crumbs(['Projets perso', '/perso']), ...films.flatMap((c) => c.items).flatMap((v) => videoData({ youtube: v.youtube, title: v.title, info: [v.subtitle, v.credit].filter(Boolean).join('. ') }))];
 ---
-<Base title="Projets perso" section="Projets perso" image="perso" description="Mes voyages, mes documentaires et mes campagnes étudiantes, en photo et en vidéo.">
+<Base title="Projets perso" seo={`Photos de voyage, documentaires et films | ${content.settings.name}`} jsonLd={jsonLd} section="Projets perso" image="perso" description="Mes voyages, mes documentaires et mes campagnes étudiantes, en photo et en vidéo.">
   <header class="hd" data-nav>
     <h1 class="big">Projets perso</h1>
     <p class="lead">{typo(texts.perso)}</p>

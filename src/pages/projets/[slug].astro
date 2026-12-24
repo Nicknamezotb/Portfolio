@@ -5,7 +5,8 @@ import Band from '../../components/Band.astro';
 import Grid from '../../components/Grid.astro';
 import Pic from '../../components/Pic.astro';
 import Strip from '../../components/Strip.astro';
-import { altOf, colorOf, content, count, galleries, galleryOf, isPro, paragraphs, plain, previewOf, projectOf, projectPhotos, ratio, rich, serviceOf, typo, url } from '../../lib/media';
+import { clip, crumbs, videoData } from '../../lib/seo';
+import { altOf, colorOf, content, count, galleries, galleryOf, isPro, paragraphs, previewOf, projectOf, projectPhotos, ratio, rich, serviceOf, typo, url } from '../../lib/media';
 
 export const getStaticPaths = () => content.projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props;
@@ -20,8 +21,9 @@ const others = beside ? sections.slice(1) : sections;
 const back = pro ? { href: service ? `/#${service.id}` : '/#prestations', label: 'Prestations' } : { href: `/perso${gallery ? `#${gallery.slug}` : ''}`, label: 'Projets perso' };
 const same = galleries.filter((g) => isPro(g) === pro && g !== gallery), after = gallery ? galleries.slice(galleries.indexOf(gallery) + 1).find((g) => same.includes(g)) : undefined;
 const next = after ?? same[0], nextProject = next && projectOf(next);
+const jsonLd = [crumbs(pro ? ['Prestations', '/#prestations'] : ['Projets perso', '/perso'], [p.title, `/projets/${p.slug}`]), ...(p.youtube ? videoData({ youtube: p.youtube, title: p.title, info: clip(story[0] ?? '', 300) }) : [])];
 ---
-<Base title={p.title} section={pro ? 'Prestations' : 'Projets perso'} color={color} image={`projet-${p.slug}`} service={service?.id} description={plain(story[0] ?? '').slice(0, 200)}>
+<Base title={p.title} section={pro ? 'Prestations' : 'Projets perso'} color={color} image={`projet-${p.slug}`} service={service?.id} jsonLd={jsonLd} seo={`${p.title}${p.kicker ? `, ${p.kicker.toLowerCase()}` : ''} | ${content.settings.name}`} description={clip(`${[p.kicker, p.place, p.date].filter(Boolean).join(', ')}. ${story[0] ?? ''}`)}>
   <header class="hd ou" data-nav>
     <div>
       <a class="back" href={url(back.href)}>{back.label}</a>

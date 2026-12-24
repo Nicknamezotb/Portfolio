@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import { content, url, PAPER } from '../lib/media';
 import { INK, inkOn } from '../lib/color';
 import { shareImages } from '../lib/share';
+import { identity } from '../lib/seo';
 // Polices préchargées : prêtes avant le premier affichage
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -15,6 +16,7 @@ import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff
 
 interface Props {
   title?: string; description?: string;
+  /** titre complet pour Google et l'onglet, à la place de « titre | nom » */ seo?: string;
   /** couleur de la page */ color?: string;
   /** menu transparent posé sur la photo d'ouverture */ over?: boolean;
   /** entrée du menu à souligner */ section?: string;
@@ -23,9 +25,9 @@ interface Props {
   noindex?: boolean; jsonLd?: object[];
 }
 const { settings, home } = content;
-const { title, description = home.tagline, color = PAPER, over = false, section, image = 'accueil', service, bareFooter, noindex, jsonLd = [] } = Astro.props;
-const fullTitle = title ? `${title} | ${settings.name}` : `${settings.name}, photographe et vidéaste à Paris`;
-const canonical = new URL(Astro.url.pathname.replace(/(.)\/+$/, '$1'), Astro.site);
+const { title, seo, description = home.tagline, color = PAPER, over = false, section, image = 'accueil', service, bareFooter, noindex, jsonLd = [] } = Astro.props;
+const fullTitle = seo ?? (title ? `${title} | ${settings.name}` : `${settings.name}, photographe et vidéaste à Paris`);
+const canonical = new URL(url(Astro.url.pathname.replace(/\.html$/, '')), Astro.site);
 const images = shareImages();
 const share = new URL(url(`/og/${images[image] ? image : 'accueil'}.jpg`), Astro.site).href;
 const { bg, text, accent } = settings.theme;
@@ -46,7 +48,7 @@ const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
     <slot name="head" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href={canonical} /></>}
     <meta name="theme-color" content={over ? '#131417' : color} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
@@ -61,7 +63,7 @@ const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd.map((x) => <script is:inline type="application/ld+json" set:html={JSON.stringify(x).replace(/</g, '\\u003c')} />)}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [...identity(), ...jsonLd] }).replace(/</g, '\\u003c')} />}
     <script is:inline>document.documentElement.classList.add('js')</script>
     <style is:inline set:html={`html:root{--pap:${bg};--ink:${text};--blue:${accent};--on-blue:${inkOn(accent) === INK ? INK : '#fff'};--page:${color};--on-page:${color === bg ? text : inkOn(color)}${font.css}}`}></style>
   </head>

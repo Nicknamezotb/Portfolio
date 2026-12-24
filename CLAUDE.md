@@ -74,6 +74,15 @@ src/
 - **Texte enrichi** : `rich()` transforme `**mot**` en gras (HTML échappé).
 - 2e `astro dev` refusé si une autre session en fait tourner un : config `portfolio-build` (astro preview de `dist`, port 4330).
 
+## Référencement (2026-12-24)
+
+- **Règle de Quentin** : le référencement ne change rien à l'écran, et pas de nouvelles pages (pages par prestation refusées).
+- `src/lib/seo.ts` : fiches schema.org (Quentin, entreprise, site sur toutes les pages ; galeries, vidéos, FAQ, fil d'Ariane selon la page), `clip()` pour les descriptions. Seulement des faits du site, jamais d'avis inventé, de texte caché ni de consigne aux IA.
+- `url()` ajoute « / » à la fin des pages : c'est la vraie adresse sur GitHub Pages. Canonique et plan du site identiques, sinon Google passe par une redirection.
+- Base.astro : `seo` = titre complet pour Google. `llms.txt` et `sitemap.xml` (avec photos) produits depuis content.json.
+- `src/data/videos.json` : date et durée de chaque vidéo YouTube, à compléter pour une nouvelle vidéo (sinon elle n'est pas déclarée à Google, sans erreur).
+- IndexNow (Bing et compatibles) prévenu à la fin de `deploy.yml` ; clé dans `public/<clé>.txt`, à ne pas supprimer. Google n'utilise pas IndexNow : Search Console.
+
 ## Back-office (`src/admin/`)
 
 Pas de serveur : admin lit/écrit repo via API GitHub, depuis navigateur.

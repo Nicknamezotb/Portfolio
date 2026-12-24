@@ -4,7 +4,9 @@ import Band from '../components/Band.astro';
 import Links from '../components/Links.astro';
 import Numbers from '../components/Numbers.astro';
 import Portrait from '../components/Portrait.astro';
-import { colorOf, content, galleries, isPro, paragraphs, plain, previewOf, ratio, rich, SAND, texts, trips, typo, url } from '../lib/media';
+import { colorOf, content, galleries, isPro, paragraphs, previewOf, ratio, rich, SAND, texts, trips, typo, url } from '../lib/media';
+
+import { abs, clip, crumbs, PERSON } from '../lib/seo';
 
 const { about, clients } = content;
 const text = paragraphs(about.text);
@@ -13,7 +15,7 @@ const pro = galleries.filter(isPro).map((g) => ({ title: g.title, href: `/photo/
 const own = trips().map((t) => ({ title: t.title, href: t.href, photo: wide(t.photos) }));
 const logos = clients.filter((c) => c.logo);
 ---
-<Base title="À propos" section="À propos" description={plain(text[0] ?? '').slice(0, 200)}>
+<Base title="À propos" section="À propos" seo={`${content.settings.name}, photographe et vidéaste à Paris : à propos`} jsonLd={[{ '@type': 'ProfilePage', url: abs('/a-propos'), mainEntity: { '@id': PERSON } }, crumbs(['À propos', '/a-propos'])]} description={clip(text[0] ?? '')}>
   <header class="hd me" data-nav>
     <Portrait now sizes="(max-width: 900px) 43vw, 26vw" />
     <div>

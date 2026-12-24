@@ -11,9 +11,10 @@ export const texts = Object.fromEntries(Object.entries(TEXTS).map(([k, v]) => [k
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Préfixe un chemin interne avec la base du site (/ avec le domaine perso). */
+/** Préfixe un chemin interne avec la base du site (/ avec le domaine perso).
+ *  Une page finit toujours par « / » (/perso/) : c'est sa vraie adresse sur GitHub Pages, sans détour pour Google. */
 export const url = (path: string) =>
-  !path || /^(https?:|mailto:|#)/.test(path) ? path : `${base}${path.startsWith('/') ? path : '/' + path}`;
+  !path || /^(https?:|mailto:|#)/.test(path) ? path : `${base}${path.startsWith('/') ? path : '/' + path}`.replace(/^([^?#]*\/[^./?#]+)(?=[?#]|$)/, '$1/');
 
 export const ratio = (p: { w: number; h: number }) => (p.w && p.h ? +(p.w / p.h).toFixed(4) : 1.5);
 

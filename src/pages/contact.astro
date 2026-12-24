@@ -1,19 +1,17 @@
 ---
 // Demander un devis : le formulaire, comment ça se passe, les questions fréquentes.
 import Base from '../layouts/Base.astro';
-import { content, plain, rich, services, texts, typo, url } from '../lib/media';
+import { content, rich, services, texts, typo, url } from '../lib/media';
 import { encodeEmail } from '../lib/email';
+import { crumbs, faqData } from '../lib/seo';
 const { settings, home } = content;
 const { steps, note } = content.services;
 const action = settings.formspreeId ? `https://formspree.io/f/${settings.formspreeId}` : '';
 const code = encodeEmail(settings.email);
 const faq = home.faq.filter((f) => f.q.trim() && f.a.trim());
-const jsonLd = faq.length ? [{
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
-}] : [];
+const jsonLd = [...faqData(), crumbs(['Demander un devis', '/contact'])];
 ---
-<Base title="Demander un devis" bareFooter jsonLd={jsonLd} description="Demander un devis à Quentin Girard, photographe et vidéaste à Paris : événements d'entreprise, reportages, interviews, aftermovies. Réponse par e-mail.">
+<Base title="Demander un devis" seo={`Devis photographe et vidéaste à Paris | ${settings.name}`} bareFooter jsonLd={jsonLd} description="Demander un devis à Quentin Girard, photographe et vidéaste à Paris : événements d'entreprise, reportages, interviews, aftermovies. Déplacements compris, partout en France.">
   <section class="hd dv" data-nav>
     <div>
       <h1 class="big">Demander un devis</h1>

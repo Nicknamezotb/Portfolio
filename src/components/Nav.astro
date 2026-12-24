@@ -11,7 +11,7 @@ const here = Astro.url.pathname.replace(/\/+$/, '');
 <header class:list={['top', { over }]} id="top">
   <a class="logo" href={url('/')} aria-label={`${content.settings.name}, accueil`}><Logo /></a>
   <nav aria-label="Navigation principale">
-    {MENU.map((l) => <a href={l.href} class:list={{ on: section === l.label }} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
+    {MENU.map((l) => <a href={l.href} class:list={{ on: section === l.label }} aria-current={here === l.href.replace(/\/+$/, '') ? 'page' : undefined}>{l.label}</a>)}
   </nav>
   <a class="btn" href={quote}><span>Demander un devis</span><span>Devis</span></a>
   <button class="bg" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>

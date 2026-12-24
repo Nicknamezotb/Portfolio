@@ -7,9 +7,10 @@ import Numbers from '../components/Numbers.astro';
 import Portrait from '../components/Portrait.astro';
 import Works from '../components/Works.astro';
 import { content, looseWorks, personalFilms, ratio, SAND, services, texts, trips, typo, url, worksOf } from '../lib/media';
+import { videoData } from '../lib/seo';
 import { focus, openings, openingSet } from '../lib/opening-images';
 
-const { settings, home, clients, legal } = content;
+const { settings, home, clients } = content;
 const [first, ...rest] = settings.name.trim().split(/\s+/);
 
 // Même condition que dans le style ci-dessous : écran en hauteur (téléphone, tablette debout)
@@ -33,16 +34,8 @@ const personal: LinkItem[] = [
   ...films.map((v) => ({ title: v.title, film: v.youtube, info: v.subtitle })),
 ];
 
-// Fiche « entreprise » lue par Google
-const address = legal.address.match(/^(.*?),\s*(\d{5})\s+(.+)$/);
-const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'ProfessionalService',
-  name: `${settings.name}, photographe et vidéaste`, url: Astro.site?.href, description: home.tagline,
-  image: new URL(url('/og/accueil.jpg'), Astro.site).href, logo: new URL(url('/logo.svg'), Astro.site).href, areaServed: 'FR', priceRange: 'Sur devis',
-  ...(address ? { address: { '@type': 'PostalAddress', streetAddress: address[1], postalCode: address[2], addressLocality: address[3], addressCountry: 'FR' } } : {}),
-  sameAs: settings.socials.map((s) => s.url),
-  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
-}];
+// Vidéos montrées sur l'accueil, pour Google (la fiche « entreprise » est dans lib/seo.ts, sur toutes les pages)
+const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind === 'video' ? videoData({ youtube: w.video.youtube, title: w.title, info: [w.video.subtitle, w.video.credit].filter(Boolean).join('. ') }) : []));
 ---
 <Base over={slides.length > 0} jsonLd={jsonLd}>
   {slides.length > 0 && (

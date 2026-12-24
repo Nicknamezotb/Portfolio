@@ -32,3 +32,11 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Prévient Bing et les moteurs compatibles (IndexNow) que le site a changé. La clé est publique par principe.
+      # Un échec ici ne bloque jamais la mise en ligne.
+      - name: Prévenir les moteurs de recherche
+        continue-on-error: true
+        run: |
+          curl -sf --max-time 20 https://quentingirard.fr/sitemap.xml | grep -o '<url><loc>[^<]*' | sed 's/<url><loc>//' > pages.txt
+          jq -Rn '{host: "quentingirard.fr", key: "7ebde02f9e059b649b126a9d38e2acf6", keyLocation: "https://quentingirard.fr/7ebde02f9e059b649b126a9d38e2acf6.txt", urlList: [inputs]}' pages.txt > envoi.json
+          curl -s --max-time 20 -o /dev/null -w 'IndexNow : %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @envoi.json https://api.indexnow.org/indexnow

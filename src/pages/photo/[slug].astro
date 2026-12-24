@@ -4,7 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import Grid from '../../components/Grid.astro';
 import Strip from '../../components/Strip.astro';
-import { colorOf, count, galleries, isPro, previewOf, projectOf, rich, serviceOf, typo, url } from '../../lib/media';
+import { clip, crumbs, galleryData } from '../../lib/seo';
+import { colorOf, content, count, galleries, isPro, previewOf, projectOf, rich, serviceOf, typo, url } from '../../lib/media';
 
 export function getStaticPaths() {
   return galleries.map((g) => {
@@ -22,9 +23,11 @@ const back = project ? { href: `/projets/${project.slug}`, label: project.title 
 const text = g.description || g.context;
 const facts = [['Lieu', g.place !== g.title ? g.place : ''], ['Année', g.year], ['Photos', String(g.photos.length)]].filter(([, v]) => v);
 const nextProject = next && projectOf(next);
+const kind = !pro ? `${g.title} en photos` : `${g.title} : ${service?.id === 'plans-commerciaux' ? 'photos professionnelles' : 'reportage photo'}`;
+const jsonLd = [crumbs(pro ? ['Prestations', '/#prestations'] : ['Projets perso', '/perso'], [g.title, `/photo/${g.slug}`]), galleryData(g)];
 ---
-<Base title={g.title} section={pro ? 'Prestations' : 'Projets perso'} color={colorOf(g)} image={`galerie-${g.slug}`} service={service?.id}
-  description={`${g.title}${g.year ? `, ${g.year}` : ''} : ${count(g.photos.length, 'photo')}. ${text}`.trim().slice(0, 200)}>
+<Base title={g.title} seo={`${kind} | ${content.settings.name}, photographe`} jsonLd={jsonLd} section={pro ? 'Prestations' : 'Projets perso'} color={colorOf(g)} image={`galerie-${g.slug}`} service={service?.id}
+  description={clip(`${g.title}${g.year ? `, ${g.year}` : ''} : ${count(g.photos.length, 'photo')}. ${text || `Par ${content.settings.name}, photographe et vidéaste à Paris.`}`)}>
   <header class="hd" data-nav>
     <div class="bar">
       <div>

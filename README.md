@@ -1,6 +1,10 @@
-# Portfolio — Quentin Girard
+# Quentin Girard, photographe et vidéaste à Paris
 
-Site statique (Astro) publié sur GitHub Pages : https://quentingirard.fr
+**👉 Le site : [quentingirard.fr](https://quentingirard.fr/)**
+
+Événements d'entreprise, reportages photo, interviews et aftermovies, à Paris et partout en France. [Demander un devis](https://quentingirard.fr/contact/)
+
+Ce dépôt contient le code du site (Astro, publié sur GitHub Pages).
 
 ## Back-office
 
