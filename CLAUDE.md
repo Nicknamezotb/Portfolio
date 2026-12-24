@@ -82,6 +82,7 @@ src/
 - Base.astro : `seo` = titre complet pour Google. `llms.txt` et `sitemap.xml` (avec photos) produits depuis content.json.
 - `src/data/videos.json` : date et durée de chaque vidéo YouTube, à compléter pour une nouvelle vidéo (sinon elle n'est pas déclarée à Google, sans erreur).
 - IndexNow (Bing et compatibles) prévenu à la fin de `deploy.yml` ; clé dans `public/<clé>.txt`, à ne pas supprimer. Google n'utilise pas IndexNow : Search Console.
+- `public/googledf905016e17de52d.html` : preuve de propriété pour Google Search Console (compte de Quentin), à ne jamais supprimer.
 
 ## Back-office (`src/admin/`)
 
