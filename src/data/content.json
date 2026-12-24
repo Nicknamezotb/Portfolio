@@ -681,6 +681,20 @@
       "color": "",
       "preview": [
         {
+          "src": "/media/my0cmhpgei7jp.webp",
+          "thumb": "/media/my0cmhpgei7jp-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "Conférence devant une salle comble au festival Viva Learn, à Paris"
+        },
+        {
+          "src": "/media/my0cmisbxey0u.webp",
+          "thumb": "/media/my0cmisbxey0u-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "Atelier en petits groupes, assis en cercle, au festival Viva Learn"
+        },
+        {
           "src": "/media/my0cmlki8zj8h.webp",
           "thumb": "/media/my0cmlki8zj8h-sm.webp",
           "w": 2000,
@@ -700,41 +714,6 @@
           "w": 2000,
           "h": 1333,
           "alt": "Conférencier les mains levées devant l'écran Viva Learn"
-        },
-        {
-          "src": "/media/my0cmisbxey0u.webp",
-          "thumb": "/media/my0cmisbxey0u-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Atelier en petits groupes, assis en cercle, au festival Viva Learn"
-        },
-        {
-          "src": "/media/my0cmhdbvt05n.webp",
-          "thumb": "/media/my0cmhdbvt05n-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Participantes souriantes dans le public d'une conférence Viva Learn"
-        },
-        {
-          "src": "/media/my0cmmt74p0a9.webp",
-          "thumb": "/media/my0cmmt74p0a9-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Conférencier devant l'écran « Avant de se quitter : y a de la joie ! »"
-        },
-        {
-          "src": "/media/my0cmfzzub5eh.webp",
-          "thumb": "/media/my0cmfzzub5eh-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Participante souriante, une tasse à la main, pendant le café d'accueil"
-        },
-        {
-          "src": "/media/my0cmm04aznm2.webp",
-          "thumb": "/media/my0cmm04aznm2-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Deux participantes comparent leurs notes, le sourire aux lèvres"
         }
       ]
     },
@@ -921,11 +900,18 @@
       "color": "",
       "preview": [
         {
-          "src": "/media/a-aa61b86c0175.webp",
-          "thumb": "/media/a-aa61b86c0175-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Chanteuse en robe rouge accompagnée à la guitare, concert IsepBand"
+          "src": "/media/a-63ee2cac44a1.webp",
+          "thumb": "/media/a-63ee2cac44a1-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "Chanteuse de profil dans une lumière violette, concert IsepBand"
+        },
+        {
+          "src": "/media/a-46165c339d17.webp",
+          "thumb": "/media/a-46165c339d17-sm.webp",
+          "w": 1333,
+          "h": 2000,
+          "alt": "Claviériste dans la fumée bleue de la scène"
         },
         {
           "src": "/media/a-7967c694de46.webp",
@@ -933,6 +919,20 @@
           "w": 1333,
           "h": 2000,
           "alt": "Chanteuse au micro dans la fumée rouge de la scène, concert IsepBand"
+        },
+        {
+          "src": "/media/a-c16de481e5ce.webp",
+          "thumb": "/media/a-c16de481e5ce-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "Trois guitaristes sur scène dans une lumière verte"
+        },
+        {
+          "src": "/media/a-255f3b70c358.webp",
+          "thumb": "/media/a-255f3b70c358-sm.webp",
+          "w": 2000,
+          "h": 1333,
+          "alt": "Claviériste devant ses synthétiseurs, dans une lumière violette"
         },
         {
           "src": "/media/a-9b71dae27b93.webp",
@@ -949,39 +949,11 @@
           "alt": "Silhouette d'une chanteuse à contre-jour dans une lumière turquoise"
         },
         {
-          "src": "/media/a-255f3b70c358.webp",
-          "thumb": "/media/a-255f3b70c358-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Claviériste devant ses synthétiseurs, dans une lumière violette"
-        },
-        {
           "src": "/media/a-e740d7175adb.webp",
           "thumb": "/media/a-e740d7175adb-sm.webp",
           "w": 1333,
           "h": 2000,
           "alt": "Chanteur guitariste à contre-jour dans la fumée, en noir et blanc"
-        },
-        {
-          "src": "/media/a-c16de481e5ce.webp",
-          "thumb": "/media/a-c16de481e5ce-sm.webp",
-          "w": 2000,
-          "h": 1333,
-          "alt": "Trois guitaristes sur scène dans une lumière verte"
-        },
-        {
-          "src": "/media/a-46165c339d17.webp",
-          "thumb": "/media/a-46165c339d17-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "Claviériste dans la fumée bleue de la scène"
-        },
-        {
-          "src": "/media/a-63ee2cac44a1.webp",
-          "thumb": "/media/a-63ee2cac44a1-sm.webp",
-          "w": 1333,
-          "h": 2000,
-          "alt": "Chanteuse de profil dans une lumière violette, concert IsepBand"
         }
       ]
     },
@@ -1579,7 +1551,7 @@
         }
       ],
       "pro": true,
-      "service": "plans-commerciaux",
+      "service": "nouvelle-prestation",
       "color": "",
       "preview": [
         {
@@ -1703,7 +1675,7 @@
         }
       ],
       "pro": true,
-      "service": "plans-commerciaux",
+      "service": "nouvelle-prestation",
       "color": "",
       "preview": [
         {
@@ -5266,7 +5238,7 @@
         "text": "Votre événement complet, retouché et livré en galerie en ligne.",
         "color": "#1d1838",
         "id": "reportage",
-        "title": "Reportage photo"
+        "title": "Soirées et concerts"
       },
       {
         "short": "",
@@ -5295,6 +5267,13 @@
         "color": "#d8dadc",
         "id": "captation",
         "title": "Captation"
+      },
+      {
+        "id": "nouvelle-prestation",
+        "title": "Shooting photo",
+        "short": "",
+        "text": "Photos professionnels, pour CV, portfolio, site...",
+        "color": "#c3d0b1"
       }
     ],
     "steps": [
