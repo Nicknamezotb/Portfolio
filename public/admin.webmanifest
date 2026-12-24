@@ -1,8 +1,13 @@
 {
+  "id": "/admin/",
   "name": "QG Admin",
   "short_name": "QG Admin",
-  "display": "browser",
+  "lang": "fr",
+  "start_url": "/admin/",
+  "scope": "/admin",
+  "display": "standalone",
   "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icon-192.png",
