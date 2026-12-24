@@ -1,5 +1,6 @@
 // Ouverture de l'accueil : une photo plein écran, quatre séries qui se fondent l'une dans l'autre.
 import { $, $$, still, nav } from './dom';
+import { returning } from './page-under';
 
 const PAUSE = '<svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M1.5 1h3v10h-3zM7.5 1h3v10h-3z"/></svg>';
 const PLAY = '<svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 .8v10.4L11 6z"/></svg>';
@@ -15,11 +16,8 @@ export function initOpening(box = $('#ouverture')) {
   const prepare = (i: number) => { const s = slides[i], im = $<HTMLImageElement>('img', s)!; if (s.hidden) { s.style.opacity = '0'; s.hidden = false; } return im.decode().catch(() => {}); };
   const plan = (delay = EVERY) => { clearTimeout(timer); if (!paused && seen) timer = setTimeout(() => show((now + 1) % slides.length), delay); };
 
-  const show = async (i: number) => {
-    const turn = ++asked;
-    clearTimeout(timer);
-    await prepare(i);
-    if (turn !== asked) return;
+  /** Met la série devant, avec sa couleur, son titre et son repère. */
+  const face = (i: number) => {
     now = i;
     const s = slides[i], { fond = '', title = '', link: href = '' } = s.dataset;
     box.style.setProperty('--c', fond);
@@ -30,6 +28,15 @@ export function initOpening(box = $('#ouverture')) {
     marks.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', String(k === i)); });
     slides.forEach((x) => { x.style.zIndex = x === s ? '2' : '1'; });
     s.style.opacity = '';
+    return s;
+  };
+
+  const show = async (i: number) => {
+    const turn = ++asked;
+    clearTimeout(timer);
+    await prepare(i);
+    if (turn !== asked) return;
+    const s = face(i);
     const clean = () => { if (now === i) slides.forEach((x) => { if (x !== s) x.hidden = true; }); };
     if (still) clean();
     else s.animate({ opacity: [0, 1] }, { duration: 1300, easing: 'cubic-bezier(.16,1,.3,1)' }).finished.then(clean, () => {});
@@ -48,6 +55,9 @@ export function initOpening(box = $('#ouverture')) {
   marks.forEach((b, i) => b.addEventListener('click', () => { if (i !== now) show(i); }));
   new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; plan(2500); } }).observe(box);
   document.addEventListener('visibilitychange', () => { seen = !document.hidden; plan(2500); });
+  // Geste retour : l'accueil repart de la photo qu'on a vue sous la page
+  const from = returning()?.s ?? 0;
+  if (from && slides[from]) { slides.forEach((x, k) => { x.hidden = k !== from; }); face(from); }
   pause(paused);
-  if (!paused) { plan(); setTimeout(() => prepare(1), 2500); }
+  if (!paused) { plan(); setTimeout(() => prepare((now + 1) % slides.length), 2500); }
 }

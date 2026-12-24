@@ -5,12 +5,16 @@
 import { $, $$ } from './dom';
 import { gallery, type Root } from './grid-layout';
 
-/** p : adresse, w : largeur d'écran, y : défilement, b/o : bloc en haut de l'écran et décalage dedans, x : rangées déjà glissées, m : où en est le bandeau des logos (ms) */
-type View = { p: string; w: number; y: number; b: number; o: number; x: [number, number][]; m?: number; head: string; cls: string; body: string; hash?: string };
+/** p : adresse, w : largeur d'écran, y : défilement, b/o : bloc en haut de l'écran et décalage dedans, x : rangées déjà glissées, m : où en est le bandeau des logos (ms), lv : tailles des galeries, op : parties dépliées, s : photo d'ouverture de l'accueil */
+type View = { p: string; w: number; y: number; b: number; o: number; x: [number, number][]; m?: number; lv?: number[]; op?: number[]; s?: number; head: string; cls: string; body: string; hash?: string };
 
 const LIST = 'qg-vues', KEY = 'qg-vue:', MAX = 8;
 /** Téléphones et tablettes seulement : ailleurs, rien n'est gardé ni préparé. */
 export const touch = navigator.maxTouchPoints > 0;
+
+/** L'étape de l'historique où l'on est ; les navigateurs plus anciens n'ont que l'adresse. */
+export const entry = () => (window as { navigation?: { currentEntry: { key: string } | null } }).navigation?.currentEntry?.key ?? location.pathname;
+const FOLDS = '.rows, .fold';
 
 const blocks = (d: Document) => $$('#page > main > *, .foot', d).filter((e) => e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE');
 const bare = (html: string) => html.replace(/<script\b[\s\S]*?<\/script>/g, '');
@@ -36,6 +40,9 @@ export function keepView(id: string) {
   const view: View = {
     p: location.pathname, w: innerWidth, y: scrollY, b, o: b < 0 ? 0 : -all[b].getBoundingClientRect().top,
     x: $$('.row').flatMap((r, i): [number, number][] => (r.scrollLeft > 1 ? [[i, r.scrollLeft]] : [])),
+    lv: $$('.gal').map((g) => +(g.dataset.lv ?? 0)),
+    op: $$(FOLDS).flatMap((e, i) => (e.classList.contains('o') ? [i] : [])),
+    s: Math.max(0, $$('#ouverture .pt button').findIndex((e) => e.classList.contains('on'))),
     m: Number($('.def > div')?.getAnimations?.()[0]?.currentTime ?? 0),
     head: headOf(document), cls: document.body.className.replace(/\bm\b/, ''), body: bodyOf(document),
   };
@@ -52,9 +59,28 @@ export function keepView(id: string) {
   } catch { /* stockage refusé ou plein : la page d'avant sera redemandée */ }
 }
 
-const kept = (id: string, path: string): View | null => {
+export const kept = (id: string, path: string): View | null => {
   try { const v: View | null = JSON.parse(sessionStorage.getItem(KEY + id) ?? 'null'); return v?.p === path ? v : null; } catch { return null; }
 };
+/** Page rechargée par le geste retour : ce qu'on en avait gardé en la quittant. */
+export const returning = () => (document.documentElement.classList.contains('net') ? kept(entry(), location.pathname) : null);
+
+/** Avant tout le reste, une page rechargée reprend sa forme : même taille de galerie, mêmes parties dépliées. */
+export function reshape() {
+  const v = returning();
+  if (!v || v.w !== innerWidth) return;
+  $$<Root>('.gal').forEach((g, i) => { const lv = v.lv?.[i]; if (lv !== undefined && lv !== +(g.dataset.lv ?? 0)) gallery(g).lay(lv); });
+  const all = $$(FOLDS);
+  v.op?.forEach((i) => all[i]?.classList.add('o'));
+}
+
+/** Défilement qui remet l'écran là où il était. Repère : le bloc en haut de l'écran, plus fiable que la hauteur. */
+export function spot(d: Document, v: Pick<View, 'y' | 'b' | 'o' | 'hash'>) {
+  const w = d.defaultView!, target = v.hash ? d.getElementById(v.hash) : blocks(d)[v.b];
+  const at = target ? target.getBoundingClientRect().top + w.scrollY + (v.hash ? -(parseFloat(w.getComputedStyle(target).scrollMarginTop) || 0) : v.o) : v.y;
+  return Math.max(0, Math.min(at, $('#page', d)!.offsetHeight - w.innerHeight));
+}
+
 const fetched = async (href: string): Promise<View> => {
   const u = new URL(href), answer = await fetch(u.pathname);
   if (!answer.ok) throw new Error(String(answer.status));
@@ -92,20 +118,20 @@ export async function layUnder(box: HTMLElement, id: string, href: string): Prom
   v.x.forEach(([i, left]) => { if (rows[i]) { (rows[i] as HTMLElement).style.scrollSnapType = 'none'; rows[i].scrollLeft = left; } });
   const logos = d.querySelector<HTMLElement>('.def > div');
   if (logos) Object.assign(logos.style, { animationDelay: `-${v.m ?? 0}ms`, animationPlayState: 'paused' });
-  // Repère : le bloc en haut de l'écran, plus fiable que la hauteur (la barre d'adresse a pu se replier depuis)
-  const inner = frame.contentWindow!, target = v.hash ? d.getElementById(v.hash) : blocks(d)[v.b];
-  const at = target ? target.getBoundingClientRect().top + inner.scrollY + (v.hash ? -(parseFloat(inner.getComputedStyle(target).scrollMarginTop) || 0) : v.o) : v.y;
-  inner.scrollTo(0, at);
-  if (!v.w) tint(d, inner);
+  // La copie est remontée d'un bloc au lieu de défiler : un cadre caché peut ignorer son défilement et montrer le haut de la page
+  const at = spot(d, v);
+  d.documentElement.style.overflow = 'hidden';
+  $('#page', d)!.style.top = `${-at}px`;
+  if (!v.w) tint(d, frame.contentWindow!, at);
 
-  await photosReady([...photos.keys()], (im) => { const [set, src] = photos.get(im)!; if (set) im.srcset = set; if (src) im.src = src; });
+  await photosReady([...photos.keys(), ...$$<HTMLImageElement>('.s:not([hidden]) img', d)], (im) => { const [set, src] = photos.get(im) ?? []; if (set) im.srcset = set; if (src) im.src = src; });
   return frame.isConnected;
 }
 
 /** Page jamais affichée : son menu prend la couleur de la bande où l'on arrive, comme le fera la vraie page (initNav). */
-function tint(d: Document, w: Window) {
+function tint(d: Document, w: Window, y: number) {
   const top = d.querySelector<HTMLElement>('#top')!;
-  if (w.scrollY < 30) return;
+  if (y < 30) return;
   let zone: HTMLElement = d.body;
   d.querySelectorAll<HTMLElement>('[data-nav]').forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= 30 && r.bottom > 30) zone = s; });
   const css = w.getComputedStyle(zone), none = css.backgroundColor === 'rgba(0, 0, 0, 0)';

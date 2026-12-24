@@ -66,7 +66,7 @@ const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [...identity(), ...jsonLd] }).replace(/</g, '\\u003c')} />}
     {/* « vu net » : page ramenée par le geste retour, déjà visible dessous (lib/swipe-back.ts) */}
-    <script is:inline>(c=>{c.add('js');try{const r=JSON.parse(sessionStorage.getItem('qg-retour'));if(r&&r[0]===location.pathname&&Date.now()-r[1]<9e3){c.add('vu','net','wait');setTimeout(()=>c.remove('wait'),900)}}catch{}})(document.documentElement.classList)</script>
+    <script is:inline>(c=>{c.add('js');try{const r=JSON.parse(sessionStorage.getItem('qg-retour'));if(r&&r[0]===location.pathname&&Date.now()-r[1]<9e3){c.add('vu','net','wait');history.scrollRestoration='manual';setTimeout(()=>c.remove('wait'),2000)}}catch{}})(document.documentElement.classList)</script>
     {/* @view-transition ici et pas dans site.css : lu trop tard, le navigateur annulait parfois la transition entre deux pages */}
     <style is:inline set:html={`@view-transition{navigation:auto}html:root{--pap:${bg};--ink:${text};--blue:${accent};--on-blue:${inkOn(accent) === INK ? INK : '#fff'};--page:${color};--on-page:${color === bg ? text : inkOn(color)}${font.css}}`}></style>
   </head>
@@ -85,6 +85,8 @@ const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
       import { initViewer } from '../lib/viewer';
       import { initFilms } from '../lib/film';
       import { initSwipeBack } from '../lib/swipe-back';
+      import { reshape } from '../lib/page-under';
+      reshape();
       initSite();
       initGrids();
       initViewer();

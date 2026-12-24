@@ -2,7 +2,7 @@
 // La page suit le doigt, puis part ou revient en place. Le défilement vertical reste celui du navigateur : « touch-action »
 // (swipe-back.css) lui laisse la verticale et nous donne l'horizontale. Menu ou vidéo ouverts : le geste les ferme.
 import { $, $$, clamp, nav, still } from './dom';
-import { keepView, layUnder, photosReady, touch } from './page-under';
+import { entry, keepView, kept, layUnder, photosReady, spot, touch } from './page-under';
 
 const SLOP = 8;       // px avant de choisir entre horizontal et vertical
 const EDGE = 24;      // px laissés au geste retour de l'iPhone et d'Android, sinon on reviendrait deux fois
@@ -36,7 +36,6 @@ export function initSwipeBack() {
 
   // Chaque page quittée laisse sa copie à la suivante
   const past = (window as { navigation?: Past }).navigation;
-  const entry = () => past?.currentEntry?.key ?? location.pathname;
   let leaving = false, id = entry();
   past?.addEventListener('currententrychange', () => { id = entry(); });
   if (touch) {
@@ -49,43 +48,67 @@ export function initSwipeBack() {
   }
   // Arrivée par le geste : la page est déjà sous les yeux du visiteur, elle prend sa place sans fondu ni animation (« .vu », « .net »).
   // « .wait » garde la copie devant tant que les photos de l'écran ne sont pas prêtes (swipe-back.css).
-  const land = (ready?: () => void) => {
+  // Elle est remise à l'endroit exact montré dessous et y reste jusqu'au premier toucher : certains téléphones l'ouvrent en haut
+  // puis la font descendre après coup, et c'est ce saut qu'on voyait.
+  const land = (fresh: boolean) => {
+    const view = kept(entry(), location.pathname) ?? (fresh ? { y: 0, b: -1, o: 0, hash: location.hash.slice(1) } : null);
+    const place = () => {
+      const y = view ? spot(document, view) : scrollY;
+      if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' });
+    };
+    if (fresh && view && 'x' in view) {
+      const rows = $$('.row', document);
+      view.x.forEach(([i, left]) => rows[i]?.scrollTo({ left, behavior: 'instant' }));
+    }
+    const hold = new AbortController(), { signal } = hold, size = new ResizeObserver(place);
+    const free = () => {
+      if (signal.aborted) return;
+      nav.draw();
+      nav.hush = 0;
+      size.disconnect();
+      hold.abort();
+    };
+    nav.hush = performance.now() + 5000; // le menu reste comme on l'a vu, jusqu'à free()
+    size.observe(page);
+    addEventListener('scroll', place, { signal });
+    for (const act of ['pointerdown', 'wheel', 'keydown']) addEventListener(act, free, { signal, capture: true, passive: true });
+    const settled = () => setTimeout(() => { free(); if (!$('dialog[open]')) history.scrollRestoration = 'auto'; }, 1100);
+    if (document.readyState === 'complete') settled(); else addEventListener('load', settled, { once: true });
+    setTimeout(free, 4000);
+    place();
     const reveal = () => root.classList.remove('wait');
     root.classList.add('vu', 'net', 'wait');
     setTimeout(() => root.classList.remove('net'), 1100);
     setTimeout(reveal, 700); // réseau lent : on n'attend pas plus
     requestAnimationFrame(() => {
-      ready?.();
+      place();
+      nav.draw();
       photosReady($$<HTMLImageElement>('img', page).filter((im) => im.getAttribute('src'))).then(() => requestAnimationFrame(reveal));
     });
   };
   // Page restée en mémoire
   addEventListener('pageshow', (e) => {
     try {
-      if (e.persisted && sessionStorage.getItem(RETURN)) land();
+      if (e.persisted && sessionStorage.getItem(RETURN)) land(false);
       sessionStorage.removeItem(RETURN);
     } catch { /* stockage refusé */ }
   });
-  // Page rechargée : elle va d'abord au bon endroit, avec son menu comme on l'a vu dessous
+  // Page rechargée : son menu comme on l'a vu dessous
   if (root.classList.contains('net')) {
     let off = false;
     try { off = !!JSON.parse(sessionStorage.getItem(RETURN)!)[2]; } catch { /* menu visible */ }
-    nav.hush = performance.now() + 900;
     top.classList.toggle('off', off);
-    land(() => {
-      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-      nav.draw();
-    });
+    land(true);
   }
 
   if (location.pathname === home.pathname) return; // pas de geste sur l'accueil
 
   // Page d'avant si elle est de ce site, sinon la page parente (lien du haut de page, ou l'accueil).
   // L'historique du navigateur donne la vraie page d'avant ; les plus anciens ne disent que d'où l'on vient.
-  const before = (): { path: string; key?: string } | null => {
+  const before = (): { path: string; hash?: string; key?: string } | null => {
     if (past?.currentEntry) {
       const e = past.entries().slice(0, past.currentEntry.index).reverse().find((x) => x.url && new URL(x.url).pathname !== location.pathname);
-      return e ? { path: new URL(e.url!).pathname, key: e.key } : null;
+      return e ? { path: new URL(e.url!).pathname, hash: new URL(e.url!).hash, key: e.key } : null;
     }
     const from = document.referrer ? new URL(document.referrer) : null;
     return from && from.origin === location.origin && from.pathname !== location.pathname && history.length > 1 ? { path: from.pathname } : null;
@@ -109,7 +132,7 @@ export function initSwipeBack() {
   const lay = () => {
     const last = before(), w = wide = innerWidth;
     below.classList.remove('ok');
-    layUnder(below, last?.key ?? last?.path ?? '', last ? location.origin + last.path : parent.href)
+    layUnder(below, last?.key ?? last?.path ?? '', last ? location.origin + last.path + (last.hash ?? '') : parent.href)
       .then((ok) => { if (ok && w === innerWidth) below.classList.add('ok'); }, () => { /* hors ligne : la couleur suffit */ });
   };
   if (touch) {
