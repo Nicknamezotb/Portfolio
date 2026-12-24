@@ -24,9 +24,11 @@ const text = g.description || g.context;
 const facts = [['Lieu', g.place !== g.title ? g.place : ''], ['Année', g.year], ['Photos', String(g.photos.length)]].filter(([, v]) => v);
 const nextProject = next && projectOf(next);
 const kind = !pro ? `${g.title} en photos` : `${g.title} : ${service?.id === 'plans-commerciaux' ? 'photos professionnelles' : 'reportage photo'}`;
+// « , photographe » seulement si le titre reste assez court pour que Google ne le coupe pas
+const base = `${kind} | ${content.settings.name}`, fullTitle = base.length <= 47 ? `${base}, photographe` : base;
 const jsonLd = [crumbs(pro ? ['Prestations', '/#prestations'] : ['Projets perso', '/perso'], [g.title, `/photo/${g.slug}`]), galleryData(g)];
 ---
-<Base title={g.title} seo={`${kind} | ${content.settings.name}, photographe`} jsonLd={jsonLd} section={pro ? 'Prestations' : 'Projets perso'} color={colorOf(g)} image={`galerie-${g.slug}`} service={service?.id}
+<Base title={g.title} seo={fullTitle} jsonLd={jsonLd} section={pro ? 'Prestations' : 'Projets perso'} color={colorOf(g)} image={`galerie-${g.slug}`} service={service?.id}
   description={clip(`${g.title}${g.year ? `, ${g.year}` : ''} : ${count(g.photos.length, 'photo')}. ${text || `Par ${content.settings.name}, photographe et vidéaste à Paris.`}`)}>
   <header class="hd" data-nav>
     <div class="bar">

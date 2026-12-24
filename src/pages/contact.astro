@@ -11,7 +11,7 @@ const code = encodeEmail(settings.email);
 const faq = home.faq.filter((f) => f.q.trim() && f.a.trim());
 const jsonLd = [...faqData(), crumbs(['Demander un devis', '/contact'])];
 ---
-<Base title="Demander un devis" seo={`Devis photographe et vidéaste à Paris | ${settings.name}`} bareFooter jsonLd={jsonLd} description="Demander un devis à Quentin Girard, photographe et vidéaste à Paris : événements d'entreprise, reportages, interviews, aftermovies. Déplacements compris, partout en France.">
+<Base title="Demander un devis" seo={`Devis photographe et vidéaste à Paris | ${settings.name}`} bareFooter jsonLd={jsonLd} description="Demander un devis à Quentin Girard, photographe et vidéaste à Paris : événements, reportages, interviews, aftermovies. Partout en France.">
   <section class="hd dv" data-nav>
     <div>
       <h1 class="big">Demander un devis</h1>

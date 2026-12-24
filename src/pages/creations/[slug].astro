@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import Grid from '../../components/Grid.astro';
 import Strip from '../../components/Strip.astro';
-import { crumbs, videoData } from '../../lib/seo';
+import { clip, crumbs, videoData } from '../../lib/seo';
 import { content, isPro, rich, typo, url } from '../../lib/media';
 
 export function getStaticPaths() {
@@ -18,9 +18,10 @@ const pro = isPro(c);
 const back = pro ? { href: '/#autres', label: 'Prestations' } : { href: '/perso#campagnes', label: 'Projets perso' };
 const sections = c.sections.filter((s) => s.photos.length);
 const jsonLd = [crumbs(pro ? ['Prestations', '/#prestations'] : ['Projets perso', '/perso'], [c.title, `/creations/${c.slug}`]), ...(c.video?.youtube ? videoData({ youtube: c.video.youtube, title: c.video.title || c.title, info: c.video.credit }) : [])];
-const org = c.org.replace(/\s+—\s+/g, ', ');
+const org = c.org.replace(/\s+—\s+/g, ', '), school = c.org.split(/\s+—\s+/)[1];
+const seo = `${[c.title, pro ? 'création visuelle' : 'campagne étudiante'].join(', ')}${school ? ` ${school}` : ''} | ${content.settings.name}`;
 ---
-<Base title={c.title} section={pro ? 'Prestations' : 'Projets perso'} color="#20222b" image="perso" jsonLd={jsonLd} description={`${c.title}, ${org} ${c.year} : ${c.work}.`}>
+<Base title={c.title} seo={seo} section={pro ? 'Prestations' : 'Projets perso'} color="#20222b" image="perso" jsonLd={jsonLd} description={clip(`${c.title}, ${org} ${c.year} : ${c.work}. Par ${content.settings.name}, photographe et vidéaste à Paris.`)}>
   <header class="hd" data-nav>
     <div class="bar">
       <div>

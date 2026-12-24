@@ -19,7 +19,7 @@ const campaigns = await Promise.all(content.creations.filter((c) => !isPro(c)).m
 }));
 const jsonLd = [crumbs(['Projets perso', '/perso']), ...films.flatMap((c) => c.items).flatMap((v) => videoData({ youtube: v.youtube, title: v.title, info: [v.subtitle, v.credit].filter(Boolean).join('. ') }))];
 ---
-<Base title="Projets perso" seo={`Photos de voyage, documentaires et films | ${content.settings.name}`} jsonLd={jsonLd} section="Projets perso" image="perso" description="Mes voyages, mes documentaires et mes campagnes étudiantes, en photo et en vidéo.">
+<Base title="Projets perso" seo={`Photos de voyage, documentaires et films | ${content.settings.name}`} jsonLd={jsonLd} section="Projets perso" image="perso" description={`Mes voyages (${journeys.map((t) => t.title).join(', ')}), mes documentaires et mes campagnes étudiantes, en photo et en vidéo.`}>
   <header class="hd" data-nav>
     <h1 class="big">Projets perso</h1>
     <p class="lead">{typo(texts.perso)}</p>
