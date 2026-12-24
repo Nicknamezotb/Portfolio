@@ -353,7 +353,7 @@ export default function Admin() {
       // 1. Retour de GitHub après « Se connecter avec GitHub »
       try {
         const t = await finishLogin();
-        if (t) { setSession({ token: t, user: await verify(t) }); return; }
+        if (t) { setSession({ token: t, user: await verify(t) }); tokenStore.clear(); return; }
       } catch (e: any) {
         clearOAuth();
         setLoginErr(e.message);
@@ -365,6 +365,7 @@ export default function Admin() {
       if (!t) return;
       try {
         setSession({ token: t, user: await verify(t) });
+        if (oauth) tokenStore.clear(); // l'ancien jeton collé à la main ne sert plus : il ne traîne pas dans le navigateur
       } catch {
         if (oauth) clearOAuth(); else tokenStore.clear();
       }

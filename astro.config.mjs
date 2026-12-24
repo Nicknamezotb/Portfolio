@@ -1,12 +1,13 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
+import { csp } from './src/lib/csp.mjs';
 
 // URL finale : https://quentingirard.fr (domaine perso, fichier public/CNAME)
 export default defineConfig({
   site: 'https://quentingirard.fr',
   base: '/',
   trailingSlash: 'ignore',
-  integrations: [preact()],
+  integrations: [preact(), csp()],
   devToolbar: { enabled: false },
   // Anciennes adresses → nouvelles pages (aucun lien partagé ne doit casser)
   redirects: {

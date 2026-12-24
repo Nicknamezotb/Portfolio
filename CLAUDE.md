@@ -25,7 +25,7 @@ Domaine perso **quentingirard.fr** (OVH, payé jusqu'en oct. 2029) : DNS OVH = 4
 - **Astro 7** (100 % statique), `base: '/'` → **tous liens internes passent par `url()`** de `src/lib/media.ts`.
 - **Preact** (`@astrojs/preact`) uniquement pour back-office (`client:only`).
 - Node 26 / npm 11 en local. npm 11 bloque scripts d'installation : après `npm i`, si esbuild ou sharp posent problème → `npm install-scripts approve esbuild sharp`.
-- CI : `.github/workflows/deploy.yml` (withastro/action, **`node-version: 24` obligatoire**, Astro 7 refuse Node 20).
+- CI : `.github/workflows/deploy.yml` (**`node-version: 24` obligatoire**, Astro 7 refuse Node 20 ; actions figées par empreinte, `npm ci` : committer `package-lock.json` avec `package.json`).
 
 ## Commandes
 
@@ -84,11 +84,17 @@ src/
 - IndexNow (Bing et compatibles) prévenu à la fin de `deploy.yml` ; clé dans `public/<clé>.txt`, à ne pas supprimer. Google n'utilise pas IndexNow : Search Console.
 - `public/googledf905016e17de52d.html` : preuve de propriété pour Google Search Console (compte de Quentin), à ne jamais supprimer.
 
+## Sécurité (2026-12-24)
+
+- `src/lib/csp.mjs` pose à la construction une barrière (CSP) sur chaque page : seules les adresses listées se chargent. **Nouveau service extérieur (lecteur, images, envoi) = l'ajouter là**, sinon il est bloqué en ligne alors qu'il marche avec `npm run dev`. Pas de `onclick="…"` dans le HTML : bloqué aussi.
+- Site et admin partagent la même adresse, donc la connexion : la barrière doit rester sur toutes les pages.
+- Dépôt public : aucun secret, aucune donnée privée dans les fichiers.
+
 ## Back-office (`src/admin/`)
 
 Pas de serveur : admin lit/écrit repo via API GitHub, depuis navigateur.
 
-- **Auth** : jeton GitHub *fine-grained* de Quentin (repo `portfolio`, Contents RW + Actions R). `verify()` exige `login === Nicknamezotb` et `permissions.push`. Jeton en localStorage/sessionStorage (`qg-admin-token`). Ne jamais saisir de jeton réel à sa place : lui le crée et le colle.
+- **Auth** : « Se connecter avec GitHub » (`auth.ts` : app GitHub, PKCE, jeton 8 h renouvelé) par le relais Cloudflare `worker/github-auth.js`, qui garde le secret et n'accepte que le compte propriétaire ; code du relais à recopier à la main dans Cloudflare. Une connexion GitHub réussie efface l'ancien jeton collé. En secours : jeton GitHub *fine-grained* de Quentin (repo `portfolio`, Contents RW + Actions R). `verify()` exige `login === Nicknamezotb` et `permissions.push`. Jeton en localStorage/sessionStorage (`qg-admin-token`). Ne jamais saisir de jeton réel à sa place : lui le crée et le colle.
 - **Publication** (`publish()` dans github.ts) : **un seul commit** via API Git Data (blobs → tree → commit → PATCH ref) avec content.json + photos ajoutées + suppressions. Refus si sha de content.json changé depuis chargement (conflit).
 - **Photos** : `images.ts` compresse dans navigateur (OffscreenCanvas → WebP, 2000 px q0.82 + vignette 720 px q0.75, métadonnées/GPS supprimées). Fichiers en attente dans `store.pending` jusqu'à publication. Suppressions/ajouts **calculés à la publication** en comparant `photoPaths(original)` et `photoPaths(contenu)` : rien à gérer à chaque action.
 - **Bibliothèque** : chaque champ photo a « Choisir parmi les photos du site » (`PhotoPicker` dans photos.tsx, `photoLibrary()` dans model.ts).
