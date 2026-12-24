@@ -177,6 +177,24 @@
         "role": "Coordinatrice Pédagogique & Office Manager, Maria School",
         "service": "Séminaire d'entreprise",
         "text": " Tu étais assez discret et ça c'était top !"
+      },
+      {
+        "name": "Carole Hirigoyen",
+        "role": "Responsable communication, ISEP",
+        "service": "",
+        "text": "Excellente vidéo la qualité des plans est superbe merci Quentin !"
+      },
+      {
+        "name": "Mouhab Zitouni",
+        "role": "Particulier",
+        "service": "Shooting",
+        "text": "Vous êtes les meilleurs, c'est trop stylé !"
+      },
+      {
+        "name": "Jules Pilon",
+        "role": "DJ indépendant",
+        "service": "Captation",
+        "text": "Pouahhh mec c’est tellement beau"
       }
     ],
     "faq": [
@@ -341,6 +359,71 @@
           "link": "",
           "pro": false,
           "service": ""
+        }
+      ]
+    },
+    {
+      "category": "Captation",
+      "items": [
+        {
+          "title": " Paris Rooftop Tech House DJ Set",
+          "subtitle": "Tournage d'un DJ set sur un rooftop à Paris",
+          "credit": "Tournage et montage",
+          "year": "2026",
+          "youtube": "drPXtWKEtjQ",
+          "link": "",
+          "pro": true,
+          "service": "captation"
+        },
+        {
+          "title": "World Hold On | JULO Live at Badaboum",
+          "subtitle": "Captation d'un Dj set complet en boite de nuit (Badaboum)",
+          "credit": "Tournage et montage",
+          "year": "2026",
+          "youtube": "se1n5b_0ErU",
+          "link": "",
+          "pro": true,
+          "service": "captation"
+        },
+        {
+          "title": " Progressive House DJ Set - RLM",
+          "subtitle": "Tournage d'un DJ set sur un rooftop à Paris",
+          "credit": "Tournage et montage",
+          "year": "2026",
+          "youtube": "DR7x-rsbyss",
+          "link": "",
+          "pro": true,
+          "service": "captation"
+        },
+        {
+          "title": "One More Time | JULO Live at Badaboum",
+          "subtitle": "Captation d'un Dj set complet en boite de nuit (Badaboum)",
+          "credit": "Tournage et montage",
+          "year": "2026",
+          "youtube": "mTFB_24Fn4w",
+          "link": "",
+          "pro": true,
+          "service": "captation"
+        },
+        {
+          "title": " Commercial Tech House DJ Set - DJ ANTHONY",
+          "subtitle": "Tournage d'un DJ set sur un rooftop à Paris",
+          "credit": "Tournage et montage",
+          "year": "2026",
+          "youtube": "oi06GR-1MXg",
+          "link": "",
+          "pro": true,
+          "service": "captation"
+        },
+        {
+          "title": "RAP FR x AFRO x SHATTA | MINHO",
+          "subtitle": "Tournage d'un DJ set sur un rooftop à Paris",
+          "credit": "Tournage et montage",
+          "year": "2026",
+          "youtube": "QPj6YTDjftw",
+          "link": "",
+          "pro": true,
+          "service": "captation"
         }
       ]
     }
