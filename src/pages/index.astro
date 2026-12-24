@@ -55,7 +55,7 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
     </div>
     <div class="nm">
       <p>{home.kicker}</p>
-      <h1 aria-label={settings.name}><span aria-hidden="true"><i>{first}</i></span>{rest.length > 0 && <span aria-hidden="true"><i>{rest.join(' ')}</i></span>}</h1>
+      <h1 aria-label={settings.name}><span aria-hidden="true"><i>{first}</i></span>{rest.length > 0 && <Fragment>{' '}<span aria-hidden="true"><i>{rest.join(' ')}</i></span></Fragment>}</h1>
     </div>
     {slides.length > 0 && (
       <div class="co">

@@ -20,7 +20,7 @@ const { settings } = content;
   )}
   <div class="fb">
     <div>
-      <a class="logo" href={url('/')} aria-label="Accueil"><Logo /></a>
+      <a class="logo" href={url('/')} aria-label={`${content.settings.name}, accueil`}><Logo /></a>
       <p class="mt">{typo(texts.footerLine)}</p>
     </div>
     <nav aria-label="Pages">

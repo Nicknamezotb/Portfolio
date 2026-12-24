@@ -5,4 +5,4 @@ import { LOGO_PATH } from '../lib/logo';
 import { content } from '../lib/media';
 const [first, ...rest] = content.settings.name.trim().split(/\s+/);
 ---
-<svg viewBox="4 4 92 92" aria-hidden="true"><path d={LOGO_PATH} /></svg><span><b>{first}</b>{rest.length > 0 && <b>{rest.join(' ')}</b>}</span>
+<svg viewBox="4 4 92 92" aria-hidden="true"><path d={LOGO_PATH} /></svg><span><b>{first}</b>{rest.length > 0 && <Fragment>{' '}<b>{rest.join(' ')}</b></Fragment>}</span>
