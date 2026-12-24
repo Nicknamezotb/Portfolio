@@ -5608,6 +5608,42 @@
         "alt": ""
       },
       "mono": true
+    },
+    {
+      "name": "Club La Nuit",
+      "url": "https://clublanuit.com",
+      "logo": {
+        "src": "/media/client-club-la-nuit.webp",
+        "thumb": "/media/client-club-la-nuit.webp",
+        "w": 759,
+        "h": 394,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "ESCP Business School",
+      "url": "https://escp.eu",
+      "logo": {
+        "src": "/media/client-escp.webp",
+        "thumb": "/media/client-escp.webp",
+        "w": 800,
+        "h": 369,
+        "alt": ""
+      },
+      "mono": false
+    },
+    {
+      "name": "ISEP Alumni",
+      "url": "https://isepalumni.fr",
+      "logo": {
+        "src": "/media/client-isep-alumni.webp",
+        "thumb": "/media/client-isep-alumni.webp",
+        "w": 800,
+        "h": 501,
+        "alt": ""
+      },
+      "mono": false
     }
   ],
   "about": {
