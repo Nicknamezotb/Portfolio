@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import '../styles/grid.css';
 import '../styles/viewer.css';
+import '../styles/swipe-back.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { content, url, PAPER } from '../lib/media';
@@ -81,10 +82,12 @@ const font = FONTS[settings.titleFont ?? 'sans'] ?? FONTS.sans;
       import { initGrids } from '../lib/grid';
       import { initViewer } from '../lib/viewer';
       import { initFilms } from '../lib/film';
+      import { initSwipeBack } from '../lib/swipe-back';
       initSite();
       initGrids();
       initViewer();
       initFilms();
+      initSwipeBack();
     </script>
   </body>
 </html>

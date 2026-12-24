@@ -1,0 +1,17 @@
+/* Geste retour au doigt (lib/swipe-back.ts). « .sb » : le navigateur garde le défilement vertical et le zoom, l'horizontal est à nous.
+   Les rangées de photos qui défilent ne sont pas concernées : elles défilent elles-mêmes. */
+.sb :is(#page, .top, .menu, .fm) { touch-action: pan-y pinch-zoom; }
+html { overflow-x: clip; } /* la page poussée de côté n'élargit pas l'écran */
+.sb-under { display: none; }
+.sb-on .sb-under { display: block; position: fixed; inset: 0; }
+.sb-under i { position: absolute; inset: 0; background: #000; }
+.sb-on #page { position: relative; background: var(--page); will-change: translate; }
+/* fondu vers la page d'avant : le menu, déjà sorti, ne retraverse pas l'écran */
+.sb-on .top { view-transition-name: none; }
+.sb-on #page::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -24px; width: 24px; pointer-events: none;
+  background: linear-gradient(to left, #0006, #0000);
+}
+.sb-menu .top { background: var(--k) !important; }
+.sb-film { box-shadow: 0 0 24px #0006; }
+.sb-film::backdrop { background: #0006; }

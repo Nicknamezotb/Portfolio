@@ -56,6 +56,7 @@ src/
   lib/viewer.ts   visionneuse (ressorts, gestes, clavier, molette)
   lib/opening.ts         ouverture de l'accueil (fondu des 4 séries, pause)     lib/opening-images.ts + pages/i/  ses photos en plusieurs largeurs
   lib/film.ts            vidéo YouTube en fenêtre sur le site                   lib/site.ts    menu, apparitions, bandes vivantes, chiffres
+  lib/swipe-back.ts      téléphone : glisser vers la droite = page d’avant (sinon page parente), ferme aussi menu et vidéo ; pas sur l’accueil. Rangées qui défilent, champs et visionneuse gardent leur geste, 24 px du bord laissés au téléphone (styles/swipe-back.css)
   lib/tone.ts            teinte moyenne d'une photo, logos blancs (sharp, à la construction)   lib/color.ts  texte noir/blanc selon le fond
   lib/share.ts + pages/og/  images de partage    pages/sitemap.xml.ts    public/robots.txt
   components/            Band (bande de couleur), Strip (rangée de photos qui s'ouvrent), Works (travaux d'une prestation), Links (vignettes vers des pages),
