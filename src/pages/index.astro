@@ -125,6 +125,7 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
     position: relative; height: 100svh; min-height: 330px; overflow: hidden;
     display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; column-gap: 40px;
     padding: calc(var(--nav) + 8px) var(--g) 26px; background: var(--c, #1b1c1f); color: #f3f3f1; transition: background 1.3s;
+    touch-action: pan-y pinch-zoom; /* le doigt à l'horizontale change de photo (lib/opening.ts) */
   }
   .ra { position: absolute; inset: 0; }
   /* deux ombres, juste derrière le menu et derrière le nom : le texte se lit sur n'importe quelle photo */
@@ -132,7 +133,7 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
     content: ''; position: absolute; inset: 0; z-index: 3;
     background: linear-gradient(#000a, #0000 clamp(120px, 24%, 200px)), linear-gradient(0deg, #000a, #0000 max(46%, var(--nl) * 2.6 + 175px));
   }
-  .s { position: absolute; inset: 0; }
+  .s { position: absolute; inset: 0; overflow: hidden; }
   .s[hidden] { display: none; }
   .s img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--a); scale: var(--za); transform-origin: var(--a); }
   .nm { position: relative; z-index: 4; align-self: end; display: grid; gap: calc(.06 * var(--nl)); margin-bottom: calc(-.13 * var(--nl)); }
