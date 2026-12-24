@@ -11,7 +11,7 @@
       },
       {
         "label": "Instagram",
-        "url": "https://www.instagram.com/quentin_a_la_cam"
+        "url": "https://www.instagram.com/quenting__"
       },
       {
         "label": "YouTube",
@@ -1754,20 +1754,6 @@
           "alt": ""
         }
       ]
-    },
-    {
-      "context": "",
-      "place": "",
-      "year": "2026",
-      "description": "",
-      "related": "",
-      "slug": "galerie-ts3q",
-      "title": "Nouvelle galerie",
-      "photos": [],
-      "pro": true,
-      "service": "",
-      "color": "",
-      "preview": []
     },
     {
       "context": "26 jours",
@@ -5453,5 +5439,7 @@
       "alt": "Créations visuelles : NEVERA, EXALTE, BAIANA"
     }
   ],
-  "texts": {}
+  "texts": {
+    "footerLine": "Photographe et vidéaste basé à Paris, disponible partout en France."
+  }
 }
