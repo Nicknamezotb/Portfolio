@@ -198,6 +198,9 @@ const jsonLd = services.flatMap((s) => worksOf(s.id)).flatMap((w) => (w.kind ===
   .pt0 nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
   @media (max-width: 900px) {
+    /* zone à toucher plus grande, sans rien déplacer */
+    .tx .lk, :global(#prestations ~ .bd .lk:has(.ct)) { position: relative; }
+    .tx .lk::after, :global(#prestations ~ .bd .lk:has(.ct))::after { content: ''; position: absolute; inset: -14px -16px; }
     .qi { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 18px 20px; }
     .tx { padding: 0; grid-column: 1/-1; order: 2; }
     .qi > :global(.nb) { order: 1; }
